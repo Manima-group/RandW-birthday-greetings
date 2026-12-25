@@ -9,13 +9,13 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Oleo+Script:wght@700&family=Antic+Slab&family=Source+Serif+4:wght@600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Oleo+Script:wght@700&family=Antic+Slab&display=swap');
 :root{color-scheme:light;--ink:#14124a;--rose:#a80c52;--gold:#f6b93b}
 *{box-sizing:border-box;min-width:0}html{overflow-x:clip}
 body{margin:0;min-height:100vh;color:var(--ink);font:500 17px/1.5 'Baloo 2',system-ui,sans-serif;background:#fff3d3 radial-gradient(circle at 50% 420px,#ffd257 0 190px,#ffdc83 191px 300px,#ffe7ab 301px 430px,#fff0c8 431px 580px,#fff3d3 581px) no-repeat;overflow-x:clip}
 button{font:700 18px/1.2 'Baloo 2',system-ui,sans-serif;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #1f6fc4;outline-offset:3px}
-main{max-width:1000px;margin:auto;padding:18px 16px 28px;display:grid;gap:18px}
+main{max-width:1000px;margin:auto;padding:18px 16px 175px;display:grid;gap:18px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main>
@@ -62,14 +62,14 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:10px}
 .two button{min-height:50px;padding:0 8px;border:2px solid #0f7563;border-radius:16px;font-size:17px}#copy{background:#0f7563;color:#fff}#next{background:none;color:#0b5a4c}
 .bar{position:fixed;inset:auto 0 0;padding:12px 16px 16px;background:var(--ink);color:#fff;box-shadow:0 -8px 24px #14124a44;z-index:2}
-.by{display:block;margin:10px 0 -4px;text-align:center;color:#fff;font-size:14px;line-height:24px;text-decoration:none}.by b{color:var(--gold)}
+.by{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 -6px;color:#fff;font-size:14px;line-height:24px;text-decoration:none}.by img{width:32px;height:auto;margin-right:2px}.by b{color:var(--gold)}
 #msg{margin:0 0 8px;text-align:center;font-weight:600;line-height:1.35}#msg:empty{display:none}
 #make{position:relative;overflow:hidden;width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(#cf1c66,#8d0a45);box-shadow:0 0 0 2px var(--gold);color:#fff;font-size:20px}
 #make span{position:relative}#make:disabled{background:#5b4a70;cursor:default}
 #fill{position:absolute;inset:0;background:#0f7563;transform:scaleX(0);transform-origin:0 0}
 #share{display:block;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:18px;background:#0f7a3d;color:#fff;font-size:19px}#share[hidden]{display:none}
 #make.ready{background:#0f7563}
-@media(min-width:800px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;padding:36px 24px;align-items:start}body{background-position:-22vw 0}header{grid-column:2;text-align:left;align-self:end}.brand{justify-content:flex-start}.brand .mark{width:92px}.brand .word{width:230px}h1{font-size:44px}.show{grid-column:1;grid-row:1/3;position:sticky;top:20px}.stage{width:min(100%,calc(78vh*9/16))}form{grid-column:2;align-self:start;padding:28px}.bar{position:static;padding:20px 0 0;box-shadow:none;background:none;color:var(--ink)}.by{display:none}}
+@media(min-width:800px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;padding:36px 24px;align-items:start}body{background-position:-22vw 0}header{grid-column:2;text-align:left;align-self:end}.brand{justify-content:flex-start}.brand .mark{width:92px}.brand .word{width:230px}h1{font-size:44px}.show{grid-column:1;grid-row:1/3;position:sticky;top:20px}.stage{width:min(100%,calc(78vh*9/16))}form{grid-column:2;align-self:start;padding:28px}.bar{position:static;padding:20px 0 0;box-shadow:none;background:none;color:var(--ink)}.bar .by{display:none}}
 </style>
 <form id="form">
 <label for="child">Child's name</label>
@@ -83,19 +83,14 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 <p class="lab">WhatsApp message <span id="count" aria-live="polite"></span></p>
 <div id="text"></div>
 <div class="two"><button type="button" id="copy">Copy message</button><button type="button" id="next">Next message</button></div>
-<div class="bar"><p id="msg" role="status"></p><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download both</span></button><button id="share" type="button" hidden>Share to WhatsApp</button><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener">Made by <b>Manima AI-Tech Solutions</b></a></div>
+<div class="bar"><p id="msg" role="status"></p><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download both</span></button><button id="share" type="button" hidden>Share to WhatsApp</button><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><img src="manima-emblem-white.png" width="188" height="128" alt="">Developed by <b>Manima AI-Tech Solutions</b></a></div>
 </form>
 </main>
 <style>
-footer{background:#14124a radial-gradient(circle at 50% 0,#2f2c86,#14124a 70%);color:#fff;padding:34px 16px 165px;border-top:4px solid var(--gold)}
-footer a{display:grid;justify-items:center;gap:4px;max-width:520px;margin:auto;padding:26px 20px 24px;border:1.5px solid #f6b93b99;border-radius:26px;background:#ffffff0d;color:#fff;text-align:center;text-decoration:none;transition:background .2s,transform .2s}
-footer a:hover{background:#ffffff1c;transform:translateY(-2px)}footer a:focus-visible{outline-color:var(--gold)}
-footer img{width:118px;height:auto}footer span{font-size:16px}
-footer strong{font:600 27px/1.15 'Source Serif 4',Georgia,serif}footer em{font-style:normal;font-size:15px;line-height:1.4;color:#d8d6f5}
-footer i{display:inline-flex;align-items:center;min-height:46px;margin-top:12px;padding:0 24px;border-radius:23px;background:var(--gold);color:var(--ink);font:700 17px 'Baloo 2',system-ui,sans-serif}
-@media(min-width:800px){footer{padding:36px 24px}footer a{grid-template-columns:auto 1fr auto;column-gap:26px;max-width:940px;padding:22px 30px;justify-items:start;text-align:left;align-items:center}footer img{grid-row:1/4;width:128px}footer i{grid-column:3;grid-row:1/4;margin:0}}
+footer{display:none}
+@media(min-width:800px){footer{display:block;padding:12px 24px;background:var(--ink)}footer .by{display:flex;margin:0}}
 </style>
-<footer><a href="https://www.manima.co.in" target="_blank" rel="noopener"><img src="manima-emblem-white.png" width="188" height="128" alt=""><span>Designed and developed by</span><strong>Manima AI-Tech Solutions</strong><em>Software, AI and Digital Twin Engineering, Hyderabad</em><i>Visit manima.co.in</i></a></footer>
+<footer><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><img src="manima-emblem-white.png" width="188" height="128" alt="">Developed by <b>Manima AI-Tech Solutions</b></a></footer>
 <script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script>
 <script>
 {
