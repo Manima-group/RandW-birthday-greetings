@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Krishna birthday greeting</title>
+<meta name="claude:search" content="Birthday greeting maker for the Roots and Wings children's program. Type a child's name and birthday, tick video, photo flyer or both, download each as its own file, and copy a ready WhatsApp message. Little Krishna sits on a lotus at sunrise with His butter pot, waves, plays the flute and wishes the child a happy Krishna conscious birthday by name. Gold, navy and magenta festive style. Also called birthday video maker.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14124a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Oleo+Script:wght@700&display=swap');
+:root{color-scheme:light;--ink:#14124a;--rose:#a80c52;--gold:#f6b93b}
+*{box-sizing:border-box;min-width:0}html{overflow-x:clip}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 17px/1.5 'Baloo 2',system-ui,sans-serif;background:#fff3d3 radial-gradient(circle at 50% 420px,#ffd257 0 190px,#ffdc83 191px 300px,#ffe7ab 301px 430px,#fff0c8 431px 580px,#fff3d3 581px) no-repeat;overflow-x:clip}
+button{font:700 18px/1.2 'Baloo 2',system-ui,sans-serif;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1f6fc4;outline-offset:3px}
+main{max-width:1000px;margin:auto;padding:18px 16px 165px;display:grid;gap:18px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<style>
+header{text-align:center}h1{margin:0;font:700 31px/1.05 'Oleo Script',Georgia,serif;color:var(--rose)}header p{margin:4px 0 0;font-weight:600}
+.tabs{display:flex;justify-content:center;gap:6px;margin:0 auto;padding:5px;border-radius:28px;background:var(--ink)}
+.tabs button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:none;color:#fff;font-size:16px;transition:background .2s}
+.tabs button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.show{display:grid;gap:14px;justify-items:center}
+.stage{position:relative;width:min(60vw,310px);border-radius:24px;overflow:hidden;background:#ffe19a;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--gold),0 22px 44px #7a3a0055}
+.stage canvas{display:block;width:100%;height:auto}#view{cursor:pointer;touch-action:manipulation}
+.stage [hidden]{display:none}#play[hidden]{visibility:hidden}
+#play{display:flex;align-items:center;gap:10px;white-space:nowrap;min-height:48px;padding:0 22px 0 16px;border:0;border-radius:24px;background:#fff;color:var(--rose);font-size:17px;box-shadow:0 0 0 2px var(--gold),0 6px 16px #7a3a0033}
+#time{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--gold)}
+</style>
+<header><h1>Krishna's birthday greeting</h1><p>A wish for each child, by name</p></header>
+<section class="show" aria-label="Greeting preview">
+<div class="tabs"><button type="button" id="tabv" aria-pressed="true">Video</button><button type="button" id="tabf" aria-pressed="false">Photo flyer</button></div>
+<div class="stage"><canvas id="view" width="540" height="960" role="img" aria-label="Little Krishna on a lotus wishing the child a happy birthday"></canvas><canvas id="photo" width="810" height="1260" role="img" aria-label="Birthday photo flyer preview" hidden></canvas>
+<div id="time"></div></div>
+<button id="play" type="button"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 2l14 9L5 20z" fill="#a80c52"/></svg><span>Play with music</span></button>
+</section>
+<style>
+form{background:#fffdf7;border-radius:26px;padding:22px 20px;box-shadow:0 0 0 2px var(--gold),0 18px 44px #7a3a0033}
+label{display:block;font-weight:700;margin:0 0 5px}
+input,select{width:100%;height:56px;padding:0 16px;border:2px solid #ecd49a;border-radius:16px;background:#fff;color:var(--ink);font:600 19px 'Baloo 2',system-ui,sans-serif}
+input{font-size:22px;font-weight:700}input:focus,select:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 4px #a80c5222}
+#hint{margin:6px 0 0;font-size:15px;color:#55537a}
+.date{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-top:16px}
+fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;margin:0 0 8px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick label{position:relative;display:block;margin:0;padding:14px 14px 12px;border:2px solid #ecd49a;border-radius:18px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
+.pick label:has(:checked){border-color:var(--rose);background:#fdeaf2}
+.pick label:has(:focus-visible){outline:3px solid #1f6fc4;outline-offset:3px}
+.pick input{position:absolute;right:12px;top:12px;width:26px;height:26px;padding:0;margin:0;accent-color:var(--rose)}
+.pick svg{display:block;margin-bottom:6px}.pick b{display:block;font-size:18px;line-height:1.2}.pick span{font-weight:500;font-size:15px;color:#55537a}
+.lab{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px;font-weight:700}#count{padding:2px 14px;border-radius:16px;background:#0f7563;color:#fff;font-size:15px}
+#text{background:#d9fdd3;color:#10261b;border-radius:4px 18px 18px 18px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.45;box-shadow:0 1px 3px #0b3a2433}#text b{font-weight:800}
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:10px}
+.two button{min-height:50px;padding:0 8px;border:2px solid #0f7563;border-radius:16px;font-size:17px}#copy{background:#0f7563;color:#fff}#next{background:none;color:#0b5a4c}
+.bar{position:fixed;inset:auto 0 0;padding:12px 16px 16px;background:var(--ink);color:#fff;box-shadow:0 -8px 24px #14124a44;z-index:2}
+#msg{margin:0 0 8px;text-align:center;font-weight:600;line-height:1.35}#msg:empty{display:none}
+#make{position:relative;overflow:hidden;width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(#cf1c66,#8d0a45);box-shadow:0 0 0 2px var(--gold);color:#fff;font-size:20px}
+#make span{position:relative}#make:disabled{background:#5b4a70;cursor:default}
+#fill{position:absolute;inset:0;background:#0f7563;transform:scaleX(0);transform-origin:0 0}
+#share{display:block;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:18px;background:#0f7a3d;color:#fff;font-size:19px}#share[hidden]{display:none}
+#make.ready{background:#0f7563}
+@media(min-width:800px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;padding:36px 24px;align-items:start}body{background-position:-22vw 0}header{grid-column:2;text-align:left;align-self:end}h1{font-size:44px}.show{grid-column:1;grid-row:1/3;position:sticky;top:20px}.stage{width:min(100%,calc(78vh*9/16))}form{grid-column:2;align-self:start;padding:28px}.bar{position:static;padding:20px 0 0;box-shadow:none;background:none;color:var(--ink)}}
+</style>
+<form id="form">
+<label for="child">Child's name</label>
+<input id="child" type="text" maxlength="40" autocomplete="off" placeholder="Type the name" value="Radhika">
+<p id="hint">Radhika is a sample. Type the child's name here.</p>
+<div class="date"><div><label for="day">Day</label><select id="day"></select></div><div><label for="month">Month</label><select id="month"></select></div></div>
+<fieldset><legend>What to download</legend><div class="pick">
+<label><input type="checkbox" id="wantv" checked><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#a80c52" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="21" height="20" rx="4"/><path d="M23 15l9-6v16l-9-6z"/></svg><b>Video</b><span>13 seconds, music</span></label>
+<label><input type="checkbox" id="wantf" checked><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#a80c52" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="28" height="26" rx="4"/><path d="M4 25l9-9 7 7 4-4 7 7"/><circle cx="22" cy="12" r="2.500"/></svg><b>Photo flyer</b><span>HD picture</span></label>
+</div></fieldset>
+<p class="lab">WhatsApp message <span id="count" aria-live="polite"></span></p>
+<div id="text"></div>
+<div class="two"><button type="button" id="copy">Copy message</button><button type="button" id="next">Next message</button></div>
+<div class="bar"><p id="msg" role="status"></p><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download both</span></button><button id="share" type="button" hidden>Share to WhatsApp</button></div>
+</form>
+</main>
+<script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), {drawScene,drawFlyer,LENGTH,FH,MONTHS}=Greeting, FPS=30, VW=720, VH=1280;
+const view=$('view').getContext('2d'), tune=new Audio(TUNE_MP3), calm=matchMedia('(prefers-reduced-motion: reduce)');
+let art, start=performance.now(), playing=false, tap=-9, busy=false, video=null, run=0, tab='v', stale=true;
+const who=()=>({name:$('child').value.trim().replace(/\s+/g,' ')||'Dear child',day:+$('day').value,month:+$('month').value});
+const say=t=>$('msg').textContent=t;
+const paint=(c,w,t,p,x)=>{c.setTransform(w/1080,0,0,w/1080,0,0);drawScene(c,t,p,art,x)};
+
+const flyer=(cv,s,p)=>{cv.width=1080*s;cv.height=FH*s;const c=cv.getContext('2d');c.scale(s,s);drawFlyer(c,p,art)};
+// Preview: loops silently until Play is pressed.
+function frame(now){
+  requestAnimationFrame(frame);
+  if(busy||document.hidden)return;
+  if(tab==='f'){if(stale){flyer($('photo'),.75,who());stale=false}return}
+  let t=playing?tune.currentTime:((now-start)/1000)%LENGTH;
+  if(calm.matches&&!playing)t=.5;
+  paint(view,540,t,who(),tap); $('time').style.width=t/LENGTH*100+'%';
+}
+const stop=()=>{playing=false;tune.pause();$('play').hidden=tab==='f';start=performance.now()};
+$('play').addEventListener('click',async()=>{tap=-9;tune.currentTime=0;try{await tune.play();playing=true;$('play').hidden=true}catch{say('Music could not start on this device.')}});
+tune.addEventListener('ended',stop);
+function show(k){tab=k;stale=true;stop();$('view').hidden=k!=='v';$('photo').hidden=k!=='f';$('time').hidden=k!=='v';$('tabv').setAttribute('aria-pressed',k==='v');$('tabf').setAttribute('aria-pressed',k==='f')}
+$('tabv').addEventListener('click',()=>show('v'));$('tabf').addEventListener('click',()=>show('f'));
+$('view').addEventListener('click',()=>{tap=playing?tune.currentTime:((performance.now()-start)/1000)%LENGTH});
+
+// Video: every frame is drawn and encoded on this device, then joined with the tune.
+async function pick(){
+  if(!self.VideoEncoder)return null;
+  for(const codec of['avc1.64001f','avc1.4d001f','avc1.42001f','avc1.42e01f','avc1.640028']){
+    const k={codec,width:VW,height:VH,framerate:FPS,bitrate:2.6e6,avc:{format:'avc'}};
+    try{if((await VideoEncoder.isConfigSupported(k)).supported)return k}catch{}
+  }
+  return null;
+}
+async function makeVideo(p,id,progress){
+  const k=await pick(); if(!k)throw{plain:'This browser cannot make videos. Please open this page in Chrome.'};
+  const target=new Mp4Muxer.ArrayBufferTarget();
+  const mux=new Mp4Muxer.Muxer({target,fastStart:'in-memory',video:{codec:'avc',width:VW,height:VH,frameRate:FPS},audio:{codec:'aac',numberOfChannels:1,sampleRate:48000}});
+  let failed=null; const enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>failed=e}); enc.configure(k);
+  const cv=document.createElement('canvas');cv.width=VW;cv.height=VH;const c=cv.getContext('2d'), n=LENGTH*FPS;
+  try{
+    for(let i=0;i<n;i++){
+      if(id!==run)throw{stopped:true}; if(failed)throw failed;
+      paint(c,VW,i/FPS,p);
+      const f=new VideoFrame(cv,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});
+      enc.encode(f,{keyFrame:i%60===0}); f.close();
+      if(i%4===0){progress(i/n);await new Promise(r=>setTimeout(r))}
+      while(enc.encodeQueueSize>6&&!failed)await new Promise(r=>setTimeout(r,4));
+    }
+    await enc.flush(); if(failed)throw failed;
+  }finally{if(enc.state!=='closed')enc.close()}
+  const step=1024/48000*1e6, conf={decoderConfig:{codec:'mp4a.40.2',numberOfChannels:1,sampleRate:48000,description:new Uint8Array([0x11,0x88])}};
+  TUNE_AAC.forEach((b,i)=>mux.addAudioChunkRaw(Uint8Array.from(atob(b),x=>x.charCodeAt(0)),'key',Math.round(i*step),Math.round(step),i?undefined:conf));
+  mux.finalize(); return new Blob([target.buffer],{type:'video/mp4'});
+}
+// WhatsApp shows words between *stars* in bold.
+const MESSAGES=[
+(n,d)=>`🪷 *HARE KRISHNA!* 🪷
+
+🎂 *Happy Krishna Conscious Birthday, ${n}!* 🎂
+📅 *${d}*
+
+Dear *${n}*, the whole Roots & Wings family is celebrating with you. May Lord Krishna bless you with good health, wisdom and a heart full of devotion. Keep chanting, keep learning and keep smiling! 🦚
+
+🙏 Dear parents and children, please send your blessings to *${n}*.
+
+With love,
+*Gaurangadham Roots & Wings family*
+*HARE KRISHNA* 🙏`,
+(n,d)=>`🦚 *HARE KRISHNA, dear parents and children!* 🦚
+
+🎉 It is *${n}'s* birthday!
+📅 *${d}*
+
+🎂 *Happy Krishna Conscious Birthday to you, ${n}!* 🎂
+
+May Krishna always hold your hand, may Srila Prabhupada's blessings guide you, and may you grow with deep roots and strong wings. 🪷
+
+Let us all wish *${n}* together! 🙏
+
+With love,
+*Gaurangadham Roots & Wings family*
+*HARE KRISHNA* 🙏`,
+(n,d)=>`🎂 *Happy Krishna Conscious Birthday, ${n}!* 🎂
+📅 *${d}*
+
+May Lord Krishna fill your life with joy, wisdom and devotion. 🪷🦚
+
+With love,
+*Gaurangadham Roots & Wings family*
+*HARE KRISHNA* 🙏`];
+let pickMsg=0, ready=[];
+const message=()=>{const p=who();return MESSAGES[pickMsg](p.name.replace(/\*/g,''),`${p.day} ${MONTHS[p.month-1]}`)};
+const describe=()=>{$('count').textContent=`${pickMsg+1} of ${MESSAGES.length}`;$('text').replaceChildren(...message().split(/\*([^*\n]+)\*/).map((x,i)=>{if(i%2){const b=document.createElement('b');b.textContent=x;return b}return x}))};
+$('next').addEventListener('click',()=>{pickMsg=(pickMsg+1)%MESSAGES.length;describe()});
+$('copy').addEventListener('click',async()=>{
+  if(!$('child').value.trim())return say("Type the child's name first.");
+  try{await navigator.clipboard.writeText(message());$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy message',2000);if(!busy)say('Message copied. Paste it in WhatsApp.')}
+  catch{getSelection().selectAllChildren($('text'));say('Press and hold the message to copy it.')}
+});
+const wants=()=>({v:$('wantv').checked,f:$('wantf').checked});
+const idle=()=>{const w=wants();$('label').textContent=w.v&&w.f?'Download both':w.v?'Download video':w.f?'Download photo flyer':'Choose video or photo';$('make').disabled=!art||!$('child').value.trim()||!(w.v||w.f)};
+function reset(){describe();if(!busy){ready=[];$('share').hidden=true}run++;video=null;stale=true;$('fill').style.transform='scaleX(0)';say('');if(!busy)idle()}
+// Inside Claude the app saves files. On its own website the browser saves them, and Share opens WhatsApp directly.
+const site=!window.claude?.use;
+const browserSave={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);await new Promise(r=>setTimeout(r,900))}};
+const dl=site?Promise.resolve(browserSave):window.claude.use('downloads');
+const canShare=()=>site&&ready.length&&navigator.canShare?.({files:ready});
+$('share').addEventListener('click',async()=>{
+  try{await navigator.share({files:ready,text:message()})}
+  catch(e){if(e?.name!=='AbortError')say('Sharing did not open. The files are saved, so attach them in WhatsApp.')}
+});
+const fileName=(p,ext)=>`Birthday-${p.name.replace(/[^\p{L}\p{M}\p{N}]+/gu,'-')}-${p.day}-${MONTHS[p.month-1]}.${ext}`;
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault(); if(busy||$('make').disabled)return;
+  const w=wants(), p=who(), id=run, both=w.v&&w.f; let saved=0;
+  ready=[]; $('share').hidden=true; stop(); busy=true; $('make').disabled=true;
+  try{
+    const d=await dl; if(!d)throw{plain:'Saving is not available here. Please open this page in Chrome.'};
+    if(w.v&&!video){ // kept until the name or date changes, so a second try is instant
+      say('Please keep this page open.'); $('label').textContent='Making the video';
+      const blob=await makeVideo(p,id,x=>{$('fill').style.transform=`scaleX(${x})`;$('label').textContent=`Making the video ${Math.round(x*100)}%`});
+      video={blob,who:p};
+    }
+    if(w.f){ // the picture and the video are saved one after the other, as two files
+      $('label').textContent=both?'Saving file 1 of 2':'Saving the photo flyer'; say('Allow the download if asked.');
+      const cv=document.createElement('canvas'); flyer(cv,2,p);
+      const pic=await new Promise(r=>cv.toBlob(r,'image/jpeg',.94));
+      ready.push(new File([pic],fileName(p,'jpg'),{type:'image/jpeg'})); await d.save({filename:fileName(p,'jpg'),data:pic}); saved++;
+    }
+    if(w.v){
+      $('label').textContent=both?'Saving file 2 of 2':'Saving the video'; say('Allow the download if asked.');
+      ready.push(new File([video.blob],fileName(p,'mp4'),{type:'video/mp4'})); await d.save({filename:fileName(p,'mp4'),data:video.blob}); saved++;
+    }
+    say(both?`Both files for ${p.name} are saved. Attach them in WhatsApp.`:`Saved for ${p.name}. Attach it in WhatsApp.`);
+  }catch(x){
+    if(!x?.stopped)say(x?.plain||(x?.code==='host_unavailable'?'This app cannot save files. Open the page in Chrome and try there.':saved?'The photo flyer is saved, but the video is not. Untick Photo flyer and tap Download again.':x?.code?'The download was not finished. Tap the button to try again.':'The video could not be made. Please try again.'));
+  }
+  if(id!==run)ready=[];
+  busy=false; $('fill').style.transform='scaleX(0)'; idle(); $('share').hidden=!canShare();
+});
+for(const i of['wantv','wantf'])$(i).addEventListener('change',()=>{if(busy)return;say('');ready=[];$('share').hidden=true;idle();if($(i).checked)show(i==='wantv'?'v':'f')});
+function days(){const n=new Date(2024,+$('month').value,0).getDate(),k=Math.min(+$('day').value||1,n);$('day').innerHTML=Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');$('day').value=k}
+const now=new Date();
+$('month').innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');$('month').value=now.getMonth()+1;days();$('day').value=now.getDate();
+$('child').addEventListener('focus',e=>e.target.select());
+$('child').addEventListener('input',()=>{$('hint').hidden=true;if(!playing)start=performance.now();reset()});
+$('month').addEventListener('change',()=>{days();reset()});$('day').addEventListener('change',reset);
+loadArt().then(a=>{art=a;reset();requestAnimationFrame(frame)}).catch(()=>say('The greeting could not load. Please reload the page.'));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
