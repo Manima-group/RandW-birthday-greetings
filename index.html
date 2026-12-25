@@ -15,7 +15,7 @@
 body{margin:0;min-height:100vh;color:var(--ink);font:500 17px/1.5 'Baloo 2',system-ui,sans-serif;background:#fff3d3 radial-gradient(circle at 50% 420px,#ffd257 0 190px,#ffdc83 191px 300px,#ffe7ab 301px 430px,#fff0c8 431px 580px,#fff3d3 581px) no-repeat;overflow-x:clip}
 button{font:700 18px/1.2 'Baloo 2',system-ui,sans-serif;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #1f6fc4;outline-offset:3px}
-main{max-width:1000px;margin:auto;padding:18px 16px 175px;display:grid;gap:18px}
+main{max-width:1000px;margin:auto;padding:18px 16px 190px;display:grid;gap:18px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main>
@@ -62,7 +62,22 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:10px}
 .two button{min-height:50px;padding:0 8px;border:2px solid #0f7563;border-radius:16px;font-size:17px}#copy{background:#0f7563;color:#fff}#next{background:none;color:#0b5a4c}
 .bar{position:fixed;inset:auto 0 0;padding:12px 16px 16px;background:var(--ink);color:#fff;box-shadow:0 -8px 24px #14124a44;z-index:2}
-.by{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 -6px;color:#fff;font-size:14px;line-height:24px;text-decoration:none}.by img{width:32px;height:auto;margin-right:2px}.by b{color:var(--gold)}
+.by{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;min-height:44px;margin:10px auto -2px;padding:2px 18px 2px 12px;border-radius:22px;color:#fff;font-size:14.5px;line-height:1.2;text-decoration:none;animation:halo 3.2s ease-in-out infinite}
+.by::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:440px;height:440px;margin:-220px;background:conic-gradient(#f6b93b33 0 50%,#ff8fc0 66%,#ffd166 80%,#fffbe6 88%,#f6b93b33 92%);animation:orbit 3.6s linear infinite}
+.by::after{content:"";position:absolute;z-index:-1;inset:2px;border-radius:20px;background:linear-gradient(100deg,#1d1a63 20%,#47307f 38%,#2a55a0 50%,#47307f 62%,#1d1a63 80%) 0 0/250% 100%;animation:flow 6s linear infinite}
+.by b{font-size:16px;font-weight:800;color:var(--gold);background:linear-gradient(100deg,#ffd166 35%,#ffffff 48%,#ffb3cb 54%,#ffd166 66%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 3.2s linear infinite}
+.wings{display:flex;flex:none;height:32px;perspective:90px;filter:drop-shadow(0 0 5px #ffd166cc);animation:lift 1.8s ease-in-out infinite}
+.wings i{display:block;height:32px;background:url(manima-emblem-white.png) 0 0/47px 32px no-repeat}
+.wings i:nth-child(1){width:13px;transform-origin:100% 50%;animation:flapl 1.8s ease-in-out infinite}
+.wings i:nth-child(2){width:21px;background-position:-13px 0}
+.wings i:nth-child(3){width:13px;background-position:-34px 0;transform-origin:0 50%;animation:flapr 1.8s ease-in-out infinite}
+.bar .by{font-size:13px;line-height:1.1;padding:4px 24px 4px 14px}.bar .by b{display:block;font-size:17px;white-space:nowrap}
+@keyframes orbit{to{transform:rotate(1turn)}}
+@keyframes flow{from{background-position:125% 0}to{background-position:-41.7% 0}}
+@keyframes halo{50%{box-shadow:0 0 20px 2px #ffd16688}}
+@keyframes lift{50%{transform:translateY(-2.5px)}}
+@keyframes flapl{50%{transform:rotateY(52deg)}}
+@keyframes flapr{50%{transform:rotateY(-52deg)}}
 #msg{margin:0 0 8px;text-align:center;font-weight:600;line-height:1.35}#msg:empty{display:none}
 #make{position:relative;overflow:hidden;width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(#cf1c66,#8d0a45);box-shadow:0 0 0 2px var(--gold);color:#fff;font-size:20px}
 #make span{position:relative}#make:disabled{background:#5b4a70;cursor:default}
@@ -83,14 +98,14 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 <p class="lab">WhatsApp message <span id="count" aria-live="polite"></span></p>
 <div id="text"></div>
 <div class="two"><button type="button" id="copy">Copy message</button><button type="button" id="next">Next message</button></div>
-<div class="bar"><p id="msg" role="status"></p><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download both</span></button><button id="share" type="button" hidden>Share to WhatsApp</button><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><img src="manima-emblem-white.png" width="188" height="128" alt="">Developed by <b>Manima AI-Tech Solutions</b></a></div>
+<div class="bar"><p id="msg" role="status"></p><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download both</span></button><button id="share" type="button" hidden>Share to WhatsApp</button><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></div>
 </form>
 </main>
 <style>
 footer{display:none}
-@media(min-width:800px){footer{display:block;padding:12px 24px;background:var(--ink)}footer .by{display:flex;margin:0}}
+@media(min-width:800px){footer{display:block;padding:10px 24px;background:var(--ink)}footer .by{display:flex;margin:0 auto}}
 </style>
-<footer><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><img src="manima-emblem-white.png" width="188" height="128" alt="">Developed by <b>Manima AI-Tech Solutions</b></a></footer>
+<footer><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></footer>
 <script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script>
 <script>
 {
