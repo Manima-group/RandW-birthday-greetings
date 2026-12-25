@@ -1,4 +1,4 @@
-# Krishna birthday greeting
+# Roots & Wings birthday wishes
 
 Makes a birthday video and photo flyer for each child, on the phone itself. There is no server, and names and dates are not stored or sent anywhere. Do not add student lists to this repository.
 
@@ -13,3 +13,5 @@ Makes a birthday video and photo flyer for each child, on the phone itself. Ther
 - `music.js`: birthday tune
 - `assets.js`: fonts, portraits and logos
 - `mp4-muxer.js`: third-party library, MIT licence
+
+Designed and developed by [Manima AI-Tech Solutions](https://www.manima.co.in).
