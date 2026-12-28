@@ -195,10 +195,8 @@ async function makeVideo(p,id,progress){
   mux.finalize(); return new Blob([target.buffer],{type:'video/mp4'});
 }
 // WhatsApp shows words between *stars* in bold.
-// These blessing lines are the same in every message.
-const common=n=>`May Krishna always hold your hand, may Srila Prabhupada's blessings guide you, and may you grow with deep roots and strong wings. 🪷
-
-Let us all wish *${n}* together! 🙏`;
+// This line is the same in every message.
+const common=n=>`Let us all wish *${n}* together! 🙏`;
 const MESSAGES=[
 (n,d)=>`🪷 *HARE KRISHNA!* 🪷
 
@@ -218,6 +216,8 @@ With love,
 🎈 *${d}*
 
 🎂 *Happy Krishna Conscious Birthday to you, ${n}!* 🎂
+
+May Krishna always hold your hand, may Srila Prabhupada's blessings guide you, and may you grow with deep roots and strong wings. 🪷
 
 ${common(n)}
 
