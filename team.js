@@ -13,6 +13,8 @@ async function login(password){keep(null);const r=await ask({do:'login',password
 const worker=on&&'serviceWorker'in navigator?navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).catch(()=>null):Promise.resolve(null);
 const can='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 const apple=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const blocked=apple?'On your iPhone open Settings, Notifications, choose this app and turn on Allow Notifications. Then come back here.':
+  '1. Open phone Settings, then Apps. Choose R&W Birthday Wishes, or Chrome if it is not there. Turn on Notifications.\n2. Open this page in Chrome. Tap the icon to the left of the web address, then Permissions, and allow Notifications.\n3. Come back here and tap Try again.';
 const raw=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const flat=s=>{const j=s.toJSON();return{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth}};
 // Subscribes this phone and tells the Sheet. Also repairs an alert that the phone has dropped.
@@ -25,15 +27,13 @@ async function link(){
 }
 async function alerts(){ // must be called from a tap
   const p=await Notification.requestPermission();
-  if(p!=='granted')throw{plain:p==='default'?'The phone did not get your answer. Tap Turn on alerts again, then tap Allow.':
-    apple?'Alerts are off. On your iPhone open Settings, Notifications, choose this app, and turn on Allow Notifications. Then come back and tap Turn on alerts.':
-    'Alerts are switched off for this app. To fix it:\n1. Phone Settings, Apps, Chrome, Notifications: turn on.\n2. Open this page in Chrome. Tap the icon to the left of the web address, then Permissions, then Notifications: Allow.\n3. Come back here and tap Turn on alerts.'};
+  if(p!=='granted')throw{plain:p==='default'?'Please tap Turn on notifications again, then tap Allow.':blocked};
   try{await link()}catch(x){throw x.plain?x:{plain:'Alerts could not start. Please try again in Chrome.'}}
 }
 const test=async()=>{if(!(await ask({do:'test'})).ok){keep({...me,sub:null});await link();if(!(await ask({do:'test'})).ok)throw{plain:'The test alert could not be sent. Please try again.'}}};
 async function logout(){try{await ask({do:'logout'})}catch{}try{await(await(await worker)?.pushManager.getSubscription())?.unsubscribe()}catch{}keep(null)}
 let prompt=window.installAsk||null;const later=[];addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;later.forEach(f=>f())});addEventListener('appinstalled',()=>{prompt=null;later.forEach(f=>f())});
-return{on,login,logout,alerts,test,apple,can,list:()=>ask({do:'list'}),sent:ids=>ask({do:'sent',ids}),
+return{blocked,on,login,logout,alerts,test,apple,can,list:()=>ask({do:'list'}),sent:ids=>ask({do:'sent',ids}),
   repair:()=>can&&Notification.permission==='granted'&&me?link().catch(()=>{}):null,
   get signedIn(){return!!me},get alertsOn(){return can&&Notification.permission==='granted'&&!!me?.sub},
   get canInstall(){return!!prompt},install:async()=>{const p=prompt;prompt=null;await p?.prompt();later.forEach(f=>f())},onInstall:f=>later.push(f)};
