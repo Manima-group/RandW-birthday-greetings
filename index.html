@@ -48,6 +48,18 @@ form{display:contents}.set,.wa{background:#fffdf7;border-radius:22px;padding:14p
 label{display:block;font-weight:700;margin:0 0 5px}
 input,select{width:100%;height:56px;padding:0 16px;border:2px solid #ecd49a;border-radius:16px;background:#fff;color:var(--ink);font:600 19px 'Baloo 2',system-ui,sans-serif}
 input{font-size:22px;font-weight:700}input:focus,select:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 4px #a80c5222}
+/* birthday list */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.top label{margin:0}
+#openlist{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap}
+#today{margin:0 0 10px;font-size:15px}#today[hidden]{display:none!important}#chips{display:flex;gap:8px;overflow-x:auto;padding:6px 3px 4px;margin:0 -3px}
+#chips button{flex:none;min-height:40px;padding:0 14px;border:2px solid var(--rose);border-radius:20px;background:#fff;color:var(--rose);font-size:15px}#chips button[aria-pressed=true]{background:var(--rose);color:#fff}#chips button.done{border-color:#0f7563;color:#0b5a4c;background:#e3f6ec}
+dialog{width:min(620px,calc(100vw - 20px));max-height:min(92dvh,760px);padding:0;border:0;border-radius:24px;background:#fffdf7;color:var(--ink);box-shadow:0 0 0 3px var(--gold),0 30px 80px #14124a88}dialog::backdrop{background:#14124acc}
+.dl{padding:18px;display:grid;gap:14px}.dl h2{margin:0;font:700 28px/1.1 'Oleo Script',Georgia,serif;color:var(--rose)}.dl h3{margin:6px 0 0;font-size:17px}.dl p{margin:0;line-height:1.4}
+.dl{grid-template-columns:minmax(0,1fr)}.dl header{grid-area:auto!important;display:flex!important;justify-content:space-between;align-items:center;text-align:left;gap:12px}#shut{min-width:44px;min-height:44px;border:0;border-radius:22px;background:#f3e6c8;font-size:16px;padding:0 16px}
+.big{min-height:50px;padding:0 18px;border:0;border-radius:16px;background:#0f7a3d;color:#fff;font-size:17px}.row{display:flex;flex-wrap:wrap;gap:10px}.line{min-height:44px;padding:0 14px;border:2px solid #0f7563;border-radius:14px;background:none;color:#0b5a4c;font-size:15px}.line.red{border-color:var(--rose);color:var(--rose)}
+.dl ul{list-style:none;margin:0;padding:0}.dl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #ecd49a;line-height:1.3}.dl li small{display:block;font-size:14px;color:#55537a}.dl li button{flex:none}.dl li>div{flex:1;font-weight:700}.dl li small{font-weight:500}
+#lwarn{padding:10px 14px;border-radius:14px;background:#fdeaf2;color:#7d0840}#lwarn:empty,#lnote:empty{display:none}
+[data-has="0"] .has,[data-has="1"] .none{display:none}
 #hint{margin:6px 0 0;font-size:15px;color:#55537a}
 .date{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-top:16px}
 fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;margin:0 0 8px}
@@ -88,25 +100,25 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 #share.go{background:#12873f;animation:halo 1.6s ease-in-out infinite}
 .acts{display:grid;gap:12px}.acts.two-up{gap:8px}.two-up .save{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:600}
 .two-up #make{width:auto;min-width:112px;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:14px;background:none;box-shadow:none;color:inherit;font-size:15px}.two-up #make:disabled{background:none;opacity:.6}.two-up #share{font-size:20px}
-#only[hidden],#live[hidden]{display:none}#live{display:grid;place-items:center;min-height:54px;padding:0 12px;border-radius:18px;background:#0f7a3d;box-shadow:0 0 0 2px var(--gold);color:#fff;font-weight:700;font-size:17px;text-align:center;text-decoration:none}
+#only[hidden],#live[hidden],.save[hidden]{display:none!important}#resend{min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:14px;background:none;font-size:15px}#live{display:grid;place-items:center;min-height:54px;padding:0 12px;border-radius:18px;background:#0f7a3d;box-shadow:0 0 0 2px var(--gold);color:#fff;font-weight:700;font-size:17px;text-align:center;text-decoration:none}
 #make.ready{background:#0f7563}
 /* Phone: preview beside the choices, so everything needed is on the first screen */
 main{grid-template:"head head" "show set" "wa wa"/minmax(0,.86fr) minmax(0,1fr);gap:14px 14px;padding:12px 12px 210px;align-items:start}
-header{grid-area:head}.show{grid-area:show;gap:12px}.set{grid-area:set}.wa{grid-area:wa}
+main>header{grid-area:head}.show{grid-area:show;gap:12px}.set{grid-area:set}.wa{grid-area:wa}
 .brand .mark{width:54px}.brand .word{width:146px}.brand small{font-size:11px}h1{margin-top:6px;font-size:clamp(21px,6.6vw,34px)}header p{margin-top:2px;font-size:14px}
 .stage{width:calc(100% - 16px);border-radius:16px}.tabs{padding:4px;gap:2px;max-width:100%}.tabs button{padding:0 10px;font-size:14px}#play{min-height:44px;padding:0 14px 0 10px;font-size:15px}
 input,select{height:48px;padding:0 10px;font-size:17px}input{font-size:19px}#hint{font-size:13px;line-height:1.3}.date{margin-top:10px;gap:8px;grid-template-columns:1fr 1.5fr}
 fieldset{margin-top:12px}legend{margin-bottom:5px}.pick{grid-template-columns:1fr;gap:8px}.pick label{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 42px 6px 10px;border-radius:14px}.pick svg{width:24px;height:24px;margin:0;flex:none}.pick b{font-size:16px}.pick span{display:none}.pick input{width:24px;height:24px;right:10px;top:calc(50% - 12px)}
 .lab{margin:0 0 8px}
-@media(max-width:599px){select{padding:0 2px 0 8px}.tabs button{white-space:nowrap;padding:0 9px;font-size:13px}.pick b{font-size:15px;line-height:1.1}}
+@media(max-width:599px){.top{flex-direction:column-reverse;align-items:stretch;gap:8px}#openlist{min-height:42px;font-size:15px}select{padding:0 2px 0 8px}.tabs button{white-space:nowrap;padding:0 9px;font-size:13px}.pick b{font-size:15px;line-height:1.1}}
 @media(min-width:900px) and (max-width:1150px){.pick svg{display:none!important}#text{font-size:13px!important;line-height:1.36!important}}
 @media(min-width:600px) and (max-width:899px){.stage{width:min(100%,300px)}.set{padding:20px}}
 /* Computer: three columns that fit the window, with nothing to scroll */
-@media(min-width:900px){
+@media(min-width:900px){#today{display:flex;align-items:center;gap:12px;margin:0 0 4px}#tcount{flex:none}#chips{padding:3px 3px 5px}#chips button{min-height:36px}.top{margin-bottom:4px}#msg{font-size:15px;line-height:1.25;margin-bottom:6px}
 body{min-height:100dvh;display:grid;grid-template-rows:1fr auto;background-position:-24vw 0}
 main{width:100%;max-width:1560px;grid-template:"show head head" auto "show set wa" auto "show bar wa" 1fr/auto minmax(290px,1fr) minmax(330px,1.25fr);gap:clamp(8px,1.7vh,18px) clamp(18px,2.4vw,40px);padding:clamp(10px,2vh,22px) clamp(18px,2.6vw,44px)}
 .show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 222px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 22px 0 16px;font-size:16px}
-header{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);text-align:left}.brand{flex:none}.brand .mark{width:clamp(52px,9.4vh,88px)}.brand .word{width:clamp(140px,24vh,216px)}.brand small{font-size:13px}
+main>header{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);text-align:left}.brand{flex:none}.brand .mark{width:clamp(52px,9.4vh,88px)}.brand .word{width:clamp(140px,24vh,216px)}.brand small{font-size:13px}
 h1{margin:0;font-size:clamp(26px,min(3.1vw,5.4vh),48px);line-height:1.05}header p{margin-top:4px;font-size:clamp(14px,2vh,18px)}
 .set,.wa{padding:clamp(12px,2.2vh,24px) clamp(16px,1.6vw,26px)}.wa{align-self:stretch;display:flex;flex-direction:column}
 input,select{height:clamp(42px,6.2vh,54px);font-size:18px;padding:0 14px}input{font-size:20px}.date{margin-top:clamp(6px,1.5vh,16px)}
@@ -117,7 +129,8 @@ fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;ga
 </style>
 <form id="form">
 <div class="set">
-<label for="child">Child's name</label>
+<div id="today" hidden><b id="tcount"></b><div id="chips"></div></div>
+<div class="top"><label for="child">Child's name</label><button type="button" id="openlist">Birthday list</button></div>
 <input id="child" type="text" maxlength="40" autocomplete="off" placeholder="Type the name" value="Radhika">
 <p id="hint">Radhika is a sample. Type the child's name here.</p>
 <div class="date"><div><label for="day">Day</label><select id="day"></select></div><div><label for="month">Month</label><select id="month"></select></div></div>
@@ -131,15 +144,26 @@ fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;ga
 <div id="text"></div>
 <div class="two"><button type="button" id="copy">Copy message</button><button type="button" id="next">Next message</button></div>
 </div>
-<div class="bar"><p id="msg" role="status"></p><div class="acts"><button id="share" type="button" disabled hidden><i id="sfill"></i><span id="slabel">Share to WhatsApp</span></button><a id="live" href="https://manima-group.github.io/RandW-birthday-greetings/" target="_blank" rel="noopener" hidden>Open the website to share on WhatsApp</a><div class="save"><span id="only" hidden>Use only if sharing fails:</span><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download video</span></button></div></div><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></div>
+<div class="bar"><p id="msg" role="status"></p><div class="acts"><button id="share" type="button" disabled hidden><i id="sfill"></i><span id="slabel">Share to WhatsApp</span></button><a id="live" href="https://manima-group.github.io/RandW-birthday-greetings/" target="_blank" rel="noopener" hidden>Open the website to share on WhatsApp</a><div class="save" id="again" hidden><span id="agtext"></span><button id="resend" type="button">Send again</button></div><div class="save" id="save"><span id="only" hidden>Use only if sharing fails:</span><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download video</span></button></div></div><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></div>
 </form>
 </main>
+<dialog id="list" aria-labelledby="ltitle"><div class="dl" data-has="0">
+<header><h2 id="ltitle">Birthday list</h2><button type="button" id="shut">Close</button></header>
+<p class="none">Choose your Excel file once. After that, this page shows each day's birthdays when you open it.</p>
+<p class="none">The file needs a first row with <b>Name</b> and <b>Date of birth</b>. You can also add <b>Batch</b> and <b>WhatsApp group</b>.</p>
+<p>Your list stays on this device only. It is never uploaded, and the birth year is not kept.</p>
+<div class="row"><button type="button" class="big none" id="pickfile">Choose Excel file</button><button type="button" class="line none" id="sample">Try with sample children</button></div>
+<input type="file" id="xl" accept=".xlsx,.csv,.xls" hidden aria-label="Excel file">
+<p id="lnote" role="status"></p><p id="lwarn"></p>
+<div class="has"><h3 id="lday"></h3><ul id="lnow"></ul><h3>Coming up</h3><ul id="lnext"></ul></div>
+<div class="row has"><button type="button" class="line" id="again2">Use a new Excel file</button><button type="button" class="line red" id="forget">Remove list</button></div>
+</div></dialog>
 <style>
 footer{display:none}
 @media(min-width:900px){footer{display:block;padding:6px 24px;background:var(--ink)}footer .by{display:flex;margin:0 auto}}
 </style>
 <footer><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></footer>
-<script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script>
+<script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), {drawScene,drawFlyer,LENGTH,FH,MONTHS}=Greeting, FPS=30, VW=720, VH=1280;
@@ -238,7 +262,7 @@ ${common(n)}
 With love,
 *Gaurangadham Roots & Wings family*
 *HARE KRISHNA* 🙏`];
-let pickMsg=0, ready=[];
+let pickMsg=0, ready=[], sent=false;
 const message=()=>{const p=who();return MESSAGES[pickMsg](p.name.replace(/\*/g,''),`${p.day} ${MONTHS[p.month-1]}`)};
 const describe=()=>{$('count').textContent=`${pickMsg+1} of ${MESSAGES.length}`;$('text').replaceChildren(...message().split(/\*([^*\n]+)\*/).map((x,i)=>{if(i%2){const b=document.createElement('b');b.textContent=x;return b}return x}))};
 $('next').addEventListener('click',()=>{pickMsg=(pickMsg+1)%MESSAGES.length;describe()});
@@ -257,12 +281,14 @@ $('share').hidden=$('only').hidden=!sharing; $('live').hidden=site; document.que
 const idle=()=>{
   const w=wants(), off=!art||!$('child').value.trim()||!(w.v||w.f);
   $('label').textContent=sharing?'Download':w.v?'Download video':'Download photo flyer';
-  $('slabel').textContent=ready.length?'Tap to send now':'Share to WhatsApp';
+  const it=w.v?'video':'photo';
+  $('slabel').textContent=sent?'2. Send the message':ready.length?`1. Send the ${it}`:'Share to WhatsApp';
   $('share').classList.toggle('go',ready.length>0);
+  $('again').hidden=!sent; $('save').hidden=sent; $('agtext').textContent=`Did the ${it} not go?`;
   $('fill').style.transform=$('sfill').style.transform='scaleX(0)';
   $('make').disabled=$('share').disabled=off;
 };
-function reset(){run++;ready=[];video=null;stale=true;describe();say('');if(!busy)idle()}
+function reset(){run++;ready=[];sent=false;video=null;stale=true;describe();say('');if(!busy)idle()}
 const fileName=(p,ext)=>`Birthday-${p.name.replace(/[^\p{L}\p{M}\p{N}]+/gu,'-')}-${p.day}-${MONTHS[p.month-1]}.${ext}`;
 // Makes the chosen files. The video is kept until the name or date changes, so using it again is instant.
 async function build(p,w,id,bar,label){
@@ -280,21 +306,23 @@ async function build(p,w,id,bar,label){
   return files;
 }
 const begin=()=>{stop();busy=true;$('make').disabled=$('share').disabled=true};
+// WhatsApp gets two separate posts, in order: first the video or photo, then the message.
 const send=async()=>{
-  navigator.clipboard?.writeText(message()).catch(()=>{}); // some WhatsApp versions drop the caption, so it is ready to paste
-  await navigator.share({files:ready,text:message()});
-  say('If the message is missing in WhatsApp, paste it. It is already copied.');
+  const it=wants().v?'video':'photo';
+  if(!sent){await navigator.share({files:ready}); sent=true; idle(); say(`Step 2: after the ${it} is sent, come back and send the message to the same group.`)}
+  else{await navigator.share({text:message()}); sent=false; ready=[]; markSent(); idle(); say(nextUp()||'Done. Please check both in your WhatsApp group.')}
 };
+$('resend').addEventListener('click',()=>{sent=false;idle();say('')});
 $('share').addEventListener('click',async()=>{
   if(busy||$('share').disabled)return;
   const p=who(), id=run;
   try{
-    if(!ready.length){begin(); ready=await build(p,wants(),id,'sfill','slabel'); busy=false; idle(); say(`Ready for ${p.name}. Tap the green button to send.`)}
+    if(!ready.length){begin(); ready=await build(p,wants(),id,'sfill','slabel'); busy=false; idle(); say(`Ready for ${p.name}. Step 1: tap to send, then choose your group.`)}
     await send();
   }catch(x){
     // Phones open the share menu only right after a tap, so a long video needs a second tap.
     if(busy){busy=false;idle();if(!x?.stopped)say(x?.plain||'The files could not be made. Please try again.')}
-    else if(x?.name!=='AbortError'&&x?.name!=='NotAllowedError')say('Sharing did not open. Tap the small Download button, then attach the files in WhatsApp.');
+    else if(x?.name!=='AbortError'&&x?.name!=='NotAllowedError')say(sent?'Sharing did not open. Use Copy message, then paste it in WhatsApp.':'Sharing did not open. Tap the small Download button, then attach the files in WhatsApp.');
   }
 });
 $('form').addEventListener('submit',async e=>{
@@ -314,14 +342,57 @@ $('form').addEventListener('submit',async e=>{
   }
   busy=false; idle();
 });
-for(const i of['wantv','wantf'])$(i).addEventListener('change',()=>{ready=[];if(busy){run++;return}say('');idle();if($(i).checked)show(i==='wantv'?'v':'f')});
+for(const i of['wantv','wantf'])$(i).addEventListener('change',()=>{ready=[];sent=false;if(busy){run++;return}say('');idle();if($(i).checked)show(i==='wantv'?'v':'f')});
 function days(){const n=new Date(2024,+$('month').value,0).getDate(),k=Math.min(+$('day').value||1,n);$('day').innerHTML=Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');$('day').value=k}
 const now=new Date();
 $('month').innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}">${innerWidth<600?m.slice(0,3):m}</option>`).join('');$('month').value=now.getMonth()+1;days();$('day').value=now.getDate();
 $('child').addEventListener('focus',e=>e.target.select());
 $('child').addEventListener('input',()=>{$('hint').hidden=true;if(!playing)start=performance.now();reset()});
 $('month').addEventListener('change',()=>{days();reset()});$('day').addEventListener('change',reset);
-loadArt().then(a=>{art=a;reset();requestAnimationFrame(frame)}).catch(()=>say('The greeting could not load. Please reload the page.'));
+// Birthday list, kept in this browser only
+const KEY='rw-birthdays',SENT='rw-sent';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let kids=load(KEY,[]), badRows=[], current=null;
+const dayKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`, idOf=c=>[c.name,c.group,c.d,c.m].join('|');
+const sentToday=()=>{const x=load(SENT,{});return x.day===dayKey(new Date())?x.ids:[]};
+const todays=()=>{const t=new Date();return kids.filter(c=>Birthdays.on(c,t)).sort(Birthdays.order)};
+function markSent(){if(current&&who().name===current.name){keep(SENT,{day:dayKey(new Date()),ids:[...new Set([...sentToday(),idOf(current)])]});chips()}}
+const nextUp=()=>{const l=todays(),left=l.filter(c=>!sentToday().includes(idOf(c)));return !l.length?'':left.length?`Sent. Next: ${left[0].name}. Tap the name above.`:'All of today\'s greetings are sent.'};
+function useChild(c){
+  current=c; $('child').value=c.name; $('month').value=c.m; days(); $('day').value=c.d; $('hint').hidden=true;
+  pickMsg=Math.max(0,todays().findIndex(x=>idOf(x)===idOf(c)))%MESSAGES.length; // a different message for each child
+  reset(); chips(); if(!playing)start=performance.now(); if($('list').open)$('list').close();
+  if(c.group)say(`${c.name}: send to ${c.group}`);
+}
+const el=(t,x,p={})=>Object.assign(document.createElement(t),{textContent:x},p);
+function chips(){
+  const l=todays(),done=sentToday(); $('today').hidden=!l.length;
+  $('tcount').textContent=l.length===1?"Today's birthday":`Today's birthdays: ${l.length}`;
+  $('chips').replaceChildren(...l.map(c=>{const ok=done.includes(idOf(c)),b=el('button',c.name+(ok?' ✓':''),{type:'button',className:ok?'done':''});b.setAttribute('aria-pressed',current&&idOf(current)===idOf(c)&&who().name===c.name);b.addEventListener('click',()=>{if(!busy)useChild(c)});return b}));
+}
+function item(c,when,btn){const li=el('li',''),d=el('div',c.name);d.append(el('small',[when,c.group||c.batch].filter(Boolean).join(', ')));li.append(d);if(btn){const b=el('button',btn,{type:'button',className:'line'});b.addEventListener('click',()=>{if(!busy)useChild(c)});li.append(b)}return li}
+function drawList(){
+  const t=new Date(),done=sentToday(),l=todays(); document.querySelector('.dl').dataset.has=kids.length?1:0;
+  $('lday').textContent=`Today, ${t.getDate()} ${MONTHS[t.getMonth()]}`;
+  $('lnow').replaceChildren(...(l.length?l.map(c=>item(c,done.includes(idOf(c))?'Sent':'','Make greeting')):[el('li','No birthdays today')]));
+  const up=[];for(let i=1;i<365&&up.length<5;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);for(const c of kids.filter(c=>Birthdays.on(c,d)).sort(Birthdays.order))up.push(item(c,i===1?'Tomorrow':`${d.getDate()} ${MONTHS[d.getMonth()]}`))}
+  $('lnext').replaceChildren(...up);
+  $('lwarn').textContent=badRows.length?`Please check these rows in your Excel. The name or date of birth is missing or unclear: ${badRows.slice(0,8).map(b=>`row ${b.row}${b.name?` (${b.name})`:''}`).join(', ')}${badRows.length>8?` and ${badRows.length-8} more`:''}`:'';
+}
+function setKids(list,bad,note){kids=list;badRows=bad;current=null;const ok=keep(KEY,list.length?list:null);$('lnote').textContent=ok?note:note+' This browser could not save the list, so you will need to choose it again next time.';chips();drawList()}
+$('openlist').addEventListener('click',()=>{$('lnote').textContent='';drawList();$('list').showModal()});
+$('shut').addEventListener('click',()=>$('list').close());
+$('list').addEventListener('click',e=>{if(e.target===$('list'))$('list').close()});
+for(const i of['pickfile','again2'])$(i).addEventListener('click',()=>$('xl').click());
+$('xl').addEventListener('change',async()=>{const f=$('xl').files[0];$('xl').value='';if(!f)return;$('lnote').textContent='Reading the file';
+  try{const{list,bad}=await Birthdays.read(f);if(!list.length)throw{plain:'No birthdays were found in this file.'};setKids(list,bad,`${list.length} children added.`)}
+  catch(x){$('lnote').textContent=x?.plain||'This file could not be read. Please save it as .xlsx and try again.'}});
+$('sample').addEventListener('click',()=>{const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return{d:t.getDate(),m:t.getMonth()+1}};
+  setKids([['Radhika',0,'A'],['Gopal',0,'A'],['Tulasi',0,'B'],['Govinda',1,'A'],['Vrinda',1,'B'],['Yamuna',9,'A']].map(([n,k,b])=>({name:n,...d(k),batch:'Batch '+b,group:'Sample group '+b})),[],'Sample children added. Remove this list when you are ready to use your own.')});
+$('forget').addEventListener('click',()=>{keep(SENT,null);setKids([],[],'The list is removed from this device.')});
+let seen=dayKey(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==dayKey(new Date())){seen=dayKey(new Date());chips()}});
+$('child').addEventListener('input',chips); chips();
+loadArt().then(a=>{art=a;reset();const first=todays().find(c=>!sentToday().includes(idOf(c)));if(first)useChild(first);requestAnimationFrame(frame)}).catch(()=>say('The greeting could not load. Please reload the page.'));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
