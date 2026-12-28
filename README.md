@@ -10,7 +10,7 @@ Makes a birthday video and photo flyer for each child, on the phone itself. Ther
 ## Files
 - `index.html`: page, buttons and WhatsApp messages (`MESSAGES`)
 - `krishna.js`: artwork. `drawScene` is the video, `drawFlyer` is the photo flyer
-- `music.js`: birthday tune
+- `music.js`: original devotional tune (raga style)
 - `assets.js`: fonts, portraits and logos
 - `mp4-muxer.js`: third-party library, MIT licence
 

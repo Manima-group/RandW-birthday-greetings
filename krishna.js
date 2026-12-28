@@ -1,8 +1,8 @@
 // Birthday greeting artwork.
-// Greeting.drawScene(ctx, t, {name, day, month}, art)  one moment of the 13 second film, on a 1080 x 1920 stage
+// Greeting.drawScene(ctx, t, {name, day, month}, art)  one moment of the 25 second film, on a 1080 x 1920 stage
 // Greeting.drawFlyer(ctx, {name, day, month}, art)     the photo flyer, 1080 x 1680
 {
-const TAU=Math.PI*2, W=1080, H=1920, FH=1680, LENGTH=13, SUN=[540,900], SHORE=1250;
+const TAU=Math.PI*2, W=1080, H=1920, FH=1680, LENGTH=25, SUN=[540,900], SHORE=1250;
 const MONTHS='January February March April May June July August September October November December'.split(' ');
 const NAVY='#14124a', ROSE='#a80c52', CREAM='#fff6dc', NAME="'Baloo 2','Baloo Tammudu 2',system-ui,sans-serif";
 const clamp=x=>x<0?0:x>1?1:x, mix=(a,b,t)=>a+(b-a)*t;
@@ -174,8 +174,8 @@ function twinkle(c,x,y,s,a){c.save();c.globalAlpha*=a;c.translate(x,y);c.scale(s
 
 /* ---------- film ---------- */
 function drawScene(c,t,who,art,tap=-9){
-  // 0-3 wave and wish, 3-7.8 flute, 7.8-10.4 Krishna speaks, 10.4-13 petal shower. The name is always on screen.
-  const push=1+.05*ease(t,3,6.5)-.05*ease(t,7.4,8.4), bx=Math.sin(t*.45)*7, layer=(img,z,m)=>{c.save();c.translate(540+bx*m,960);c.scale(z,z);c.drawImage(img,-540,-960,W,H);c.restore()};
+  // 0-3 wave and wish, 3-9.7 flute, 9.9-13.6 birthday wish, 13.7-17.5 Sanskrit blessing, 17.7-25 petals, flute and a last wave. The name is always on screen.
+  const push=1+.05*ease(t,3,8)-.05*ease(t,9.4,10.4), bx=Math.sin(t*.45)*7, layer=(img,z,m)=>{c.save();c.translate(540+bx*m,960);c.scale(z,z);c.drawImage(img,-540,-960,W,H);c.restore()};
   const Z=d=>1.02+(push-1)*d;
   c.drawImage(sky(),0,0);
   c.save();c.globalCompositeOperation='lighter';c.translate(...SUN);c.rotate(t*.05);c.globalAlpha=.13;for(let i=0;i<18;i++){c.rotate(TAU/18);c.fillStyle=lin(c,0,0,0,-900,'#ffe9a0','#ffd06a55','#ffd06a00');c.beginPath();c.moveTo(0,0);c.lineTo(i%2?-34:-66,-950);c.lineTo(i%2?34:66,-950);c.fill()}c.restore();
@@ -187,27 +187,29 @@ function drawScene(c,t,who,art,tap=-9){
   const bob=Math.sin(t*1.5)*6,ty=t-tap,gig=ty>=0&&ty<1.6?1:0;O(c,540,1524+bob*.4,390,62,rad(c,540,1524,390,'#050424cc','#05042466','#05042400'));O(c,540,1570,260,60,rad(c,540,1570,260,'#ff7fae55','#ff7fae00'));
   at(c,540,1496+bob,Math.sin(t*1.1)*.008,.94,()=>{
     lotusBack(c,1);
-    const play=ease(t,2.7,3.2)*(1-ease(t,7.5,8)),wave=Math.max(1-ease(t,2.3,2.8),ease(t,10.2,10.7)),b=t%3.1,says=t>7.95&&t<10.1;
-    const joy=gig||(t>.9&&t<2)||(t>4&&t<5.6)||(t>6.3&&t<7.3)||t>11&&t<12.3?1:0,hop=gig?-Math.abs(Math.sin(ty*9))*16*(1-ty/1.6):t>10.6?-Math.abs(Math.sin((t-10.6)*4.5))*9*(1-ease(t,12,12.8)):0;
+    const play=ease(t,2.7,3.2)*(1-ease(t,9.4,9.9))+ease(t,18,18.5)*(1-ease(t,21.6,22.1)),wave=Math.max(1-ease(t,2.3,2.8),ease(t,22,22.5)),b=t%3.1,says=(t>10.1&&t<13)||(t>13.9&&t<16.9);
+    const joy=gig||(t>.9&&t<2)||(t>4&&t<5.6)||(t>7&&t<8.6)||(t>19.4&&t<21)||(t>22.8&&t<24.3)?1:0,hop=gig?-Math.abs(Math.sin(ty*9))*16*(1-ty/1.6):t>22.4?-Math.abs(Math.sin((t-22.4)*4.5))*9*(1-ease(t,24,24.8)):0;
     c.save();c.translate(0,-22+hop);c.translate(0,-452);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.22;c.drawImage(glow('#ffc070'),-400,-470,800,800);c.restore();
     krishna(c,t,{silk:1,play,wave:gig&&play<.1?1:wave,open:b>2.9?Math.abs((b-3)/.1):1,joy,talk:says?.5+.5*Math.sin(t*15):gig?1:.4,lift:says?.6:.15,look:.5*Math.sin(t*.9)});c.restore();
     lotusFront(c,1)});
-  if(t>3.1&&t<8.6)for(let i=0;i<8;i++){const u=(t-3.1-i*.56)/2.1;if(u<0||u>1)continue;const x=290-u*140+Math.sin(u*7+i)*24,y=1110-u*360;c.globalAlpha=Math.sin(u*Math.PI);c.drawImage(glow('#ffe08a'),x-55,y-85,120,120);at(c,x,y,Math.sin(u*5)*.25,1.1,()=>{O(c,0,0,17,13,ROSE,-.35);P(c,i%2?'M15-4V-66C30-52 44-48 40-26':'M15-4V-62',null,ROSE,7);O(c,-3,-3,6,4,'#ffffff88',-.35)});c.globalAlpha=1}
+  for(let i=0;i<31;i++){const b0=3.1+i*.58,u=(t-b0)/2.1;if(u<0||u>1||(b0>8&&b0<18.3)||b0>20.6)continue;const x=290-u*140+Math.sin(u*7+i)*24,y=1110-u*360;c.globalAlpha=Math.sin(u*Math.PI);c.drawImage(glow('#ffe08a'),x-55,y-85,120,120);at(c,x,y,Math.sin(u*5)*.25,1.1,()=>{O(c,0,0,17,13,ROSE,-.35);P(c,i%2?'M15-4V-66C30-52 44-48 40-26':'M15-4V-62',null,ROSE,7);O(c,-3,-3,6,4,'#ffffff88',-.35)});c.globalAlpha=1}
   c.restore();
   toran(c,t);
   c.save();c.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const y=1950-((t*(26+50*rnd(i))+rnd(i+9)*2000)%2000),r=8+26*rnd(i+30)*rnd(i+4);c.globalAlpha=(.25+.45*Math.abs(Math.sin(t*1.4+i)));c.drawImage(glow('#ffd06a'),rnd(i+60)*W+Math.sin(t*.7+i)*30-r,y-r,r*2,r*2)}c.restore();
   // petals fall from the first moment, and shower at the end
   const leaf=(i,y)=>{const big=i%9===0?2:1;at(c,rnd(i+20)*W+Math.sin(t*1.4+i)*50,y,t*(1+rnd(i))+i,big,()=>{c.scale(1,.35+.6*Math.abs(Math.sin(t*2.2+i)));c.globalAlpha=big>1?.55:.95;c.drawImage(petal(i%3?0:1),-9,-24,18,46)})};
   for(let i=0;i<20;i++)leaf(i,(t*(130+rnd(i)*160)+rnd(i+3)*2100)%2100-90);
-  if(t>10.2)for(let i=20;i<76;i++){const y=(t-10.2-rnd(i+80)*1.2)*(260+rnd(i)*300)-90;if(y>-80&&y<2000)leaf(i,y)}
+  if(t>17.7)for(let i=20;i<100;i++){const y=(t-17.7-rnd(i+80)*4.6)*(260+rnd(i)*300)-90;if(y>-80&&y<2000)leaf(i,y)}
   c.globalAlpha=1;
   c.fillStyle=cache.vig||(cache.vig=(()=>{const g=c.createRadialGradient(540,900,620,540,960,1250);g.addColorStop(0,'#5a1c2000');g.addColorStop(1,'#5a1c2050');return g})());c.fillRect(0,0,W,H);
   // the wish with the child's name
-  const a=Math.max(1-ease(t,7.5,7.8),ease(t,10.2,10.5)),z=(t<5?1+.03*Math.sin(clamp(t/.7)*Math.PI):t>10?.7+.3*pop(t,10.2,.6):1);
+  const a=Math.max(1-ease(t,9.6,9.9),ease(t,17.7,18)),z=(t<5?1+.03*Math.sin(clamp(t/.7)*Math.PI):t>17?.7+.3*pop(t,17.7,.6):1);
   if(a>0){c.globalAlpha=a;at(c,540,320,0,z,()=>{c.translate(-540,-320);title(c,who,178);pill(c,`${who.day} ${MONTHS[who.month-1]}`,496,40)});
     for(let i=0;i<7;i++){const v=(t*.55+rnd(i))%1;twinkle(c,110+rnd(i+12)*860,140+rnd(i+33)*330,.5+.6*rnd(i+5),a*Math.max(0,Math.sin(v*TAU)))}c.globalAlpha=1}
-  const b=pop(t,7.75,.5)*(1-ease(t,10.1,10.3));
+  const b=pop(t,9.85,.5)*(1-ease(t,13.45,13.65)), b2=pop(t,13.7,.5)*(1-ease(t,17.4,17.6));
   bubble(c,b,clamp(b*2),326,y=>{line(c,'Happy Krishna Conscious',y-62,"700 68px 'Oleo Script'",roseInk(c,y-62,68));line(c,'Birthday to you,',y+18,"700 68px 'Oleo Script'",roseInk(c,y+18,68));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+116,`800 ${f.size}px ${NAME}`,NAVY)});
+  // Sanskrit: "good wishes on your birthday" and "may you live a hundred years"
+  bubble(c,b2,clamp(b2*2),326,y=>{line(c,'जन्मदिनशुभाशयाः',y-68,`800 72px ${NAME}`,roseInk(c,y-68,72));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+36,`800 ${f.size}px ${NAME}`,NAVY);line(c,'शतायुर्भव',y+94,`800 44px ${NAME}`,ROSE);line(c,'May you live a hundred joyful years',y+134,"600 32px 'Baloo 2'",NAVY)});
   c.fillStyle=lin(c,0,1540,0,1690,'#0b0a3000','#0b0a30ee');c.fillRect(0,1540,W,H-1540);
   face(c,art.prabhupada,128,1772,78);face(c,art.mahaprabhu,W-128,1772,78);
   line(c,'With love from the Gaurangadham',1722,"600 36px 'Baloo 2'",'#fff');line(c,'Roots & Wings family',1786,"800 56px 'Baloo 2'",'#ffd166');line(c,'HARE KRISHNA',1846,"800 38px 'Baloo 2'",'#fff');
