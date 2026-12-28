@@ -30,7 +30,7 @@ async function alerts(){ // must be called from a tap
 }
 const test=async()=>{if(!(await ask({do:'test'})).ok){keep({...me,sub:null});await link();if(!(await ask({do:'test'})).ok)throw{plain:'The test alert could not be sent. Please try again.'}}};
 async function logout(){try{await ask({do:'logout'})}catch{}try{await(await(await worker)?.pushManager.getSubscription())?.unsubscribe()}catch{}keep(null)}
-let prompt=null;const later=[];addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;later.forEach(f=>f())});addEventListener('appinstalled',()=>{prompt=null;later.forEach(f=>f())});
+let prompt=window.installAsk||null;const later=[];addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;later.forEach(f=>f())});addEventListener('appinstalled',()=>{prompt=null;later.forEach(f=>f())});
 return{on,login,logout,alerts,test,apple,can,list:()=>ask({do:'list'}),sent:ids=>ask({do:'sent',ids}),
   repair:()=>can&&Notification.permission==='granted'&&me?link().catch(()=>{}):null,
   get signedIn(){return!!me},get alertsOn(){return can&&Notification.permission==='granted'&&!!me?.sub},

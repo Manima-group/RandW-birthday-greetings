@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<script>addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.installAsk=e})</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Oleo+Script:wght@700&family=Antic+Slab&display=swap');
@@ -37,6 +38,7 @@ h1{margin:14px 0 0;font:700 33px/1.08 'Oleo Script',Georgia,serif;color:var(--ro
 </style>
 <header><div class="brand"><img class="mark" src="roots-wings-logo.png" width="285" height="300" alt="Roots &amp; Wings logo"><div><small>Gaurangadham</small><img class="word" src="roots-wings-name.svg" width="3200" height="1088" alt="Roots &amp; Wings, The Complete Child"></div></div>
 <div><h1>Birthday Wishes to Our Children</h1><p>A blessing from Krishna, for each child by name</p></div></header>
+<div class="get" id="get" hidden><p id="gett"></p><button type="button" id="getb">Install app</button></div>
 <section class="show" aria-label="Greeting preview">
 <div class="tabs" hidden><button type="button" id="tabv" aria-pressed="true">Video</button><button type="button" id="tabf" aria-pressed="false">Photo flyer</button></div>
 <div class="stage"><canvas id="view" width="540" height="960" role="img" aria-label="Little Krishna on a lotus wishing the child a happy birthday"></canvas><canvas id="photo" width="810" height="1260" role="img" aria-label="Birthday photo flyer preview" hidden></canvas>
@@ -107,8 +109,9 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 .two-up #make{width:auto;min-width:112px;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:14px;background:none;box-shadow:none;color:inherit;font-size:15px}.two-up #make:disabled{background:none;opacity:.6}.two-up #share{font-size:20px}
 #only[hidden],#live[hidden],.save[hidden]{display:none!important}#resend{min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:14px;background:none;font-size:15px}#live{display:grid;place-items:center;min-height:54px;padding:0 12px;border-radius:18px;background:#0f7a3d;box-shadow:0 0 0 2px var(--gold);color:#fff;font-weight:700;font-size:17px;text-align:center;text-decoration:none}
 #make.ready{background:#0f7563}
+.get{grid-area:get;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:var(--ink);color:#fff}.get[hidden]{display:none}.get p{flex:1;margin:0;font-weight:600;font-size:15px;line-height:1.3}.get button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:var(--gold);color:var(--ink);font-size:16px}
 /* Phone and tablet: one column, in the order the admin works */
-main{grid-template:"head" "set" "show" "wa" "fall"/minmax(0,1fr);gap:14px;max-width:560px;padding:12px 14px 20px;align-items:start}
+main{grid-template:"head" "get" "set" "show" "wa" "fall"/minmax(0,1fr);gap:14px;max-width:560px;padding:12px 14px 20px;align-items:start}
 main>header{grid-area:head}.set{grid-area:set}.show{grid-area:show;gap:12px}.wa{grid-area:wa}.fallback{grid-area:fall}
 .brand{gap:8px}.brand .mark{width:40px}.brand .word{width:112px;margin-top:-7px}.brand small{font-size:10px}
 h1{margin-top:4px;font-size:clamp(19px,6.5vw,34px)}main>header p{display:none}
@@ -122,8 +125,9 @@ fieldset{margin-top:12px}legend{margin-bottom:5px}.pick{gap:10px}.pick label{dis
 .fallback #make{width:auto;min-width:112px;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:14px;background:none;box-shadow:none;color:inherit;font-size:15px}.fallback #make:disabled{background:none;opacity:.6}
 @media(max-width:385px){.pick svg{display:none}}@media(max-width:345px){.pick b{font-size:14px}.ways button{font-size:14.5px}}
 @media(max-width:899px) and (max-height:480px){.stage{width:200px}}
+@media(max-width:899px),(max-height:539px){main:has(>.get[hidden]){grid-template:"head" "set" "show" "wa" "fall"/minmax(0,1fr)}}
 /* Computer: three columns that fit the window, with nothing to scroll */
-@media(min-width:900px) and (min-height:540px){.ways{margin-bottom:clamp(8px,1.6vh,16px)}.ways button{min-height:clamp(36px,5.6vh,46px)}#chips{max-height:32vh;overflow-y:auto}#chips button{min-height:42px}main>header p{display:block}#msg{font-size:15px;line-height:1.25;margin-bottom:6px}
+@media(min-width:900px) and (min-height:540px){.get{display:none}.ways{margin-bottom:clamp(8px,1.6vh,16px)}.ways button{min-height:clamp(36px,5.6vh,46px)}#chips{max-height:32vh;overflow-y:auto}#chips button{min-height:42px}main>header p{display:block}#msg{font-size:15px;line-height:1.25;margin-bottom:6px}
 body{min-height:100dvh;display:grid;grid-template-rows:1fr auto;background-position:-24vw 0}
 main{width:100%;max-width:1560px;grid-template:"show head head" auto "show set wa" auto "show bar wa" auto "show fall wa" 1fr/auto minmax(290px,1fr) minmax(330px,1.25fr);gap:clamp(8px,1.7vh,18px) clamp(18px,2.4vw,40px);padding:clamp(10px,2vh,22px) clamp(18px,2.6vw,44px)}
 .show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 176px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 22px 0 16px;font-size:16px}
@@ -451,7 +455,11 @@ const hold=async(b,f)=>{if(b.disabled)return;b.disabled=true;try{await f()}catch
 $('signin').addEventListener('submit',e=>{e.preventDefault();hold($('enter'),async()=>{$('lnote').textContent='Signing in';const r=await Team.login($('pw').value);$('pw').value='';if(!busy){setMode('list');current=null}teamData(r);if(!todays().length&&!busy)openToday();$('lnote').textContent=`Signed in. ${kids.length} children in the list.`})});
 $('aon').addEventListener('click',()=>hold($('aon'),async()=>{await Team.alerts();$('lnote').textContent='Alerts are on. Sending a test alert.';await Team.test()}));
 $('atest').addEventListener('click',()=>hold($('atest'),async()=>{await Team.test();$('lnote').textContent='Test alert sent. It can take a few seconds.'}));
-$('install').addEventListener('click',()=>Team.install()); Team.onInstall(teamView);
+$('install').addEventListener('click',()=>Team.install());
+// Install banner: hidden once the page is running as an app
+const asApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function offer(){teamView(); $('get').hidden=!site||asApp||!(Team.canInstall||Team.apple); $('getb').hidden=!Team.canInstall; $('gett').textContent=Team.canInstall?'Get the full app on this phone':'To install on iPhone: in Safari, tap Share, then Add to Home Screen.'}
+$('getb').addEventListener('click',()=>Team.install()); Team.onInstall(offer); offer();
 $('refresh').addEventListener('click',()=>hold($('refresh'),()=>refresh(true)));
 $('signout').addEventListener('click',()=>hold($('signout'),async()=>{await Team.logout();keep(SENT,null);setKids([],[],'Signed out. The list is removed from this device.')}));
 for(const i of['openlist','bell'])$(i).addEventListener('click',()=>{$('lnote').textContent='';drawList();$('list').showModal()});
