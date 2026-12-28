@@ -59,7 +59,8 @@ dialog{width:min(620px,calc(100vw - 20px));max-height:min(92dvh,760px);padding:0
 .big{min-height:50px;padding:0 18px;border:0;border-radius:16px;background:#0f7a3d;color:#fff;font-size:17px}.row{display:flex;flex-wrap:wrap;gap:10px}.line{min-height:44px;padding:0 14px;border:2px solid #0f7563;border-radius:14px;background:none;color:#0b5a4c;font-size:15px}.line.red{border-color:var(--rose);color:var(--rose)}
 .dl ul{list-style:none;margin:0;padding:0}.dl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #ecd49a;line-height:1.3}.dl li small{display:block;font-size:14px;color:#55537a}.dl li button{flex:none}.dl li>div{flex:1;font-weight:700}.dl li small{font-weight:500}
 #lwarn{padding:10px 14px;border-radius:14px;background:#fdeaf2;color:#7d0840}#lwarn:empty,#lnote:empty{display:none}
-[data-has="0"] .has,[data-has="1"] .none{display:none}
+[data-has="0"] .has,[data-has="1"] .none,[data-team="0"] .team,[data-team="1"] .solo,[data-in="0"] .in,[data-in="1"] .out{display:none!important}
+.call{display:grid;gap:10px;padding:12px 14px;border-radius:16px;background:#fff3d3}.signin{display:grid;gap:10px}.signin label{margin:0}
 #hint{margin:6px 0 0;font-size:15px;color:#55537a}
 .date{display:grid;grid-template-columns:1fr 1.6fr;gap:12px;margin-top:16px}
 fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;margin:0 0 8px}
@@ -147,23 +148,27 @@ fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;ga
 <div class="bar"><p id="msg" role="status"></p><div class="acts"><button id="share" type="button" disabled hidden><i id="sfill"></i><span id="slabel">Share to WhatsApp</span></button><a id="live" href="https://manima-group.github.io/RandW-birthday-greetings/" target="_blank" rel="noopener" hidden>Open the website to share on WhatsApp</a><div class="save" id="again" hidden><span id="agtext"></span><button id="resend" type="button">Send again</button></div><div class="save" id="save"><span id="only" hidden>Use only if sharing fails:</span><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download video</span></button></div></div><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></div>
 </form>
 </main>
-<dialog id="list" aria-labelledby="ltitle"><div class="dl" data-has="0">
+<dialog id="list" aria-labelledby="ltitle"><div class="dl" data-has="0" data-team="0" data-in="0">
 <header><h2 id="ltitle">Birthday list</h2><button type="button" id="shut">Close</button></header>
-<p class="none">Choose your Excel file once. After that, this page shows each day's birthdays when you open it.</p>
-<p class="none">The file needs a first row with <b>Name</b> and <b>Date of birth</b>. You can also add <b>Batch</b> and <b>WhatsApp group</b>.</p>
-<p>Your list stays on this device only. It is never uploaded, and the birth year is not kept.</p>
-<div class="row"><button type="button" class="big none" id="pickfile">Choose Excel file</button><button type="button" class="line none" id="sample">Try with sample children</button></div>
+<form class="signin team out" id="signin"><p>Sign in once on this phone to see the shared birthday list and get a morning alert.</p><label for="pw">Team password</label><input type="password" id="pw" autocomplete="current-password" required><button class="big" id="enter">Sign in</button></form>
+<div class="call team in"><p id="atext"></p><div class="row"><button type="button" class="big" id="aon">Turn on alerts</button><button type="button" class="line" id="atest">Send a test alert</button><button type="button" class="line" id="install">Install app</button></div></div>
+<p class="none solo">Choose your Excel file once. After that, this page shows each day's birthdays when you open it.</p>
+<p class="none solo">The file needs a first row with <b>Name</b> and <b>Date of birth</b>. You can also add <b>Batch</b> and <b>WhatsApp group</b>.</p>
+<p class="solo">Your list stays on this device only. It is never uploaded, and the birth year is not kept.</p>
+<div class="row solo"><button type="button" class="big none" id="pickfile">Choose Excel file</button><button type="button" class="line none" id="sample">Try with sample children</button></div>
 <input type="file" id="xl" accept=".xlsx,.csv,.xls" hidden aria-label="Excel file">
 <p id="lnote" role="status"></p><p id="lwarn"></p>
 <div class="has"><h3 id="lday"></h3><ul id="lnow"></ul><h3>Coming up</h3><ul id="lnext"></ul></div>
-<div class="row has"><button type="button" class="line" id="again2">Use a new Excel file</button><button type="button" class="line red" id="forget">Remove list</button></div>
+<p class="team in" id="where">To change the list, edit the team's Google Sheet, then tap Refresh.</p>
+<div class="row team in"><button type="button" class="line" id="refresh">Refresh</button><button type="button" class="line red" id="signout">Sign out</button></div>
+<div class="row has solo"><button type="button" class="line" id="again2">Use a new Excel file</button><button type="button" class="line red" id="forget">Remove list</button></div>
 </div></dialog>
 <style>
 footer{display:none}
 @media(min-width:900px){footer{display:block;padding:6px 24px;background:var(--ink)}footer .by{display:flex;margin:0 auto}}
 </style>
 <footer><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></footer>
-<script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script>
+<script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script><script src="config.js"></script><script src="team.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), {drawScene,drawFlyer,LENGTH,FH,MONTHS}=Greeting, FPS=30, VW=720, VH=1280;
@@ -350,13 +355,13 @@ $('child').addEventListener('focus',e=>e.target.select());
 $('child').addEventListener('input',()=>{$('hint').hidden=true;if(!playing)start=performance.now();reset()});
 $('month').addEventListener('change',()=>{days();reset()});$('day').addEventListener('change',reset);
 // Birthday list, kept in this browser only
-const KEY='rw-birthdays',SENT='rw-sent';
+const KEY=Team.on?'rw-team-list':'rw-birthdays',SENT='rw-sent';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let kids=load(KEY,[]), badRows=[], current=null;
+let kids=load(KEY,[]), badRows=[], current=null, touched=false; if(Team.on&&!Team.signedIn)kids=[];
 const dayKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`, idOf=c=>[c.name,c.group,c.d,c.m].join('|');
 const sentToday=()=>{const x=load(SENT,{});return x.day===dayKey(new Date())?x.ids:[]};
 const todays=()=>{const t=new Date();return kids.filter(c=>Birthdays.on(c,t)).sort(Birthdays.order)};
-function markSent(){if(current&&who().name===current.name){keep(SENT,{day:dayKey(new Date()),ids:[...new Set([...sentToday(),idOf(current)])]});chips()}}
+function markSent(){if(current&&who().name===current.name){keep(SENT,{day:dayKey(new Date()),ids:[...new Set([...sentToday(),idOf(current)])]});chips();if(Team.on&&Team.signedIn)Team.sent([idOf(current)]).catch(()=>{})}}
 const nextUp=()=>{const l=todays(),left=l.filter(c=>!sentToday().includes(idOf(c)));return !l.length?'':left.length?`Sent. Next: ${left[0].name}. Tap the name above.`:'All of today\'s greetings are sent.'};
 function useChild(c){
   current=c; $('child').value=c.name; $('month').value=c.m; days(); $('day').value=c.d; $('hint').hidden=true;
@@ -372,14 +377,43 @@ function chips(){
 }
 function item(c,when,btn){const li=el('li',''),d=el('div',c.name);d.append(el('small',[when,c.group||c.batch].filter(Boolean).join(', ')));li.append(d);if(btn){const b=el('button',btn,{type:'button',className:'line'});b.addEventListener('click',()=>{if(!busy)useChild(c)});li.append(b)}return li}
 function drawList(){
-  const t=new Date(),done=sentToday(),l=todays(); document.querySelector('.dl').dataset.has=kids.length?1:0;
+  const t=new Date(),done=sentToday(),l=todays(); document.querySelector('.dl').dataset.has=kids.length?1:0; teamView();
   $('lday').textContent=`Today, ${t.getDate()} ${MONTHS[t.getMonth()]}`;
   $('lnow').replaceChildren(...(l.length?l.map(c=>item(c,done.includes(idOf(c))?'Sent':'','Make greeting')):[el('li','No birthdays today')]));
   const up=[];for(let i=1;i<365&&up.length<5;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);for(const c of kids.filter(c=>Birthdays.on(c,d)).sort(Birthdays.order))up.push(item(c,i===1?'Tomorrow':`${d.getDate()} ${MONTHS[d.getMonth()]}`))}
   $('lnext').replaceChildren(...up);
-  $('lwarn').textContent=badRows.length?`Please check these rows in your Excel. The name or date of birth is missing or unclear: ${badRows.slice(0,8).map(b=>`row ${b.row}${b.name?` (${b.name})`:''}`).join(', ')}${badRows.length>8?` and ${badRows.length-8} more`:''}`:'';
+  $('lwarn').textContent=badRows.length?`Please check these rows in your ${Team.on?'Google Sheet':'Excel'}. The name or date of birth is missing or unclear: ${badRows.slice(0,8).map(b=>`row ${b.row}${b.name?` (${b.name})`:''}`).join(', ')}${badRows.length>8?` and ${badRows.length-8} more`:''}`:'';
 }
-function setKids(list,bad,note){kids=list;badRows=bad;current=null;const ok=keep(KEY,list.length?list:null);$('lnote').textContent=ok?note:note+' This browser could not save the list, so you will need to choose it again next time.';chips();drawList()}
+function setKids(list,bad,note){touched=false;kids=list;badRows=bad;current=null;const ok=keep(KEY,list.length?list:null);$('lnote').textContent=ok?note:note+' This browser could not save the list, so you will need to choose it again next time.';chips();drawList()}
+// Shared team list: everyone sees the same children and the same ticks
+let fetched=0;
+function teamView(){
+  const d=document.querySelector('.dl').dataset; d.team=Team.on?1:0; d.in=Team.signedIn?1:0;
+  if(!Team.on)return;
+  $('openlist').textContent=Team.signedIn?'Birthday list':'Team sign in'; $('ltitle').textContent=Team.signedIn?'Birthday list':'Team sign in';
+  const on=Team.alertsOn; $('aon').hidden=on||!Team.can; $('atest').hidden=!on; $('install').hidden=!Team.canInstall;
+  $('atext').textContent=on?'Morning alerts are on for this phone.':Team.can?'Get an alert on this phone at about 7 in the morning when there is a birthday.':Team.apple?'To get alerts on iPhone: tap the Share button in Safari, choose Add to Home Screen, then open the app from there and sign in.':'This browser cannot show alerts. Please open this page in Chrome.';
+}
+function teamData(r){
+  const mine=sentToday(),miss=mine.filter(i=>!r.sent.includes(i)),free=!current&&!touched; fetched=Date.now(); badRows=r.bad; kids=r.list;
+  keep(KEY,kids.length?kids:null); keep(SENT,{day:dayKey(new Date()),ids:[...new Set([...r.sent,...mine])]});
+  if(miss.length)Team.sent(miss).catch(()=>{});
+  chips(); drawList();
+  if(free&&art&&!busy){const c=todays().find(c=>!sentToday().includes(idOf(c)));if(c){const open=$('list').open;useChild(c);if(open)$('list').showModal()}}
+}
+async function refresh(tell){
+  if(!Team.on||!Team.signedIn)return;
+  if(tell)$('lnote').textContent='Checking the Google Sheet';
+  try{teamData(await Team.list());Team.repair()?.then(teamView);if(tell)$('lnote').textContent='The list is up to date.'}
+  catch(x){if(x.code==='signin'){setKids([],[],x.plain);if(!$('list').open)say('Please sign in again with the team password.')}else if(tell)$('lnote').textContent=x.plain}
+}
+const hold=async(b,f)=>{if(b.disabled)return;b.disabled=true;try{await f()}catch(x){$('lnote').textContent=x?.plain||'Something went wrong. Please try again.'}b.disabled=false;teamView()};
+$('signin').addEventListener('submit',e=>{e.preventDefault();hold($('enter'),async()=>{$('lnote').textContent='Signing in';const r=await Team.login($('pw').value);$('pw').value='';teamData(r);$('lnote').textContent=`Signed in. ${kids.length} children in the list.`})});
+$('aon').addEventListener('click',()=>hold($('aon'),async()=>{await Team.alerts();$('lnote').textContent='Alerts are on. Sending a test alert.';await Team.test()}));
+$('atest').addEventListener('click',()=>hold($('atest'),async()=>{await Team.test();$('lnote').textContent='Test alert sent. It can take a few seconds.'}));
+$('install').addEventListener('click',()=>Team.install()); Team.onInstall(teamView);
+$('refresh').addEventListener('click',()=>hold($('refresh'),()=>refresh(true)));
+$('signout').addEventListener('click',()=>hold($('signout'),async()=>{await Team.logout();keep(SENT,null);setKids([],[],'Signed out. The list is removed from this device.')}));
 $('openlist').addEventListener('click',()=>{$('lnote').textContent='';drawList();$('list').showModal()});
 $('shut').addEventListener('click',()=>$('list').close());
 $('list').addEventListener('click',e=>{if(e.target===$('list'))$('list').close()});
@@ -390,9 +424,9 @@ $('xl').addEventListener('change',async()=>{const f=$('xl').files[0];$('xl').val
 $('sample').addEventListener('click',()=>{const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return{d:t.getDate(),m:t.getMonth()+1}};
   setKids([['Radhika',0,'A'],['Gopal',0,'A'],['Tulasi',0,'B'],['Govinda',1,'A'],['Vrinda',1,'B'],['Yamuna',9,'A']].map(([n,k,b])=>({name:n,...d(k),batch:'Batch '+b,group:'Sample group '+b})),[],'Sample children added. Remove this list when you are ready to use your own.')});
 $('forget').addEventListener('click',()=>{keep(SENT,null);setKids([],[],'The list is removed from this device.')});
-let seen=dayKey(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==dayKey(new Date())){seen=dayKey(new Date());chips()}});
-$('child').addEventListener('input',chips); chips();
-loadArt().then(a=>{art=a;reset();const first=todays().find(c=>!sentToday().includes(idOf(c)));if(first)useChild(first);requestAnimationFrame(frame)}).catch(()=>say('The greeting could not load. Please reload the page.'));
+let seen=dayKey(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==dayKey(new Date())){seen=dayKey(new Date());current=null;touched=false;chips()}if(!document.hidden&&Date.now()-fetched>6e4)refresh()});
+$('child').addEventListener('input',()=>{touched=true;chips()}); chips(); teamView();
+loadArt().then(a=>{art=a;reset();const first=todays().find(c=>!sentToday().includes(idOf(c)));if(first)useChild(first);refresh();requestAnimationFrame(frame)}).catch(()=>say('The greeting could not load. Please reload the page.'));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
