@@ -14,7 +14,7 @@ const worker=on&&'serviceWorker'in navigator?navigator.serviceWorker.register('s
 const can='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
 const apple=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const blocked=apple?'On your iPhone open Settings, Notifications, choose this app and turn on Allow Notifications. Then come back here.':
-  '1. Open phone Settings, then Apps. Choose RW Birthday Wishes, or Chrome if it is not there. Turn on Notifications.\n2. Open this page in Chrome. Tap the icon to the left of the web address, then Permissions, and allow Notifications.\n3. Come back here and tap Try again.';
+  '1. Open phone Settings, then Apps. Choose R&W Birthday Wishes, or Chrome if it is not there. Turn on Notifications.\n2. Open this page in Chrome. Tap the icon to the left of the web address, then Permissions, and allow Notifications.\n3. Come back here and tap Try again.';
 const raw=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const flat=s=>{const j=s.toJSON();return{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth}};
 // Subscribes this phone and tells the Sheet. Also repairs an alert that the phone has dropped.
