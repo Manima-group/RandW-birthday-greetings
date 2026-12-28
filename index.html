@@ -65,7 +65,7 @@ dialog{width:min(620px,calc(100vw - 20px));max-height:min(92dvh,760px);padding:0
 .dl{grid-template-columns:minmax(0,1fr)}.dl header{grid-area:auto!important;display:flex!important;justify-content:space-between;align-items:center;text-align:left;gap:12px}#shut{min-width:44px;min-height:44px;border:0;border-radius:22px;background:#f3e6c8;font-size:16px;padding:0 16px}
 .big{min-height:50px;padding:0 18px;border:0;border-radius:16px;background:#0f7a3d;color:#fff;font-size:17px}.row{display:flex;flex-wrap:wrap;gap:10px}.line{min-height:44px;padding:0 14px;border:2px solid #0f7563;border-radius:14px;background:none;color:#0b5a4c;font-size:15px}.line.red{border-color:var(--rose);color:var(--rose)}
 .dl ul{list-style:none;margin:0;padding:0}.dl li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #ecd49a;line-height:1.3}.dl li small{display:block;font-size:14px;color:#55537a}.dl li button{flex:none}.dl li>div{flex:1;font-weight:700}.dl li small{font-weight:500}
-#lwarn{padding:10px 14px;border-radius:14px;background:#fdeaf2;color:#7d0840}#lwarn:empty,#lnote:empty{display:none}
+#lwarn{padding:10px 14px;border-radius:14px;background:#fdeaf2;color:#7d0840}#lwarn:empty,#lnote:empty{display:none}#lnote{white-space:pre-line}
 [data-has="0"] .has,[data-has="1"] .none,[data-team="0"] .team,[data-team="1"] .solo,[data-in="0"] .in,[data-in="1"] .out{display:none!important}
 .call{display:grid;gap:10px;padding:12px 14px;border-radius:16px;background:#fff3d3}.signin{display:grid;gap:10px}.signin label{margin:0}
 #hint{margin:6px 0 0;font-size:15px;color:#55537a}
@@ -461,6 +461,8 @@ $('install').addEventListener('click',()=>Team.install());
 const asApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function offer(){teamView(); $('get').hidden=!site||asApp||!(Team.canInstall||Team.apple); $('getb').hidden=!Team.canInstall; $('gett').textContent=Team.canInstall?'Get the full app on this phone':'To install on iPhone: in Safari, tap Share, then Add to Home Screen.'}
 $('getb').addEventListener('click',()=>Team.install()); Team.onInstall(offer); offer();
+// Coming back after allowing notifications in the settings: finish the setup without another tap
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Team.on&&Team.signedIn&&!Team.alertsOn)Team.repair()?.then(()=>{if(Team.alertsOn){$('lnote').textContent='Alerts are on.';teamView()}})});
 $('refresh').addEventListener('click',()=>hold($('refresh'),()=>refresh(true)));
 $('signout').addEventListener('click',()=>hold($('signout'),async()=>{await Team.logout();keep(SENT,null);setKids([],[],'Signed out. The list is removed from this device.')}));
 for(const i of['openlist','bell'])$(i).addEventListener('click',()=>{$('lnote').textContent='';drawList();$('list').showModal()});

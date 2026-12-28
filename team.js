@@ -25,7 +25,9 @@ async function link(){
 }
 async function alerts(){ // must be called from a tap
   const p=await Notification.requestPermission();
-  if(p!=='granted')throw{plain:'Alerts are blocked. Open the site settings in your browser, allow Notifications, then try again.'};
+  if(p!=='granted')throw{plain:p==='default'?'The phone did not get your answer. Tap Turn on alerts again, then tap Allow.':
+    apple?'Alerts are off. On your iPhone open Settings, Notifications, choose this app, and turn on Allow Notifications. Then come back and tap Turn on alerts.':
+    'Alerts are switched off for this app. To fix it:\n1. Phone Settings, Apps, Chrome, Notifications: turn on.\n2. Open this page in Chrome. Tap the icon to the left of the web address, then Permissions, then Notifications: Allow.\n3. Come back here and tap Turn on alerts.'};
   try{await link()}catch(x){throw x.plain?x:{plain:'Alerts could not start. Please try again in Chrome.'}}
 }
 const test=async()=>{if(!(await ask({do:'test'})).ok){keep({...me,sub:null});await link();if(!(await ask({do:'test'})).ok)throw{plain:'The test alert could not be sent. Please try again.'}}};
