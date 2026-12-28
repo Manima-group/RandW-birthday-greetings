@@ -1,6 +1,7 @@
 // Birthday greeting artwork.
 // Greeting.drawScene(ctx, t, {name, day, month}, art)  one moment of the 25 second film, on a 1080 x 1920 stage
 // Greeting.drawFlyer(ctx, {name, day, month}, art)     the photo flyer, 1080 x 1680
+// who.design picks the world around Krishna: 0 is the lotus sunrise below, the others are in designs.js
 {
 const TAU=Math.PI*2, W=1080, H=1920, FH=1680, LENGTH=25, SUN=[540,900], SHORE=1250;
 const MONTHS='January February March April May June July August September October November December'.split(' ');
@@ -96,20 +97,22 @@ const FRINGE='M-182 6C-206-130-112-212 0-212 112-212 206-130 182 6 176-22 168-42
 const fringe=()=>sprite('fringe',440,280,c=>{c.translate(220,230);P(c,FRINGE,rad(c,-30,-190,260,'#5b3d5c','#2c1a34','#160c1e'));inside(c,FRINGE,()=>{for(let i=-22;i<=22;i++){const x=i*8.5;P(c,`M${x*.15-20}-214C${x*.5-10}-196 ${x*1.12}-150 ${x*.92+Math.sin(i*1.7)*9}-44`,null,i%3?'#0b0412aa':'#9a6f8a66',2.4)}P(c,'M-130-150C-80-196 80-196 130-150',null,'#ffdca044',16)})});
 const FACE='M-164-40C-166-178 166-178 164-40 206 40 150 168 0 170-150 168-206 40-164-40z';
 
+let DR=null; // clothes of the design being drawn
+const DRESS={shawl:['#e2447c','#b0114f','#6f0838'],edge:'#ff8fb055',dhoti:['#fff0a0','#ffc52e','#ee9a12','#a95c06'],fold:'#9c540466',hem:['#8f0d45','#c4205a'],sash:['#e2447c','#8a0a40']};
 function krishna(c,t,p){
   const br=Math.sin(t*2.1), tilt=.04*Math.sin(t*1.6)+p.play*.07*Math.sin(t*2.1)-p.wave*.05, hy=br*2.5, q=Math.sin(t*1.7)*8;
   // silk shawl flowing behind
-  for(const m of[-1,1]){c.save();c.globalAlpha*=p.silk;c.scale(m,1);const s=m*q;P(c,`M60 178C150 190 232 236 268 312 ${300+s} 372 ${344+s} 372 ${372+s} 340 ${366+s} 420 ${318+s} 452 250 430 196 408 160 330 96 262z`,lin(c,60,180,350,430,'#e2447c','#b0114f','#6f0838'));P(c,`M60 178C150 190 232 236 268 312 ${300+s} 372 ${344+s} 372 ${372+s} 340`,null,'#ffd05a',5);P(c,`M110 236C190 280 232 350 ${290+s} 392M96 262C170 320 200 380 ${262+s} 420`,null,'#ff8fb055',4);c.restore()}
+  for(const m of[-1,1]){c.save();c.globalAlpha*=p.silk;c.scale(m,1);const s=m*q;P(c,`M60 178C150 190 232 236 268 312 ${300+s} 372 ${344+s} 372 ${372+s} 340 ${366+s} 420 ${318+s} 452 250 430 196 408 160 330 96 262z`,lin(c,60,180,350,430,...DR.shawl));P(c,`M60 178C150 190 232 236 268 312 ${300+s} 372 ${344+s} 372 ${372+s} 340`,null,'#ffd05a',5);P(c,`M110 236C190 280 232 350 ${290+s} 392M96 262C170 320 200 380 ${262+s} 420`,null,DR.edge,4);c.restore()}
   // body
   const TORSO='M-108 184C-126 232-116 300-98 376H98C116 300 126 232 108 184 60 150-60 150-108 184z';
   P(c,TORSO,rad(c,-30,220,230,SKIN[4],SKIN[2],SKIN[0]));
   inside(c,TORSO,()=>{c.fillStyle=lin(c,0,150,0,226,'#16307acc','#16307a00');c.fillRect(-140,140,280,90);soft(c,-46,248,46,40,'#ffffff30');soft(c,46,248,46,40,'#ffffff20');P(c,'M0 230V340',null,'#2d57b433',7);O(c,0,346,5,7,'#1f3f92aa');c.globalCompositeOperation='lighter';P(c,TORSO,null,'#6a4a1c',9)});
   // crossed legs in silk
   const DH='M-104 340C-190 334-272 372-268 424-260 470-150 480 0 474 150 480 260 470 268 424 272 372 190 334 104 340 60 358-60 358-104 340z';
-  P(c,DH,lin(c,0,330,0,480,'#fff0a0','#ffc52e','#ee9a12','#a95c06'));
-  inside(c,DH,()=>{for(let i=-13;i<=13;i++){const x=i*18;P(c,`M${x*.45} 350C${x*.9} 380 ${x*1.3} 410 ${x*1.45} 480`,null,i%2?'#9c540466':'#fff6c466',i%2?5:3.500)}soft(c,-150,392,80,30,'#fffbd888',-.3);soft(c,150,392,80,30,'#fffbd877',.3);P(c,'M-262 440C-190 482-70 484 0 472 70 484 190 482 262 440',null,'#8f0d45',24);P(c,'M-262 440C-190 482-70 484 0 472 70 484 190 482 262 440',null,'#ffd45e',15);P(c,'M-262 440C-190 482-70 484 0 472 70 484 190 482 262 440',null,'#c4205a',6);P(c,DH,null,'#fff0b088',6)});
+  P(c,DH,lin(c,0,330,0,480,...DR.dhoti));
+  inside(c,DH,()=>{for(let i=-13;i<=13;i++){const x=i*18;P(c,`M${x*.45} 350C${x*.9} 380 ${x*1.3} 410 ${x*1.45} 480`,null,i%2?DR.fold:'#fff6c466',i%2?5:3.500)}soft(c,-150,392,80,30,'#fffbd888',-.3);soft(c,150,392,80,30,'#fffbd877',.3);P(c,'M-262 440C-190 482-70 484 0 472 70 484 190 482 262 440',null,DR.hem[0],24);P(c,'M-262 440C-190 482-70 484 0 472 70 484 190 482 262 440',null,'#ffd45e',15);P(c,'M-262 440C-190 482-70 484 0 472 70 484 190 482 262 440',null,DR.hem[1],6);P(c,DH,null,'#fff0b088',6)});
   for(const m of[-1,1]){c.save();c.scale(m,1);at(c,72,452,-.12,1,()=>{TONES(c,[[22,0,20],[8,1,20],[-8,2,19],[-22,3,17],[-34,-8,7],[-37,0,7],[-37,8,7],[-34,15,6.500]]);P(c,'M29-21Q39 0 29 21',null,'#7a430a',11);P(c,'M29-21Q39 0 29 21',null,metal(c,0,-20,0,20),7)});c.restore()}
-  P(c,'M-104 338C-60 362 60 362 104 338L101 372C60 390-60 390-101 372z',lin(c,0,340,0,388,'#e2447c','#8a0a40'));P(c,'M-102 344C-60 367 60 367 102 344M-100 367C-60 386 60 386 100 367',null,metal(c,-100,0,100,0),4);
+  P(c,'M-104 338C-60 362 60 362 104 338L101 372C60 390-60 390-101 372z',lin(c,0,340,0,388,...DR.sash));P(c,'M-102 344C-60 367 60 367 102 344M-100 367C-60 386 60 386 100 367',null,metal(c,-100,0,100,0),4);
   for(let i=-4;i<=4;i++)O(c,i*22,372-i*i*.7,4,4,'#ffe08a');gem(c,0,370,13,'#1fa58a','#0b5548');
   c.drawImage(pot(),86,218,222,222);
   // necklaces and garland
@@ -160,42 +163,56 @@ const mood=(t,o)=>({silk:1,play:0,wave:1,open:1,joy:0,talk:.35,lift:.2,look:0,..
 function fit(c,text,max,big,small,font){if(/[\u0900-\u0C7F]/.test(text)){big*=.74;small*=.8}const w=text.split(' '),opts=[[text]];for(let i=1;i<w.length;i++)opts.push([w.slice(0,i).join(' '),w.slice(i).join(' ')]);
   let best={size:0};for(const lines of opts){c.font=`800 100px ${font}`;const m=Math.max(...lines.map(l=>c.measureText(l).width)),raw=max/m*100,s=Math.min(raw,lines.length>1?small:big);if(s>best.size||s===best.size&&lines.length>1&&raw>best.raw)best={size:s,lines,raw}}return best}
 const line=(c,s,y,font,k,x=540)=>{c.font=font;c.fillStyle=k;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(s,x,y)};
-const lit=(c,s,y,font,k,w=12)=>{c.save();c.font=font;c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';c.lineWidth=w;c.strokeStyle='#fffaf0';c.shadowColor='#7a3a0066';c.shadowBlur=16;c.shadowOffsetY=6;c.strokeText(s,540,y);c.shadowColor='transparent';c.fillStyle=k;c.fillText(s,540,y);c.restore()};
+const lit=(c,s,y,font,k,w=12)=>{c.save();c.font=font;c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';c.lineWidth=w;c.strokeStyle=DK?'#14124a':'#fffaf0';c.shadowColor=DK?'#05042499':'#7a3a0066';c.shadowBlur=16;c.shadowOffsetY=6;c.strokeText(s,540,y);c.shadowColor='transparent';c.fillStyle=k;c.fillText(s,540,y);c.restore()};
 const roseInk=(c,y,s)=>lin(c,0,y-s*.75,0,y+s*.2,'#d81b6a',ROSE,'#7d0840'), navyInk=(c,y,s)=>lin(c,0,y-s*.75,0,y+s*.1,'#2c2a86',NAVY);
 function pill(c,s,y,size=44){c.font=`800 ${size}px 'Baloo 2'`;const w=c.measureText(s).width+size*2,h=size*1.64;c.save();c.shadowColor='#3a001a66';c.shadowBlur=14;c.shadowOffsetY=6;c.fillStyle=metal(c,540-w/2,y-h/2,540+w/2,y+h/2);c.beginPath();c.roundRect(540-w/2-5,y-h/2-5,w+10,h+10,h);c.fill();c.restore();c.fillStyle=lin(c,0,y-h/2,0,y+h/2,'#cf1c66','#8d0a45');c.beginPath();c.roundRect(540-w/2,y-h/2,w,h,h);c.fill();line(c,s,y+size*.35,`800 ${size}px 'Baloo 2'`,'#fff')}
 const face=(c,im,x,y,r)=>{c.save();c.shadowColor='#00000066';c.shadowBlur=18;c.shadowOffsetY=6;O(c,x,y,r+11,r+11,metal(c,x-r,y-r,x+r,y+r));c.restore();O(c,x,y,r+6,r+6,'#fff');inside(c,(()=>{const p=new Path2D();p.arc(x,y,r,0,TAU);return p})(),()=>c.drawImage(im,x-r,y-r,r*2,r*2))};
 function bubble(c,s,a,h,draw){if(s<=0)return;const top=440-h,d=`M152 ${top}H928a54 54 0 0 1 54 54V386a54 54 0 0 1-54 54H474C472 464 486 484 514 496 468 496 426 474 412 440H152a54 54 0 0 1-54-54V${top+54}a54 54 0 0 1 54-54z`;
   c.globalAlpha=a;at(c,480,480,0,s,()=>{c.translate(-480,-480);c.save();c.shadowColor='#5a2c0066';c.shadowBlur=30;c.shadowOffsetY=12;P(c,d,'#fffaf0');c.restore();P(c,d,lin(c,0,top,0,440,'#ffffff','#fff3d6'),metal(c,98,top,982,440),6);draw(440-h/2)});c.globalAlpha=1}
 
+let DK=false; // night designs use light letters with a dark edge
+const inkA=(c,y,s)=>DK?lin(c,0,y-s*.75,0,y+s*.2,'#fff3bd','#ffd166','#f2a33a'):roseInk(c,y,s), inkB=(c,y,s)=>DK?lin(c,0,y-s*.75,0,y+s*.1,'#ffffff','#fff0c9'):navyInk(c,y,s);
 function title(c,who,y,k=1){ // wish, name and date; y is the first baseline
-  lit(c,'Happy Krishna Conscious',y,"700 76px 'Oleo Script'",roseInk(c,y,76));lit(c,'Birthday',y+98,"700 108px 'Oleo Script'",roseInk(c,y+98,108));
-  const q=fit(c,who.name,k*900,142,78,NAME),lh=q.size*.9,m=y+(q.lines.length>1?198:192),y0=m-(q.lines.length-1)*lh/2+q.size*.31;q.lines.forEach((l,i)=>lit(c,l,y0+i*lh,`800 ${q.size}px ${NAME}`,navyInk(c,y0+i*lh,q.size),14))}
+  lit(c,'Happy Krishna Conscious',y,"700 76px 'Oleo Script'",inkA(c,y,76));lit(c,'Birthday',y+98,"700 108px 'Oleo Script'",inkA(c,y+98,108));
+  const q=fit(c,who.name,k*900,142,78,NAME),lh=q.size*.9,m=y+(q.lines.length>1?198:192),y0=m-(q.lines.length-1)*lh/2+q.size*.31;q.lines.forEach((l,i)=>lit(c,l,y0+i*lh,`800 ${q.size}px ${NAME}`,inkB(c,y0+i*lh,q.size),14))}
 function twinkle(c,x,y,s,a){c.save();c.globalAlpha*=a;c.translate(x,y);c.scale(s,s);c.drawImage(glow('#ffe9a0'),-46,-46,92,92);P(c,'M0-34Q3-3 34 0 3 3 0 34-3 3-34 0-3-3 0-34z','#fffdf0');c.restore()}
+
+/* ---------- the first design: lotus sunrise ---------- */
+const DESIGNS=[{id:'lotus',label:'Lotus sunrise',water:true,sky,land:[[land,.35,.5],[water,.35,.5]],near:[[pads,.6,.8]],
+  rays:.13,ember:'#ffd06a',
+  shine(c,t){c.save();c.globalCompositeOperation='lighter';for(let i=0;i<26;i++){const a=.5+.5*Math.sin(t*(1.6+rnd(i))+i*2);c.globalAlpha=a*.7;O(c,540+(rnd(i+40)-.5)*620,SHORE+20+rnd(i+70)*230,14+30*rnd(i),1.8,'#ffd98a')}c.restore()}}];
+const pick=who=>{const n=DESIGNS.length,g=DESIGNS[((who.design|0)%n+n)%n];DR={...DRESS,...g.dress};DK=!!g.dark;return g};
+const seatBack=(g,c,t)=>g.seatBack?g.seatBack(c,t):lotusBack(c,1), seatFront=(g,c,t)=>g.seatFront?g.seatFront(c,t):lotusFront(c,1);
 
 /* ---------- film ---------- */
 function drawScene(c,t,who,art,tap=-9){
+  const g=pick(who);
   // 0-3 wave and wish, 3-9.7 flute, 9.9-13.6 birthday wish, 13.7-17.5 blessing, 17.7-25 petals, flute and a last wave. The name is always on screen.
   const push=1+.05*ease(t,3,8)-.05*ease(t,9.4,10.4), bx=Math.sin(t*.45)*7, layer=(img,z,m)=>{c.save();c.translate(540+bx*m,960);c.scale(z,z);c.drawImage(img,-540,-960,W,H);c.restore()};
   const Z=d=>1.02+(push-1)*d;
-  c.drawImage(sky(),0,0);
-  c.save();c.globalCompositeOperation='lighter';c.translate(...SUN);c.rotate(t*.05);c.globalAlpha=.13;for(let i=0;i<18;i++){c.rotate(TAU/18);c.fillStyle=lin(c,0,0,0,-900,'#ffe9a0','#ffd06a55','#ffd06a00');c.beginPath();c.moveTo(0,0);c.lineTo(i%2?-34:-66,-950);c.lineTo(i%2?34:66,-950);c.fill()}c.restore();
-  layer(land(),Z(.35),.5);layer(water(),Z(.35),.5);
-  c.save();c.globalCompositeOperation='lighter';for(let i=0;i<26;i++){const a=.5+.5*Math.sin(t*(1.6+rnd(i))+i*2);c.globalAlpha=a*.7;O(c,540+(rnd(i+40)-.5)*620,SHORE+20+rnd(i+70)*230,14+30*rnd(i),1.8,'#ffd98a')}c.restore();
-  layer(pads(),Z(.6),.8);
+  c.drawImage(g.sky(),0,0);
+  if(g.rays){c.save();c.globalCompositeOperation='lighter';c.translate(...SUN);c.rotate(t*.05);c.globalAlpha=g.rays;for(let i=0;i<18;i++){c.rotate(TAU/18);c.fillStyle=lin(c,0,0,0,-900,'#ffe9a0','#ffd06a55','#ffd06a00');c.beginPath();c.moveTo(0,0);c.lineTo(i%2?-34:-66,-950);c.lineTo(i%2?34:66,-950);c.fill()}c.restore()}
+  g.air?.(c,t);
+  for(const[f,z,m]of g.land)layer(f(),Z(z),m);
+  g.shine?.(c,t);
+  for(const[f,z,m]of g.near||[])layer(f(),Z(z),m);
   c.save();c.translate(540,960);c.scale(push,push);c.translate(-540+bx,-960);
-  for(let i=0;i<3;i++){const u=(t*.3+i/3)%1;c.strokeStyle=`rgba(255,222,150,${.55*(1-u)})`;c.lineWidth=4;c.beginPath();c.ellipse(540,1502,260+u*260,40+u*44,0,0,TAU);c.stroke()}
-  const bob=Math.sin(t*1.5)*6,ty=t-tap,gig=ty>=0&&ty<1.6?1:0;O(c,540,1524+bob*.4,390,62,rad(c,540,1524,390,'#050424cc','#05042466','#05042400'));O(c,540,1570,260,60,rad(c,540,1570,260,'#ff7fae55','#ff7fae00'));
-  at(c,540,1496+bob,Math.sin(t*1.1)*.008,.94,()=>{
-    lotusBack(c,1);
+  g.world?.(c,t);
+  if(g.water)for(let i=0;i<3;i++){const u=(t*.3+i/3)%1;c.strokeStyle=`rgba(255,222,150,${.55*(1-u)})`;c.lineWidth=4;c.beginPath();c.ellipse(540,1502,260+u*260,40+u*44,0,0,TAU);c.stroke()}
+  const bob=g.still?0:Math.sin(t*1.5)*6,ty=t-tap,gig=ty>=0&&ty<1.6?1:0;if(!g.air2)O(c,540,1524+bob*.4,390,62,rad(c,540,1524,390,'#050424cc','#05042466','#05042400'));if(g.water)O(c,540,1570,260,60,rad(c,540,1570,260,'#ff7fae55','#ff7fae00'));
+  at(c,540,1496+bob,g.still?0:Math.sin(t*1.1)*.008,.94,()=>{
+    g.sway?.(c,t);seatBack(g,c,t);
     const play=ease(t,2.7,3.2)*(1-ease(t,9.4,9.9))+ease(t,18,18.5)*(1-ease(t,21.6,22.1)),wave=Math.max(1-ease(t,2.3,2.8),ease(t,22,22.5)),b=t%3.1,says=(t>10.1&&t<13)||(t>13.9&&t<16.9);
     const joy=gig||(t>.9&&t<2)||(t>4&&t<5.6)||(t>7&&t<8.6)||(t>19.4&&t<21)||(t>22.8&&t<24.3)?1:0,hop=gig?-Math.abs(Math.sin(ty*9))*16*(1-ty/1.6):t>22.4?-Math.abs(Math.sin((t-22.4)*4.5))*9*(1-ease(t,24,24.8)):0;
     c.save();c.translate(0,-22+hop);c.translate(0,-452);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.22;c.drawImage(glow('#ffc070'),-400,-470,800,800);c.restore();
     krishna(c,t,{silk:1,play,wave:gig&&play<.1?1:wave,open:b>2.9?Math.abs((b-3)/.1):1,joy,talk:says?.5+.5*Math.sin(t*15):gig?1:.4,lift:says?.6:.15,look:.5*Math.sin(t*.9)});c.restore();
-    lotusFront(c,1)});
+    seatFront(g,c,t)});
+  g.front?.(c,t);
   for(let i=0;i<31;i++){const b0=3.1+i*.58,u=(t-b0)/2.1;if(u<0||u>1||(b0>8&&b0<18.3)||b0>20.6)continue;const x=290-u*140+Math.sin(u*7+i)*24,y=1110-u*360;c.globalAlpha=Math.sin(u*Math.PI);c.drawImage(glow('#ffe08a'),x-55,y-85,120,120);at(c,x,y,Math.sin(u*5)*.25,1.1,()=>{O(c,0,0,17,13,ROSE,-.35);P(c,i%2?'M15-4V-66C30-52 44-48 40-26':'M15-4V-62',null,ROSE,7);O(c,-3,-3,6,4,'#ffffff88',-.35)});c.globalAlpha=1}
   c.restore();
-  toran(c,t);
-  c.save();c.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const y=1950-((t*(26+50*rnd(i))+rnd(i+9)*2000)%2000),r=8+26*rnd(i+30)*rnd(i+4);c.globalAlpha=(.25+.45*Math.abs(Math.sin(t*1.4+i)));c.drawImage(glow('#ffd06a'),rnd(i+60)*W+Math.sin(t*.7+i)*30-r,y-r,r*2,r*2)}c.restore();
+  (g.top||toran)(c,t);
+  c.save();c.globalCompositeOperation='lighter';for(let i=0;i<34;i++){const y=1950-((t*(26+50*rnd(i))+rnd(i+9)*2000)%2000),r=8+26*rnd(i+30)*rnd(i+4);c.globalAlpha=(.25+.45*Math.abs(Math.sin(t*1.4+i)));c.drawImage(glow(g.ember),rnd(i+60)*W+Math.sin(t*.7+i)*30-r,y-r,r*2,r*2)}c.restore();
+  g.weather?.(c,t);
   // petals fall from the first moment, and shower at the end
   const leaf=(i,y)=>{const big=i%9===0?2:1;at(c,rnd(i+20)*W+Math.sin(t*1.4+i)*50,y,t*(1+rnd(i))+i,big,()=>{c.scale(1,.35+.6*Math.abs(Math.sin(t*2.2+i)));c.globalAlpha=big>1?.55:.95;c.drawImage(petal(i%3?0:1),-9,-24,18,46)})};
   for(let i=0;i<20;i++)leaf(i,(t*(130+rnd(i)*160)+rnd(i+3)*2100)%2100-90);
@@ -208,7 +225,7 @@ function drawScene(c,t,who,art,tap=-9){
     for(let i=0;i<7;i++){const v=(t*.55+rnd(i))%1;twinkle(c,110+rnd(i+12)*860,140+rnd(i+33)*330,.5+.6*rnd(i+5),a*Math.max(0,Math.sin(v*TAU)))}c.globalAlpha=1}
   const b=pop(t,9.85,.5)*(1-ease(t,13.45,13.65)), b2=pop(t,13.7,.5)*(1-ease(t,17.4,17.6));
   bubble(c,b,clamp(b*2),326,y=>{line(c,'Happy Krishna Conscious',y-62,"700 68px 'Oleo Script'",roseInk(c,y-62,68));line(c,'Birthday to you,',y+18,"700 68px 'Oleo Script'",roseInk(c,y+18,68));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+116,`800 ${f.size}px ${NAME}`,NAVY)});
-  bubble(c,b2,clamp(b2*2),326,y=>{line(c,'May Krishna bless you,',y-62,"700 68px 'Oleo Script'",roseInk(c,y-62,68));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+42,`800 ${f.size}px ${NAME}`,NAVY);line(c,'with a hundred joyful years',y+118,"700 54px 'Oleo Script'",roseInk(c,y+118,54))});
+  bubble(c,b2,clamp(b2*2),326,y=>{line(c,'May Krishna bless you,',y-62,"700 68px 'Oleo Script'",roseInk(c,y-62,68));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+42,`800 ${f.size}px ${NAME}`,NAVY);line(c,g.bless||'with a hundred joyful years',y+118,"700 54px 'Oleo Script'",roseInk(c,y+118,54))});
   c.fillStyle=lin(c,0,1540,0,1690,'#0b0a3000','#0b0a30ee');c.fillRect(0,1540,W,H-1540);
   face(c,art.prabhupada,128,1772,78);face(c,art.mahaprabhu,W-128,1772,78);
   line(c,'With love from the Gaurangadham',1722,"600 36px 'Baloo 2'",'#fff');line(c,'Roots & Wings family',1786,"800 56px 'Baloo 2'",'#ffd166');line(c,'HARE KRISHNA',1846,"800 38px 'Baloo 2'",'#fff');
@@ -216,22 +233,27 @@ function drawScene(c,t,who,art,tap=-9){
 
 /* ---------- photo flyer ---------- */
 function drawFlyer(c,who,art){
+  const g=pick(who);
   const D=-150; // lift the world so the navy ground sits lower on the page
-  c.save();c.translate(0,D+60);c.drawImage(sky(),0,0);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.10;c.translate(...SUN);for(let i=0;i<18;i++){c.rotate(TAU/18);c.fillStyle=lin(c,0,0,0,-900,'#ffe9a0','#ffd06a00');c.beginPath();c.moveTo(0,0);c.lineTo(-50,-950);c.lineTo(50,-950);c.fill()}c.restore();c.restore();
+  c.save();c.translate(0,D+60);c.drawImage(g.sky(),0,0);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=g.rays?.10:0;c.translate(...SUN);for(let i=0;i<18;i++){c.rotate(TAU/18);c.fillStyle=lin(c,0,0,0,-900,'#ffe9a0','#ffd06a00');c.beginPath();c.moveTo(0,0);c.lineTo(-50,-950);c.lineTo(50,-950);c.fill()}c.restore();c.restore();
   c.fillStyle='#b5def5';
-  c.save();c.translate(0,D+90);c.drawImage(land(),0,0);c.drawImage(water(),0,0);c.drawImage(pads(),0,-10);c.restore();
+  c.save();c.translate(0,D+90);g.air?.(c,.35);for(const[f]of g.land)c.drawImage(f(),0,0);for(const[f]of g.near||[])c.drawImage(f(),0,-10);c.restore();
   c.fillStyle=lin(c,0,1290,0,1400,'#14124a00',NAVY);c.fillRect(0,1290,W,400);
-  O(c,540,1306,300,40,rad(c,540,1306,300,'#050424aa','#05042400'));
-  at(c,540,1300,0,.605,()=>{c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.22;c.drawImage(glow('#ffc070'),-520,-1020,1040,1040);c.restore();lotusBack(c,1);c.save();c.translate(0,-22-452);krishna(c,.35,mood(0,{wave:1,talk:.6}));c.restore();lotusFront(c,1)});
-  c.save();c.globalCompositeOperation='lighter';for(let i=0;i<40;i++){const r=6+20*rnd(i);c.globalAlpha=.2+.5*rnd(i+5);c.drawImage(glow('#ffd06a'),rnd(i+60)*W-r,560+rnd(i+9)*800-r,r*2,r*2)}c.restore();
+  at(c,540,1300,0,.72,()=>{c.translate(-540,-1496);g.world?.(c,.35)});
+  if(!g.air2)O(c,540,1306,300,40,rad(c,540,1306,300,'#050424aa','#05042400'));
+  at(c,540,1300,0,.605,()=>{c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.22;c.drawImage(glow('#ffc070'),-520,-1020,1040,1040);c.restore();seatBack(g,c,.35);c.save();c.translate(0,-22-452);krishna(c,.35,mood(0,{wave:1,talk:.6}));c.restore();seatFront(g,c,.35)});
+  at(c,540,1300,0,.72,()=>{c.translate(-540,-1496);g.front?.(c,.35)});
+  c.save();c.globalCompositeOperation='lighter';for(let i=0;i<40;i++){const r=6+20*rnd(i);c.globalAlpha=.2+.5*rnd(i+5);c.drawImage(glow(g.ember),rnd(i+60)*W-r,560+rnd(i+9)*800-r,r*2,r*2)}c.restore();
   for(let i=0;i<22;i++){const x=i%2?60+rnd(i)*220:800+rnd(i)*230,y=430+rnd(i+31)*760;at(c,x,y,rnd(i+7)*6,1,()=>{c.scale(1,.5+.5*rnd(i+2));c.drawImage(petal(i%3?0:1),-9,-24,18,46)})}
+  if(g.haze){c.fillStyle=lin(c,0,0,0,420,g.haze+'f2',g.haze+'d0',g.haze+'00');c.fillRect(0,0,W,420)}
   face(c,art.prabhupada,142,142,86);face(c,art.mahaprabhu,W-142,142,86);
-  line(c,'Gauranga Dham Seva Foundation',64,"800 34px 'Baloo 2'",NAVY);line(c,'in association with Harmonix',98,"700 24px 'Baloo 2'",NAVY);line(c,'(Under the aegis of ISKCON Secunderabad)',128,"600 21px 'Baloo 2'",NAVY);
+  line(c,'Gauranga Dham Seva Foundation',64,"800 34px 'Baloo 2'",g.dark?'#fff':NAVY);line(c,'in association with Harmonix',98,"700 24px 'Baloo 2'",g.dark?'#fff':NAVY);line(c,'(Under the aegis of ISKCON Secunderabad)',128,"600 21px 'Baloo 2'",g.dark?'#fff':NAVY);
+  if(g.dark||g.haze){c.save();c.shadowColor='#05042444';c.shadowBlur=18;c.fillStyle='#fffaf0';c.beginPath();c.roundRect(370,136,340,264,34);c.fill();c.restore()}
   c.imageSmoothingQuality='high';c.drawImage(art.mark,464,136,152,160);line(c,'Gaurangadham',310,"400 19px 'Antic Slab'",NAVY);c.drawImage(art.word,390,293,300,102);
   title(c,who,486,1.02);
   pill(c,`${who.day} ${MONTHS[who.month-1]}`,1376,42);
-  line(c,'May Lord Krishna bless you with wisdom,',1462,"600 33px 'Baloo 2'",'#fff');line(c,'joy and a heart full of devotion.',1506,"600 33px 'Baloo 2'",'#fff');
+  line(c,'May Lord Krishna bless you with wisdom,',1462,"600 33px 'Baloo 2'",'#fff');line(c,g.wish||'joy and a heart full of devotion.',1506,"600 33px 'Baloo 2'",'#fff');
   c.drawImage(art.harmonix,50,1546,126,100);line(c,'With love from the Gaurangadham Roots & Wings family',1588,"700 31px 'Baloo 2'",'#ffd166',615);line(c,'HARE KRISHNA',1638,"800 36px 'Baloo 2'",'#fff',615);
 }
-window.Greeting={drawScene,drawFlyer,LENGTH,W,H,FH,MONTHS};
+window.Greeting={drawScene,drawFlyer,LENGTH,W,H,FH,MONTHS,DESIGNS,kit:{TAU,W,H,SUN,SHORE,NAVY,ROSE,mix,rnd,blend,lin,rad,P,O,at,inside,soft,sprite,metal,glow,marigold,petal,drawPetal,plume,gem,toran}};
 }

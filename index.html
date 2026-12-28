@@ -45,7 +45,8 @@ h1{margin:14px 0 0;font:700 33px/1.08 'Oleo Script',Georgia,serif;color:var(--ro
 <div class="tabs" hidden><button type="button" id="tabv" aria-pressed="true">Video</button><button type="button" id="tabf" aria-pressed="false">Photo flyer</button></div>
 <div class="stage"><canvas id="view" width="540" height="960" role="img" aria-label="Little Krishna on a lotus wishing the child a happy birthday"></canvas><canvas id="photo" width="810" height="1260" role="img" aria-label="Birthday photo flyer preview" hidden></canvas>
 <div id="time"></div></div>
-<button id="play" type="button"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 2l14 9L5 20z" fill="#a80c52"/></svg><span>Play with music</span></button>
+<div class="under" id="under"><button id="play" type="button"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 2l14 9L5 20z" fill="#a80c52"/></svg><span>Play with music</span></button><button id="redo" type="button">Change design</button></div>
+<p id="dname" aria-live="polite"></p>
 </section>
 <style>
 form{display:contents}.set,.wa{background:#fffdf7;border-radius:22px;padding:14px;box-shadow:0 0 0 2px var(--gold),0 12px 30px #7a3a0026}
@@ -113,6 +114,8 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 #make.ready{background:#0f7563}
 .get p b{display:block;font-size:17px}#ask{flex-wrap:wrap;grid-area:ask;padding:14px}#ask p{flex:1 0 100%;white-space:pre-line}#ask button{flex:1}
 .get{grid-area:get;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:18px;background:var(--ink);color:#fff}.get[hidden]{display:none}.get p{flex:1;margin:0;font-weight:600;font-size:15px;line-height:1.3}.get button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:var(--gold);color:var(--ink);font-size:16px}
+.under{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.under[data-tab=f] #play{display:none}
+#redo{min-height:46px;padding:0 18px;border:0;border-radius:24px;background:var(--ink);color:#fff;font-size:16px;box-shadow:0 0 0 2px var(--gold),0 6px 16px #7a3a0033}#dname{margin:-4px 0 0;font-size:15px;font-weight:600;line-height:1.3}
 /* Phone and tablet: one column, in the order the admin works */
 main{display:flex;flex-direction:column;align-items:stretch!important;gap:14px;max-width:560px;padding:12px 14px 20px;align-items:start}
 main>header{grid-area:head;order:1}#get{order:2}#ask{order:3}.set{grid-area:set;order:4}.show{grid-area:show;gap:12px;order:5}.wa{grid-area:wa;order:6}.fallback{grid-area:fall;order:7}
@@ -133,7 +136,7 @@ fieldset{margin-top:12px}legend{margin-bottom:5px}.pick{gap:10px}.pick label{dis
 @media(min-width:900px) and (min-height:540px){.get{display:none!important}main{display:grid!important}.ways{margin-bottom:clamp(8px,1.6vh,16px)}.ways button{min-height:clamp(36px,5.6vh,46px)}#chips{max-height:32vh;overflow-y:auto}#chips button{min-height:42px}main>header p{display:block}#msg{font-size:15px;line-height:1.25;margin-bottom:6px}
 body{min-height:100dvh;display:grid;grid-template-rows:1fr auto;background-position:-24vw 0}
 main{width:100%;max-width:1560px;grid-template:"show head head" auto "show set wa" auto "show bar wa" auto "show fall wa" 1fr/auto minmax(290px,1fr) minmax(330px,1.25fr);gap:clamp(8px,1.7vh,18px) clamp(18px,2.4vw,40px);padding:clamp(10px,2vh,22px) clamp(18px,2.6vw,44px)}
-.show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 176px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 22px 0 16px;font-size:16px}
+.show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 204px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 16px 0 12px;font-size:15px}#redo{min-height:44px;padding:0 14px;font-size:15px}
 main>header{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);text-align:left}.brand{flex:none}.brand .mark{width:clamp(52px,9.4vh,88px)}.brand .word{width:clamp(140px,24vh,216px)}.brand small{font-size:13px}
 h1{margin:0;font-size:clamp(26px,min(3.1vw,5.4vh),48px);line-height:1.05}header p{margin-top:4px;font-size:clamp(14px,2vh,18px)}
 .set,.wa{padding:clamp(12px,2.2vh,24px) clamp(16px,1.6vw,26px)}.wa{align-self:stretch;display:flex;flex-direction:column}
@@ -190,13 +193,17 @@ footer{padding:10px 14px 118px;background:var(--ink)}footer .by{margin:0 auto}
 @media(min-width:900px) and (min-height:540px){footer{padding:6px 24px}}
 </style>
 <footer><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></footer>
-<script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script><script src="config.js"></script><script src="team.js"></script>
+<script src="assets.js"></script><script src="krishna.js"></script><script src="designs.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script><script src="config.js"></script><script src="team.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), {drawScene,drawFlyer,LENGTH,FH,MONTHS}=Greeting, FPS=30, VW=720, VH=1280;
 const view=$('view').getContext('2d'), tune=new Audio(TUNE_MP3), calm=matchMedia('(prefers-reduced-motion: reduce)');
 let art, start=performance.now(), playing=false, tap=-9, busy=false, video=null, run=0, tab='v', stale=true;
-const who=()=>({name:$('child').value.trim().replace(/\s+/g,' ')||'Dear child',day:+$('day').value,month:+$('month').value});
+// The design is chosen for the child: children on the same day get different ones, and each child gets a new one next year.
+const many=Greeting.DESIGNS.length, dayNo=(d=new Date())=>d.getFullYear()+Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5);
+let design=dayNo()%many;
+function setDesign(n){design=((n%many)+many)%many;$('dname').textContent=`${Greeting.DESIGNS[design].label}, ${design+1} of ${many}`}
+const who=()=>({name:$('child').value.trim().replace(/\s+/g,' ')||'Dear child',day:+$('day').value,month:+$('month').value,design});
 const say=t=>$('msg').textContent=t;
 const paint=(c,w,t,p,x)=>{c.setTransform(w/1080,0,0,w/1080,0,0);drawScene(c,t,p,art,x)};
 
@@ -213,10 +220,12 @@ function frame(now){
 const stop=()=>{playing=false;tune.pause();$('play').hidden=tab==='f';start=performance.now()};
 $('play').addEventListener('click',async()=>{tap=-9;tune.currentTime=0;try{await tune.play();playing=true;$('play').hidden=true}catch{say('Music could not start on this device.')}});
 tune.addEventListener('ended',stop);
-function show(k){tab=k;stale=true;stop();$('view').hidden=k!=='v';$('photo').hidden=k!=='f';$('time').hidden=k!=='v';$('tabv').setAttribute('aria-pressed',k==='v');$('tabf').setAttribute('aria-pressed',k==='f')}
+function show(k){tab=k;$('under').dataset.tab=k;stale=true;stop();$('view').hidden=k!=='v';$('photo').hidden=k!=='f';$('time').hidden=k!=='v';$('tabv').setAttribute('aria-pressed',k==='v');$('tabf').setAttribute('aria-pressed',k==='f')}
 // The preview tabs and the choice below always match: only one of the two is sent.
 const choose=i=>{if(!$(i).checked)$(i).click();else show(i==='wantv'?'v':'f')};
 $('tabv').addEventListener('click',()=>choose('wantv'));$('tabf').addEventListener('click',()=>choose('wantf'));
+$('redo').addEventListener('click',()=>{if(busy)return;setDesign(design+1);reset();start=performance.now();if(current?.group)say(`${current.name}: send to ${current.group}`)});
+setDesign(design);
 $('view').addEventListener('click',()=>{tap=playing?tune.currentTime:((performance.now()-start)/1000)%LENGTH});
 
 // Video: every frame is drawn and encoded on this device, then joined with the tune.
@@ -402,14 +411,14 @@ function openToday(){
 $('fromlist').addEventListener('click',()=>{if(!busy&&mode!=='list')openToday()});
 function useChild(c){
   setMode('list'); current=c; $('child').value=c.name; $('month').value=c.m; days(); $('day').value=c.d; $('hint').hidden=true;
-  pickMsg=Math.max(0,todays().findIndex(x=>idOf(x)===idOf(c)))%MESSAGES.length; // a different message for each child
+  const place=Math.max(0,todays().findIndex(x=>idOf(x)===idOf(c))); pickMsg=place%MESSAGES.length; setDesign(dayNo()+place); // a different message for each child
   reset(); chips(); if(!playing)start=performance.now(); if($('list').open)$('list').close();
   if(c.group)say(`${c.name}: send to ${c.group}`);
 }
 const el=(t,x,p={})=>Object.assign(document.createElement(t),{textContent:x},p);
 // For a child who is not in the list: a blank form with today's date
 $('own').addEventListener('click',()=>{
-  if(busy||mode==='own')return; const t=new Date(); setMode('own'); current=null; pickMsg=0;
+  if(busy||mode==='own')return; const t=new Date(); setMode('own'); current=null; pickMsg=0; setDesign(design+1+Math.floor(Math.random()*(many-1)));
   $('child').value=''; $('month').value=t.getMonth()+1; days(); $('day').value=t.getDate(); $('hint').hidden=true;
   reset(); chips(); $('child').focus();
 });

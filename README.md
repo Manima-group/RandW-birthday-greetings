@@ -16,6 +16,7 @@ To connect the Sheet and the morning alerts, follow [google/SETUP.md](google/SET
 - `team.js`, `sw.js`: team sign in, shared list and phone alerts
 - `google/Code.gs`: script that lives in the Google Sheet
 - `krishna.js`: artwork. `drawScene` is the video, `drawFlyer` is the photo flyer
+- `designs.js`: more worlds for the video and flyer. To add one, push another entry to `Greeting.DESIGNS`
 - `music.js`: original devotional tune (raga style)
 - `assets.js`: fonts, portraits and logos
 - `mp4-muxer.js`: third-party library, MIT licence
