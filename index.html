@@ -20,6 +20,10 @@ button{font:700 18px/1.2 'Baloo 2',system-ui,sans-serif;color:inherit;cursor:poi
 main{max-width:1000px;margin:auto;padding:18px 16px 190px;display:grid;gap:18px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<div id="splash" aria-hidden="true"><div><img class="ic" src="icon-192.png" width="192" height="192" alt=""><p class="nm">R&amp;W Birthday Wishes</p><p>Gaurangadham Roots &amp; Wings</p></div>
+<div><span class="wings"><i></i><i></i><i></i></span><p class="mk">Designed and developed by<b>Manima AI-Tech Solutions</b>manima.co.in</p></div></div>
+<script>{const s=document.getElementById('splash'),x=()=>s.classList.add('gone');s.addEventListener('click',x);addEventListener('keydown',x,{once:true})}</script>
+<a id="mt" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a>
 <main>
 <style>
 header{text-align:center}
@@ -84,18 +88,11 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:10px}
 .two button{min-height:50px;padding:0 8px;border:2px solid #0f7563;border-radius:16px;font-size:17px}#copy{background:#0f7563;color:#fff}#next{background:none;color:#0b5a4c}
 .bar{position:fixed;inset:auto 0 0;padding:12px 16px 16px;background:var(--ink);color:#fff;box-shadow:0 -8px 24px #14124a44;z-index:2}
-.by{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;min-height:44px;margin:10px auto -2px;padding:2px 18px 2px 12px;border-radius:22px;color:#fff;font-size:14.5px;line-height:1.2;text-decoration:none;animation:halo 3.2s ease-in-out infinite}
-.by::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:440px;height:440px;margin:-220px;background:conic-gradient(#f6b93b33 0 50%,#ff8fc0 66%,#ffd166 80%,#fffbe6 88%,#f6b93b33 92%);animation:orbit 3.6s linear infinite}
-.by::after{content:"";position:absolute;z-index:-1;inset:2px;border-radius:20px;background:linear-gradient(100deg,#1d1a63 20%,#47307f 38%,#2a55a0 50%,#47307f 62%,#1d1a63 80%) 0 0/250% 100%;animation:flow 6s linear infinite}
-.by b{font-size:16px;font-weight:800;color:var(--gold);background:linear-gradient(100deg,#ffd166 35%,#ffffff 48%,#ffb3cb 54%,#ffd166 66%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 3.2s linear infinite}
 .wings{display:flex;flex:none;height:32px;perspective:90px;filter:drop-shadow(0 0 5px #ffd166cc);animation:lift 1.8s ease-in-out infinite}
 .wings i{display:block;height:32px;background:url(manima-emblem-white.png) 0 0/47px 32px no-repeat}
 .wings i:nth-child(1){width:13px;transform-origin:100% 50%;animation:flapl 1.8s ease-in-out infinite}
 .wings i:nth-child(2){width:21px;background-position:-13px 0}
 .wings i:nth-child(3){width:13px;background-position:-34px 0;transform-origin:0 50%;animation:flapr 1.8s ease-in-out infinite}
-.bar .by{font-size:13px;line-height:1.1;padding:4px 24px 4px 14px}.bar .by b{display:block;font-size:17px;white-space:nowrap}
-@media(max-width:350px){.bar .by{padding-right:16px}.bar .by b{font-size:15px}}
-@keyframes orbit{to{transform:rotate(1turn)}}
 @keyframes flow{from{background-position:125% 0}to{background-position:-41.7% 0}}
 @keyframes halo{50%{box-shadow:0 0 20px 2px #ffd16688}}
 @keyframes lift{50%{transform:translateY(-2.5px)}}
@@ -117,7 +114,7 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 .under{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.under[data-tab=f] #play{display:none}
 #redo{min-height:46px;padding:0 18px;border:0;border-radius:24px;background:var(--ink);color:#fff;font-size:16px;box-shadow:0 0 0 2px var(--gold),0 6px 16px #7a3a0033}#dname{margin:-4px 0 0;font-size:15px;font-weight:600;line-height:1.3}
 /* Phone and tablet: one column, in the order the admin works */
-main{display:flex;flex-direction:column;align-items:stretch!important;gap:14px;max-width:560px;padding:12px 14px 20px;align-items:start}
+main{display:flex;flex-direction:column;align-items:stretch!important;gap:14px;max-width:560px;padding:12px 14px 128px;align-items:start}
 main>header{grid-area:head;order:1}#get{order:2}#ask{order:3}.set{grid-area:set;order:4}.show{grid-area:show;gap:12px;order:5}.wa{grid-area:wa;order:6}.fallback{grid-area:fall;order:7}
 .brand{gap:8px}.brand .mark{width:40px}.brand .word{width:112px;margin-top:-7px}.brand small{font-size:10px}
 h1{margin-top:4px;font-size:clamp(19px,6.5vw,34px)}main>header p{display:none}
@@ -134,7 +131,7 @@ fieldset{margin-top:12px}legend{margin-bottom:5px}.pick{gap:10px}.pick label{dis
 @media(max-width:899px),(max-height:539px){#bell{display:none}}
 /* Computer: three columns that fit the window, with nothing to scroll */
 @media(min-width:900px) and (min-height:540px){.get{display:none!important}main{display:grid!important}.ways{margin-bottom:clamp(8px,1.6vh,16px)}.ways button{min-height:clamp(36px,5.6vh,46px)}#chips{max-height:32vh;overflow-y:auto}#chips button{min-height:42px}main>header p{display:block}#msg{font-size:15px;line-height:1.25;margin-bottom:6px}
-body{min-height:100dvh;display:grid;grid-template-rows:1fr auto;background-position:-24vw 0}
+body{min-height:100dvh;display:grid;grid-template-rows:auto 1fr;background-position:-24vw 0}
 main{width:100%;max-width:1560px;grid-template:"show head head" auto "show set wa" auto "show bar wa" auto "show fall wa" 1fr/auto minmax(290px,1fr) minmax(330px,1.25fr);gap:clamp(8px,1.7vh,18px) clamp(18px,2.4vw,40px);padding:clamp(10px,2vh,22px) clamp(18px,2.6vw,44px)}
 .show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 220px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 16px 0 12px;font-size:15px}#redo{min-height:44px;padding:0 14px;font-size:15px}
 main>header{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);text-align:left}.brand{flex:none}.brand .mark{width:clamp(52px,9.4vh,88px)}.brand .word{width:clamp(140px,24vh,216px)}.brand small{font-size:13px}
@@ -189,10 +186,24 @@ fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;ga
 <div class="row has solo"><button type="button" class="line" id="again2">Use a new Excel file</button><button type="button" class="line red" id="forget">Remove list</button></div>
 </div></dialog>
 <style>
-footer{padding:10px 14px 118px;background:var(--ink)}footer .by{margin:0 auto}
-@media(min-width:900px) and (min-height:540px){footer{padding:6px 24px}}
+/* Manima: opening screen and top strip */
+#mt{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:4px 12px;color:#fff;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;text-decoration:none;background:linear-gradient(100deg,#14124a 20%,#47307f 38%,#2a55a0 50%,#47307f 62%,#14124a 80%) 0 0/250% 100%;box-shadow:0 2px 0 var(--gold),0 6px 16px #14124a55;animation:flow 8s linear infinite}
+#mt b{font-size:16px;font-weight:800;color:#ffd166;background:linear-gradient(100deg,#ffd166 35%,#ffffff 48%,#ffb3cb 54%,#ffd166 66%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:flow 3.2s linear infinite}
+html{scroll-padding-top:56px}
+@media(max-width:370px){#mt{font-size:12.5px;gap:6px}#mt b{font-size:14px}}
+#splash{position:fixed;inset:0;z-index:99;display:grid;grid-template-rows:1fr auto;justify-items:center;gap:20px;padding:24px 20px max(40px,env(safe-area-inset-bottom));text-align:center;color:#fff;cursor:pointer;background:radial-gradient(circle at 50% 38%,#3a2f8a,#1d1a63 45%,#0f0d3a);animation:bye .45s 2.1s ease-in forwards}
+#splash.gone{animation:bye .25s ease-in forwards}@keyframes bye{to{opacity:0;visibility:hidden}}
+#splash>div{display:grid;justify-items:center;align-self:center}#splash p{margin:0;font-size:16px;font-weight:600}
+#splash .ic{width:min(150px,24vh);height:auto;border-radius:24%;box-shadow:0 0 0 4px var(--gold),0 0 60px #ffd16688;animation:rise .6s ease-out both}
+#splash .nm{margin:20px 0 8px;font:700 clamp(28px,9vw,40px)/1.1 'Oleo Script',Georgia,serif;color:#ffd166;animation:rise .6s .15s ease-out both}
+#splash .wings{height:76px;animation:rise .6s .35s ease-out both}#splash .wings i{height:76px;background-size:112px 76px}#splash .wings i:nth-child(1){width:31px}#splash .wings i:nth-child(2){width:50px;background-position:-31px 0}#splash .wings i:nth-child(3){width:31px;background-position:-81px 0}
+#splash .mk{margin-top:10px;animation:rise .6s .45s ease-out both}#splash .mk b{display:block;white-space:nowrap;font-size:clamp(20px,6.2vw,24px);font-weight:800;line-height:1.25;color:#ffd166}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(max-height:480px){#splash{grid-template:1fr/1fr 1fr;align-items:center}}
+@media(min-width:900px) and (max-width:1150px){.pick svg{display:none!important}.pick b{font-size:15px!important}.ways button,.two button{font-size:14.5px!important}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
 </style>
-<footer><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></footer>
+
 <script src="assets.js"></script><script src="krishna.js"></script><script src="designs.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script><script src="config.js"></script><script src="team.js"></script>
 <script>
 {
