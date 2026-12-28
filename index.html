@@ -38,7 +38,7 @@ h1{margin:14px 0 0;font:700 33px/1.08 'Oleo Script',Georgia,serif;color:var(--ro
 <header><div class="brand"><img class="mark" src="roots-wings-logo.png" width="285" height="300" alt="Roots &amp; Wings logo"><div><small>Gaurangadham</small><img class="word" src="roots-wings-name.svg" width="3200" height="1088" alt="Roots &amp; Wings, The Complete Child"></div></div>
 <div><h1>Birthday Wishes to Our Children</h1><p>A blessing from Krishna, for each child by name</p></div></header>
 <section class="show" aria-label="Greeting preview">
-<div class="tabs"><button type="button" id="tabv" aria-pressed="true">Video</button><button type="button" id="tabf" aria-pressed="false">Photo flyer</button></div>
+<div class="tabs" hidden><button type="button" id="tabv" aria-pressed="true">Video</button><button type="button" id="tabf" aria-pressed="false">Photo flyer</button></div>
 <div class="stage"><canvas id="view" width="540" height="960" role="img" aria-label="Little Krishna on a lotus wishing the child a happy birthday"></canvas><canvas id="photo" width="810" height="1260" role="img" aria-label="Birthday photo flyer preview" hidden></canvas>
 <div id="time"></div></div>
 <button id="play" type="button"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 2l14 9L5 20z" fill="#a80c52"/></svg><span>Play with music</span></button>
@@ -49,11 +49,14 @@ label{display:block;font-weight:700;margin:0 0 5px}
 input,select{width:100%;height:56px;padding:0 16px;border:2px solid #ecd49a;border-radius:16px;background:#fff;color:var(--ink);font:600 19px 'Baloo 2',system-ui,sans-serif}
 input{font-size:22px;font-weight:700}input:focus,select:focus{outline:0;border-color:var(--rose);box-shadow:0 0 0 4px #a80c5222}
 /* birthday list */
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.top label{margin:0}
-#openlist{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap}
-#own{min-height:36px;padding:0 12px;border:2px solid var(--rose);border-radius:18px;background:#fff;color:var(--rose);font-size:14px}#own[aria-pressed=true]{background:var(--rose);color:#fff}.ways{display:flex;gap:8px;justify-content:flex-end}.top label{white-space:nowrap}
-#today{margin:0 0 10px;font-size:15px}#today[hidden]{display:none!important}#chips{display:flex;gap:8px;overflow-x:auto;padding:6px 3px 4px;margin:0 -3px}
-#chips button{flex:none;min-height:40px;padding:0 14px;border:2px solid var(--rose);border-radius:20px;background:#fff;color:var(--rose);font-size:15px}#chips button[aria-pressed=true]{background:var(--rose);color:#fff}#chips button.done{border-color:#0f7563;color:#0b5a4c;background:#e3f6ec}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:18px;background:#f3e6c8;margin-bottom:14px}
+.ways button{min-height:46px;padding:0 6px;border:0;border-radius:14px;background:none;color:#4b4870;font-size:16px;line-height:1.1}.ways button[aria-pressed=true]{background:var(--ink);color:#fff}
+#plist[hidden],#pown[hidden],#chips:empty,.tabs[hidden],#bell[hidden]{display:none!important}
+#tcount{margin:0 0 8px;font-weight:700;line-height:1.35}#tcount small{display:block;font-size:15px;font-weight:500;color:#55537a}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips button{max-width:100%;min-height:46px;padding:6px 16px;border:2px solid #ecd49a;border-radius:23px;background:#fff;color:var(--ink);font-size:16px;line-height:1.2;overflow-wrap:anywhere}#chips button.done{border-color:#0f7563;color:#0b5a4c;background:#e3f6ec}#chips button[aria-pressed=true]{border-color:var(--rose);background:var(--rose);color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}.links button{min-height:44px;padding:0;border:0;background:none;color:#0b5a4c;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.links button.main{width:100%;min-height:50px;margin-top:6px;border-radius:16px;background:#0f7a3d;color:#fff;text-decoration:none}
 dialog{width:min(620px,calc(100vw - 20px));max-height:min(92dvh,760px);padding:0;border:0;border-radius:24px;background:#fffdf7;color:var(--ink);box-shadow:0 0 0 3px var(--gold),0 30px 80px #14124a88}dialog::backdrop{background:#14124acc}
 .dl{padding:18px;display:grid;gap:14px}.dl h2{margin:0;font:700 28px/1.1 'Oleo Script',Georgia,serif;color:var(--rose)}.dl h3{margin:6px 0 0;font-size:17px}.dl p{margin:0;line-height:1.4}
 .dl{grid-template-columns:minmax(0,1fr)}.dl header{grid-area:auto!important;display:flex!important;justify-content:space-between;align-items:center;text-align:left;gap:12px}#shut{min-width:44px;min-height:44px;border:0;border-radius:22px;background:#f3e6c8;font-size:16px;padding:0 16px}
@@ -104,40 +107,49 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 .two-up #make{width:auto;min-width:112px;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:14px;background:none;box-shadow:none;color:inherit;font-size:15px}.two-up #make:disabled{background:none;opacity:.6}.two-up #share{font-size:20px}
 #only[hidden],#live[hidden],.save[hidden]{display:none!important}#resend{min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:14px;background:none;font-size:15px}#live{display:grid;place-items:center;min-height:54px;padding:0 12px;border-radius:18px;background:#0f7a3d;box-shadow:0 0 0 2px var(--gold);color:#fff;font-weight:700;font-size:17px;text-align:center;text-decoration:none}
 #make.ready{background:#0f7563}
-/* Phone: preview beside the choices, so everything needed is on the first screen */
-main{grid-template:"head head" "show set" "wa wa"/minmax(0,.86fr) minmax(0,1fr);gap:14px 14px;padding:12px 12px 210px;align-items:start}
-main>header{grid-area:head}.show{grid-area:show;gap:12px}.set{grid-area:set}.wa{grid-area:wa}
-.brand .mark{width:54px}.brand .word{width:146px}.brand small{font-size:11px}h1{margin-top:6px;font-size:clamp(21px,6.6vw,34px)}header p{margin-top:2px;font-size:14px}
-.stage{width:calc(100% - 16px);border-radius:16px}.tabs{padding:4px;gap:2px;max-width:100%}.tabs button{padding:0 10px;font-size:14px}#play{min-height:44px;padding:0 14px 0 10px;font-size:15px}
-input,select{height:48px;padding:0 10px;font-size:17px}input{font-size:19px}#hint{font-size:13px;line-height:1.3}.date{margin-top:10px;gap:8px;grid-template-columns:1fr 1.5fr}
-fieldset{margin-top:12px}legend{margin-bottom:5px}.pick{grid-template-columns:1fr;gap:8px}.pick label{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 42px 6px 10px;border-radius:14px}.pick svg{width:24px;height:24px;margin:0;flex:none}.pick b{font-size:16px}.pick span{display:none}.pick input{width:24px;height:24px;right:10px;top:calc(50% - 12px)}
-.lab{margin:0 0 8px}
-@media(max-width:599px){.top{flex-direction:column-reverse;align-items:stretch;gap:8px}.ways{flex-direction:column}#openlist,#own{min-height:42px;font-size:15px;line-height:1.1}select{padding:0 2px 0 8px}.tabs button{white-space:nowrap;padding:0 9px;font-size:13px}.pick b{font-size:15px;line-height:1.1}}
-@media(min-width:900px) and (max-width:1320px){.top{flex-wrap:wrap}.ways{flex:1 0 auto}#openlist,#own{padding:0 9px;font-size:13px}}
-@media(min-width:900px) and (max-width:1150px){.pick svg{display:none!important}#text{font-size:13px!important;line-height:1.36!important}}
-@media(min-width:600px) and (max-width:899px){.stage{width:min(100%,300px)}.set{padding:20px}}
+/* Phone and tablet: one column, in the order the admin works */
+main{grid-template:"head" "set" "show" "wa" "fall"/minmax(0,1fr);gap:14px;max-width:560px;padding:12px 14px 20px;align-items:start}
+main>header{grid-area:head}.set{grid-area:set}.show{grid-area:show;gap:12px}.wa{grid-area:wa}.fallback{grid-area:fall}
+.brand{gap:8px}.brand .mark{width:40px}.brand .word{width:112px;margin-top:-7px}.brand small{font-size:10px}
+h1{margin-top:4px;font-size:clamp(19px,6.5vw,34px)}main>header p{display:none}
+.set,.wa{padding:14px;border-radius:20px}label{margin-bottom:3px}
+input,select{height:50px;padding:0 12px;font-size:18px}input{font-size:20px}#hint{margin-top:4px;font-size:14px;line-height:1.3}.date{margin-top:10px;gap:10px;grid-template-columns:1fr 1.6fr}
+fieldset{margin-top:12px}legend{margin-bottom:5px}.pick{gap:10px}.pick label{display:flex;align-items:center;gap:7px;min-height:52px;padding:6px 36px 6px 10px;border-radius:16px}.pick svg{width:22px;height:22px;margin:0;flex:none}.pick b{font-size:16px;line-height:1.1;white-space:nowrap}.pick span{display:none}.pick input{width:22px;height:22px;right:10px;top:calc(50% - 11px)}
+.stage{width:min(62vw,280px);border-radius:20px}#play{min-height:46px;font-size:16px}
+.lab{margin:0 0 8px}#text{font-size:16px}
+.bar{padding:10px 14px calc(12px + env(safe-area-inset-bottom))}.bar .acts{max-width:532px;margin:auto}#msg{font-size:15px;margin-bottom:7px}
+.fallback:empty{display:none}.fallback .save{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;font-weight:600}
+.fallback #make{width:auto;min-width:112px;min-height:44px;padding:0 16px;border:1.5px solid currentColor;border-radius:14px;background:none;box-shadow:none;color:inherit;font-size:15px}.fallback #make:disabled{background:none;opacity:.6}
+@media(max-width:385px){.pick svg{display:none}}@media(max-width:345px){.pick b{font-size:14px}.ways button{font-size:14.5px}}
+@media(max-width:899px) and (max-height:480px){.stage{width:200px}}
 /* Computer: three columns that fit the window, with nothing to scroll */
-@media(min-width:900px){#today{display:flex;align-items:center;gap:12px;margin:0 0 4px}#tcount{flex:none}#chips{padding:3px 3px 5px}#chips button{min-height:36px}.top{margin-bottom:4px}#msg{font-size:15px;line-height:1.25;margin-bottom:6px}
+@media(min-width:900px) and (min-height:540px){.ways{margin-bottom:clamp(8px,1.6vh,16px)}.ways button{min-height:clamp(36px,5.6vh,46px)}#chips{max-height:32vh;overflow-y:auto}#chips button{min-height:42px}main>header p{display:block}#msg{font-size:15px;line-height:1.25;margin-bottom:6px}
 body{min-height:100dvh;display:grid;grid-template-rows:1fr auto;background-position:-24vw 0}
-main{width:100%;max-width:1560px;grid-template:"show head head" auto "show set wa" auto "show bar wa" 1fr/auto minmax(290px,1fr) minmax(330px,1.25fr);gap:clamp(8px,1.7vh,18px) clamp(18px,2.4vw,40px);padding:clamp(10px,2vh,22px) clamp(18px,2.6vw,44px)}
-.show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 222px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 22px 0 16px;font-size:16px}
+main{width:100%;max-width:1560px;grid-template:"show head head" auto "show set wa" auto "show bar wa" auto "show fall wa" 1fr/auto minmax(290px,1fr) minmax(330px,1.25fr);gap:clamp(8px,1.7vh,18px) clamp(18px,2.4vw,40px);padding:clamp(10px,2vh,22px) clamp(18px,2.6vw,44px)}
+.show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 176px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 22px 0 16px;font-size:16px}
 main>header{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);text-align:left}.brand{flex:none}.brand .mark{width:clamp(52px,9.4vh,88px)}.brand .word{width:clamp(140px,24vh,216px)}.brand small{font-size:13px}
 h1{margin:0;font-size:clamp(26px,min(3.1vw,5.4vh),48px);line-height:1.05}header p{margin-top:4px;font-size:clamp(14px,2vh,18px)}
 .set,.wa{padding:clamp(12px,2.2vh,24px) clamp(16px,1.6vw,26px)}.wa{align-self:stretch;display:flex;flex-direction:column}
 input,select{height:clamp(42px,6.2vh,54px);font-size:18px;padding:0 14px}input{font-size:20px}.date{margin-top:clamp(6px,1.5vh,16px)}
 fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;gap:12px}.pick label{min-height:clamp(46px,8vh,68px)}.pick b{font-size:17px}
 #text{flex:1 1 auto;font-size:clamp(12.5px,1.95vh,17px);line-height:1.42;padding:clamp(10px,1.8vh,18px) clamp(14px,1.4vw,22px)}.two button{min-height:clamp(42px,5.6vh,50px)}
-.bar{grid-area:bar;position:static;padding:4px 2px 0;background:none;box-shadow:none;color:var(--ink)}.bar .by{display:none}#share,#make{min-height:clamp(48px,7vh,60px)}.two-up #make{min-height:40px}
+.bar{grid-area:bar;position:static;padding:4px 2px 0;background:none;box-shadow:none;color:var(--ink)}#share,#make{min-height:clamp(48px,7vh,60px)}.two-up #make{min-height:40px}
 }
 </style>
 <form id="form">
 <div class="set">
-<div id="today" hidden><b id="tcount"></b><div id="chips"></div></div>
-<div class="top"><label for="child">Child's name</label><div class="ways"><button type="button" id="openlist">Birthday list</button><button type="button" id="own" aria-pressed="false">Create your own wishes</button></div></div>
+<div class="ways" role="group" aria-label="Who is the greeting for?"><button type="button" id="fromlist" aria-pressed="false">Birthday list</button><button type="button" id="own" aria-pressed="true">Create your own</button></div>
+<div id="plist" hidden>
+<p id="tcount"></p><div id="chips"></div>
+<div class="links"><button type="button" id="openlist">See full list</button><button type="button" id="bell" hidden>Turn on alerts</button></div>
+</div>
+<div id="pown">
+<label for="child">Child's name</label>
 <input id="child" type="text" maxlength="40" autocomplete="off" placeholder="Type the name" value="Radhika">
 <p id="hint">Radhika is a sample. Type the child's name here.</p>
 <div class="date"><div><label for="day">Day</label><select id="day"></select></div><div><label for="month">Month</label><select id="month"></select></div></div>
-<fieldset><legend>Choose one to share</legend><div class="pick">
+</div>
+<fieldset><legend>Send as</legend><div class="pick">
 <label><input type="radio" name="what" id="wantv" checked><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#a80c52" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="21" height="20" rx="4"/><path d="M23 15l9-6v16l-9-6z"/></svg><b>Video</b><span>25 seconds, music</span></label>
 <label><input type="radio" name="what" id="wantf"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#a80c52" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="28" height="26" rx="4"/><path d="M4 25l9-9 7 7 4-4 7 7"/><circle cx="22" cy="12" r="2.500"/></svg><b>Photo flyer</b><span>HD picture</span></label>
 </div></fieldset>
@@ -147,7 +159,8 @@ fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;ga
 <div id="text"></div>
 <div class="two"><button type="button" id="copy">Copy message</button><button type="button" id="next">Next message</button></div>
 </div>
-<div class="bar"><p id="msg" role="status"></p><div class="acts"><button id="share" type="button" disabled hidden><i id="sfill"></i><span id="slabel">Share to WhatsApp</span></button><a id="live" href="https://manima-group.github.io/RandW-birthday-greetings/" target="_blank" rel="noopener" hidden>Open the website to share on WhatsApp</a><div class="save" id="again" hidden><span id="agtext"></span><button id="resend" type="button">Send again</button></div><div class="save" id="save"><span id="only" hidden>Use only if sharing fails:</span><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download video</span></button></div></div><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></div>
+<div class="bar"><p id="msg" role="status"></p><div class="acts"><button id="share" type="button" disabled hidden><i id="sfill"></i><span id="slabel">Share to WhatsApp</span></button><a id="live" href="https://manima-group.github.io/RandW-birthday-greetings/" target="_blank" rel="noopener" hidden>Open the website to share on WhatsApp</a><div class="save" id="again" hidden><span id="agtext"></span><button id="resend" type="button">Send again</button></div><div class="save" id="save"><span id="only" hidden>Use only if sharing fails:</span><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download video</span></button></div></div></div>
+<div class="fallback" id="fallback"></div>
 </form>
 </main>
 <dialog id="list" aria-labelledby="ltitle"><div class="dl" data-has="0" data-team="0" data-in="0">
@@ -166,8 +179,8 @@ fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;ga
 <div class="row has solo"><button type="button" class="line" id="again2">Use a new Excel file</button><button type="button" class="line red" id="forget">Remove list</button></div>
 </div></dialog>
 <style>
-footer{display:none}
-@media(min-width:900px){footer{display:block;padding:6px 24px;background:var(--ink)}footer .by{display:flex;margin:0 auto}}
+footer{padding:10px 14px 118px;background:var(--ink)}footer .by{margin:0 auto}
+@media(min-width:900px) and (min-height:540px){footer{padding:6px 24px}}
 </style>
 <footer><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></footer>
 <script src="assets.js"></script><script src="krishna.js"></script><script src="load.js"></script><script src="music.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script><script src="config.js"></script><script src="team.js"></script>
@@ -269,6 +282,7 @@ ${common(n)}
 With love,
 *Gaurangadham Roots & Wings family*
 *HARE KRISHNA* 🙏`];
+let mode='own', current=null; // 'list': a child from the birthday list. 'own': a name typed by hand
 let pickMsg=0, ready=[], sent=false;
 const message=()=>{const p=who();return MESSAGES[pickMsg](p.name.replace(/\*/g,''),`${p.day} ${MONTHS[p.month-1]}`)};
 const describe=()=>{$('count').textContent=`${pickMsg+1} of ${MESSAGES.length}`;$('text').replaceChildren(...message().split(/\*([^*\n]+)\*/).map((x,i)=>{if(i%2){const b=document.createElement('b');b.textContent=x;return b}return x}))};
@@ -284,9 +298,9 @@ const site=!window.claude?.use;
 const browserSave={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);await new Promise(r=>setTimeout(r,900))}};
 const dl=site?Promise.resolve(browserSave):window.claude.use('downloads');
 const sharing=(()=>{try{return site&&!!navigator.canShare?.({files:[new File(['x'],'a.jpg',{type:'image/jpeg'}),new File(['x'],'a.mp4',{type:'video/mp4'})]})}catch{return false}})();
-$('share').hidden=$('only').hidden=!sharing; $('live').hidden=site; document.querySelector('.acts').classList.toggle('two-up',sharing||!site);
+$('share').hidden=$('only').hidden=!sharing; if(sharing||!site)$('fallback').append($('save')); $('live').hidden=site; document.querySelector('.acts').classList.toggle('two-up',sharing||!site);
 const idle=()=>{
-  const w=wants(), off=!art||!$('child').value.trim()||!(w.v||w.f);
+  const w=wants(), off=!art||!$('child').value.trim()||!(w.v||w.f)||mode==='list'&&!current;
   $('label').textContent=sharing?'Download':w.v?'Download video':'Download photo flyer';
   const it=w.v?'video':'photo';
   $('slabel').textContent=sent?'2. Send the message':ready.length?`1. Send the ${it}`:'Share to WhatsApp';
@@ -359,14 +373,28 @@ $('month').addEventListener('change',()=>{days();reset()});$('day').addEventList
 // Birthday list, kept in this browser only
 const KEY=Team.on?'rw-team-list':'rw-birthdays',SENT='rw-sent';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
-let kids=load(KEY,[]), badRows=[], current=null, touched=false; if(Team.on&&!Team.signedIn)kids=[];
+let kids=load(KEY,[]), badRows=[]; if(Team.on&&!Team.signedIn)kids=[];
 const dayKey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`, idOf=c=>[c.name,c.group,c.d,c.m].join('|');
 const sentToday=()=>{const x=load(SENT,{});return x.day===dayKey(new Date())?x.ids:[]};
 const todays=()=>{const t=new Date();return kids.filter(c=>Birthdays.on(c,t)).sort(Birthdays.order)};
 function markSent(){if(current&&who().name===current.name){keep(SENT,{day:dayKey(new Date()),ids:[...new Set([...sentToday(),idOf(current)])]});chips();if(Team.on&&Team.signedIn)Team.sent([idOf(current)]).catch(()=>{})}}
-const nextUp=()=>{const l=todays(),left=l.filter(c=>!sentToday().includes(idOf(c)));return !l.length?'':left.length?`Sent. Next: ${left[0].name}. Tap the name above.`:'All of today\'s greetings are sent.'};
+// After a greeting is sent, the next child of the day opens by itself
+function nextUp(){
+  if(mode!=='list'||!current)return'';
+  const n=current.name,left=todays().filter(c=>!sentToday().includes(idOf(c)));
+  if(!left.length)return"All of today's greetings are sent.";
+  useChild(left[0]);return`${n} is done. Next: ${left[0].name}${left[0].group?`, for ${left[0].group}`:''}`;
+}
+function setMode(m){mode=m;$('plist').hidden=m!=='list';$('pown').hidden=m!=='own';$('fromlist').setAttribute('aria-pressed',m==='list');$('own').setAttribute('aria-pressed',m==='own')}
+// Shows the list side, with the first child who still needs a greeting
+function openToday(){
+  const l=todays(),c=l.find(c=>!sentToday().includes(idOf(c)))||l[0]; setMode('list');
+  if(c)return useChild(c);
+  current=null; $('child').value=''; reset(); chips();
+}
+$('fromlist').addEventListener('click',()=>{if(!busy&&mode!=='list')openToday()});
 function useChild(c){
-  current=c; $('child').value=c.name; $('month').value=c.m; days(); $('day').value=c.d; $('hint').hidden=true;
+  setMode('list'); current=c; $('child').value=c.name; $('month').value=c.m; days(); $('day').value=c.d; $('hint').hidden=true;
   pickMsg=Math.max(0,todays().findIndex(x=>idOf(x)===idOf(c)))%MESSAGES.length; // a different message for each child
   reset(); chips(); if(!playing)start=performance.now(); if($('list').open)$('list').close();
   if(c.group)say(`${c.name}: send to ${c.group}`);
@@ -374,14 +402,17 @@ function useChild(c){
 const el=(t,x,p={})=>Object.assign(document.createElement(t),{textContent:x},p);
 // For a child who is not in the list: a blank form with today's date
 $('own').addEventListener('click',()=>{
-  if(busy)return; const t=new Date(); current=null; touched=true; pickMsg=0;
+  if(busy||mode==='own')return; const t=new Date(); setMode('own'); current=null; pickMsg=0;
   $('child').value=''; $('month').value=t.getMonth()+1; days(); $('day').value=t.getDate(); $('hint').hidden=true;
-  reset(); chips(); say("Type the name, then the birthday."); $('child').focus();
+  reset(); chips(); $('child').focus();
 });
 function chips(){
-  const l=todays(),done=sentToday(); $('today').hidden=!l.length;
-  $('tcount').textContent=l.length===1?"Today's birthday":`Today's birthdays: ${l.length}`;
-  $('own').setAttribute('aria-pressed',touched&&!current);
+  const l=todays(),done=sentToday(),out=Team.on&&!Team.signedIn;
+  const top=out?'Sign in to see the birthdays':!kids.length?'No birthday list yet':!l.length?'No birthdays today':l.length===1?"Today's birthday":`Today's birthdays: ${l.length}`;
+  $('tcount').textContent=top;
+  if(!l.length&&kids.length){const t=new Date();for(let i=1;i<366;i++){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i),n=kids.filter(c=>Birthdays.on(c,d));if(n.length){$('tcount').append(el('small',`Next: ${n.map(c=>c.name).join(', ')}, ${i===1?'tomorrow':`${d.getDate()} ${MONTHS[d.getMonth()]}`}`));break}}}
+  $('openlist').textContent=out?'Team sign in':kids.length?'See full list':Team.on?'Open list':'Add birthday list'; $('openlist').classList.toggle('main',out||!kids.length);
+  $('bell').hidden=!Team.on||!Team.signedIn||Team.alertsOn;
   $('chips').replaceChildren(...l.map(c=>{const ok=done.includes(idOf(c)),b=el('button',c.name+(ok?' ✓':''),{type:'button',className:ok?'done':''});b.setAttribute('aria-pressed',current&&idOf(current)===idOf(c)&&who().name===c.name);b.addEventListener('click',()=>{if(!busy)useChild(c)});return b}));
 }
 function item(c,when,btn){const li=el('li',''),d=el('div',c.name);d.append(el('small',[when,c.group||c.batch].filter(Boolean).join(', ')));li.append(d);if(btn){const b=el('button',btn,{type:'button',className:'line'});b.addEventListener('click',()=>{if(!busy)useChild(c)});li.append(b)}return li}
@@ -393,22 +424,22 @@ function drawList(){
   $('lnext').replaceChildren(...up);
   $('lwarn').textContent=badRows.length?`Please check these rows in your ${Team.on?'Google Sheet':'Excel'}. The name or date of birth is missing or unclear: ${badRows.slice(0,8).map(b=>`row ${b.row}${b.name?` (${b.name})`:''}`).join(', ')}${badRows.length>8?` and ${badRows.length-8} more`:''}`:'';
 }
-function setKids(list,bad,note){touched=false;kids=list;badRows=bad;current=null;const ok=keep(KEY,list.length?list:null);$('lnote').textContent=ok?note:note+' This browser could not save the list, so you will need to choose it again next time.';chips();drawList()}
+function setKids(list,bad,note){kids=list;badRows=bad;current=null;const ok=keep(KEY,list.length?list:null);$('lnote').textContent=ok?note:note+' This browser could not save the list, so you will need to choose it again next time.';if((mode==='list'||list.length)&&!busy){const open=$('list').open;openToday();if(open&&!$('list').open)$('list').showModal()}chips();drawList()}
 // Shared team list: everyone sees the same children and the same ticks
 let fetched=0;
 function teamView(){
   const d=document.querySelector('.dl').dataset; d.team=Team.on?1:0; d.in=Team.signedIn?1:0;
   if(!Team.on)return;
-  $('openlist').textContent=Team.signedIn?'Birthday list':'Team sign in'; $('ltitle').textContent=Team.signedIn?'Birthday list':'Team sign in';
-  const on=Team.alertsOn; $('aon').hidden=on||!Team.can; $('atest').hidden=!on; $('install').hidden=!Team.canInstall;
+  $('ltitle').textContent=Team.signedIn?'Birthday list':'Team sign in';
+  const on=Team.alertsOn; $('bell').hidden=!Team.signedIn||on; $('aon').hidden=on||!Team.can; $('atest').hidden=!on; $('install').hidden=!Team.canInstall;
   $('atext').textContent=on?'Morning alerts are on for this phone.':Team.can?'Get an alert on this phone at about 7 in the morning when there is a birthday.':Team.apple?'To get alerts on iPhone: tap the Share button in Safari, choose Add to Home Screen, then open the app from there and sign in.':'This browser cannot show alerts. Please open this page in Chrome.';
 }
 function teamData(r){
-  const mine=sentToday(),miss=mine.filter(i=>!r.sent.includes(i)),free=!current&&!touched; fetched=Date.now(); badRows=r.bad; kids=r.list;
+  const mine=sentToday(),miss=mine.filter(i=>!r.sent.includes(i)),free=!current&&mode==='list'; fetched=Date.now(); badRows=r.bad; kids=r.list;
   keep(KEY,kids.length?kids:null); keep(SENT,{day:dayKey(new Date()),ids:[...new Set([...r.sent,...mine])]});
   if(miss.length)Team.sent(miss).catch(()=>{});
   chips(); drawList();
-  if(free&&art&&!busy){const c=todays().find(c=>!sentToday().includes(idOf(c)));if(c){const open=$('list').open;useChild(c);if(open)$('list').showModal()}}
+  if(free&&art&&!busy&&todays().length){const open=$('list').open;openToday();if(open)$('list').showModal()}
 }
 async function refresh(tell){
   if(!Team.on||!Team.signedIn)return;
@@ -417,13 +448,13 @@ async function refresh(tell){
   catch(x){if(x.code==='signin'){setKids([],[],x.plain);if(!$('list').open)say('Please sign in again with the team password.')}else if(tell)$('lnote').textContent=x.plain}
 }
 const hold=async(b,f)=>{if(b.disabled)return;b.disabled=true;try{await f()}catch(x){$('lnote').textContent=x?.plain||'Something went wrong. Please try again.'}b.disabled=false;teamView()};
-$('signin').addEventListener('submit',e=>{e.preventDefault();hold($('enter'),async()=>{$('lnote').textContent='Signing in';const r=await Team.login($('pw').value);$('pw').value='';teamData(r);$('lnote').textContent=`Signed in. ${kids.length} children in the list.`})});
+$('signin').addEventListener('submit',e=>{e.preventDefault();hold($('enter'),async()=>{$('lnote').textContent='Signing in';const r=await Team.login($('pw').value);$('pw').value='';if(!busy){setMode('list');current=null}teamData(r);if(!todays().length&&!busy)openToday();$('lnote').textContent=`Signed in. ${kids.length} children in the list.`})});
 $('aon').addEventListener('click',()=>hold($('aon'),async()=>{await Team.alerts();$('lnote').textContent='Alerts are on. Sending a test alert.';await Team.test()}));
 $('atest').addEventListener('click',()=>hold($('atest'),async()=>{await Team.test();$('lnote').textContent='Test alert sent. It can take a few seconds.'}));
 $('install').addEventListener('click',()=>Team.install()); Team.onInstall(teamView);
 $('refresh').addEventListener('click',()=>hold($('refresh'),()=>refresh(true)));
 $('signout').addEventListener('click',()=>hold($('signout'),async()=>{await Team.logout();keep(SENT,null);setKids([],[],'Signed out. The list is removed from this device.')}));
-$('openlist').addEventListener('click',()=>{$('lnote').textContent='';drawList();$('list').showModal()});
+for(const i of['openlist','bell'])$(i).addEventListener('click',()=>{$('lnote').textContent='';drawList();$('list').showModal()});
 $('shut').addEventListener('click',()=>$('list').close());
 $('list').addEventListener('click',e=>{if(e.target===$('list'))$('list').close()});
 for(const i of['pickfile','again2'])$(i).addEventListener('click',()=>$('xl').click());
@@ -433,9 +464,9 @@ $('xl').addEventListener('change',async()=>{const f=$('xl').files[0];$('xl').val
 $('sample').addEventListener('click',()=>{const d=n=>{const t=new Date();t.setDate(t.getDate()+n);return{d:t.getDate(),m:t.getMonth()+1}};
   setKids([['Radhika',0,'A'],['Gopal',0,'A'],['Tulasi',0,'B'],['Govinda',1,'A'],['Vrinda',1,'B'],['Yamuna',9,'A']].map(([n,k,b])=>({name:n,...d(k),batch:'Batch '+b,group:'Sample group '+b})),[],'Sample children added. Remove this list when you are ready to use your own.')});
 $('forget').addEventListener('click',()=>{keep(SENT,null);setKids([],[],'The list is removed from this device.')});
-let seen=dayKey(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==dayKey(new Date())){seen=dayKey(new Date());current=null;touched=false;chips()}if(!document.hidden&&Date.now()-fetched>6e4)refresh()});
-$('child').addEventListener('input',()=>{if(!touched||current&&who().name!==current.name)current=null;touched=true;chips()}); chips(); teamView();
-loadArt().then(a=>{art=a;reset();const first=todays().find(c=>!sentToday().includes(idOf(c)));if(first)useChild(first);refresh();requestAnimationFrame(frame)}).catch(()=>say('The greeting could not load. Please reload the page.'));
+let seen=dayKey(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==dayKey(new Date())){seen=dayKey(new Date());if(mode==='list'&&!busy)openToday();else chips()}if(!document.hidden&&Date.now()-fetched>6e4)refresh()});
+$('child').addEventListener('input',chips); setMode(kids.length||Team.on&&Team.signedIn?'list':'own'); chips(); teamView();
+loadArt().then(a=>{art=a;reset();if(mode==='list')openToday();refresh();requestAnimationFrame(frame)}).catch(()=>say('The greeting could not load. Please reload the page.'));
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
