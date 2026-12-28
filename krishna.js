@@ -174,7 +174,7 @@ function twinkle(c,x,y,s,a){c.save();c.globalAlpha*=a;c.translate(x,y);c.scale(s
 
 /* ---------- film ---------- */
 function drawScene(c,t,who,art,tap=-9){
-  // 0-3 wave and wish, 3-9.7 flute, 9.9-13.6 birthday wish, 13.7-17.5 Sanskrit blessing, 17.7-25 petals, flute and a last wave. The name is always on screen.
+  // 0-3 wave and wish, 3-9.7 flute, 9.9-13.6 birthday wish, 13.7-17.5 blessing, 17.7-25 petals, flute and a last wave. The name is always on screen.
   const push=1+.05*ease(t,3,8)-.05*ease(t,9.4,10.4), bx=Math.sin(t*.45)*7, layer=(img,z,m)=>{c.save();c.translate(540+bx*m,960);c.scale(z,z);c.drawImage(img,-540,-960,W,H);c.restore()};
   const Z=d=>1.02+(push-1)*d;
   c.drawImage(sky(),0,0);
@@ -208,8 +208,7 @@ function drawScene(c,t,who,art,tap=-9){
     for(let i=0;i<7;i++){const v=(t*.55+rnd(i))%1;twinkle(c,110+rnd(i+12)*860,140+rnd(i+33)*330,.5+.6*rnd(i+5),a*Math.max(0,Math.sin(v*TAU)))}c.globalAlpha=1}
   const b=pop(t,9.85,.5)*(1-ease(t,13.45,13.65)), b2=pop(t,13.7,.5)*(1-ease(t,17.4,17.6));
   bubble(c,b,clamp(b*2),326,y=>{line(c,'Happy Krishna Conscious',y-62,"700 68px 'Oleo Script'",roseInk(c,y-62,68));line(c,'Birthday to you,',y+18,"700 68px 'Oleo Script'",roseInk(c,y+18,68));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+116,`800 ${f.size}px ${NAME}`,NAVY)});
-  // Sanskrit: "good wishes on your birthday" and "may you live a hundred years"
-  bubble(c,b2,clamp(b2*2),326,y=>{line(c,'जन्मदिनशुभाशयाः',y-68,`800 72px ${NAME}`,roseInk(c,y-68,72));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+36,`800 ${f.size}px ${NAME}`,NAVY);line(c,'शतायुर्भव',y+94,`800 44px ${NAME}`,ROSE);line(c,'May you live a hundred joyful years',y+134,"600 32px 'Baloo 2'",NAVY)});
+  bubble(c,b2,clamp(b2*2),326,y=>{line(c,'May Krishna bless you,',y-62,"700 68px 'Oleo Script'",roseInk(c,y-62,68));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+42,`800 ${f.size}px ${NAME}`,NAVY);line(c,'with a hundred joyful years',y+118,"700 54px 'Oleo Script'",roseInk(c,y+118,54))});
   c.fillStyle=lin(c,0,1540,0,1690,'#0b0a3000','#0b0a30ee');c.fillRect(0,1540,W,H-1540);
   face(c,art.prabhupada,128,1772,78);face(c,art.mahaprabhu,W-128,1772,78);
   line(c,'With love from the Gaurangadham',1722,"600 36px 'Baloo 2'",'#fff');line(c,'Roots & Wings family',1786,"800 56px 'Baloo 2'",'#ffd166');line(c,'HARE KRISHNA',1846,"800 38px 'Baloo 2'",'#fff');
