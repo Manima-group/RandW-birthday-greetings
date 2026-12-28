@@ -33,7 +33,7 @@ h1{margin:14px 0 0;font:700 33px/1.08 'Oleo Script',Georgia,serif;color:var(--ro
 .show{display:grid;gap:14px;justify-items:center}
 .stage{position:relative;width:min(60vw,310px);border-radius:24px;overflow:hidden;background:#ffe19a;box-shadow:0 0 0 5px #fff,0 0 0 8px var(--gold),0 22px 44px #7a3a0055}
 .stage canvas{display:block;width:100%;height:auto}#view{cursor:pointer;touch-action:manipulation}
-.stage [hidden]{display:none}#play[hidden]{visibility:hidden}
+.stage [hidden]{display:none}#play.on{background:var(--rose);color:#fff}#play.on path{fill:#fff}#play{min-width:172px;justify-content:center}
 #play{display:flex;align-items:center;gap:10px;white-space:nowrap;min-height:48px;padding:0 22px 0 16px;border:0;border-radius:24px;background:#fff;color:var(--rose);font-size:17px;box-shadow:0 0 0 2px var(--gold),0 6px 16px #7a3a0033}
 #time{position:absolute;left:0;bottom:0;height:5px;width:0;background:var(--gold)}
 </style>
@@ -136,7 +136,7 @@ fieldset{margin-top:12px}legend{margin-bottom:5px}.pick{gap:10px}.pick label{dis
 @media(min-width:900px) and (min-height:540px){.get{display:none!important}main{display:grid!important}.ways{margin-bottom:clamp(8px,1.6vh,16px)}.ways button{min-height:clamp(36px,5.6vh,46px)}#chips{max-height:32vh;overflow-y:auto}#chips button{min-height:42px}main>header p{display:block}#msg{font-size:15px;line-height:1.25;margin-bottom:6px}
 body{min-height:100dvh;display:grid;grid-template-rows:1fr auto;background-position:-24vw 0}
 main{width:100%;max-width:1560px;grid-template:"show head head" auto "show set wa" auto "show bar wa" auto "show fall wa" 1fr/auto minmax(290px,1fr) minmax(330px,1.25fr);gap:clamp(8px,1.7vh,18px) clamp(18px,2.4vw,40px);padding:clamp(10px,2vh,22px) clamp(18px,2.6vw,44px)}
-.show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 204px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 16px 0 12px;font-size:15px}#redo{min-height:44px;padding:0 14px;font-size:15px}
+.show{gap:clamp(8px,1.5vh,16px);align-self:center}.stage{width:clamp(180px,calc((100dvh - 220px)*.5625),440px);border-radius:22px}.tabs button{padding:0 20px;font-size:16px;min-height:40px}#play{min-height:44px;padding:0 16px 0 12px;font-size:15px}#redo{min-height:44px;padding:0 14px;font-size:15px}
 main>header{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);text-align:left}.brand{flex:none}.brand .mark{width:clamp(52px,9.4vh,88px)}.brand .word{width:clamp(140px,24vh,216px)}.brand small{font-size:13px}
 h1{margin:0;font-size:clamp(26px,min(3.1vw,5.4vh),48px);line-height:1.05}header p{margin-top:4px;font-size:clamp(14px,2vh,18px)}
 .set,.wa{padding:clamp(12px,2.2vh,24px) clamp(16px,1.6vw,26px)}.wa{align-self:stretch;display:flex;flex-direction:column}
@@ -217,9 +217,18 @@ function frame(now){
   if(calm.matches&&!playing)t=.5;
   paint(view,540,t,who(),tap); $('time').style.width=t/LENGTH*100+'%';
 }
-const stop=()=>{playing=false;tune.pause();$('play').hidden=tab==='f';start=performance.now()};
-$('play').addEventListener('click',async()=>{tap=-9;tune.currentTime=0;try{await tune.play();playing=true;$('play').hidden=true}catch{say('Music could not start on this device.')}});
+// One button: Play with music, Stop music, Play again
+let heard=false;
+const ICON={play:'M5 2l14 9L5 20z',stop:'M4 4h14v14H4z',again:'M11 3a8 8 0 1 0 7.700 5.800l-2.900.8A5 5 0 1 1 11 6v3.500L17 5l-6-4.500z'};
+function musicButton(){const k=playing?'stop':heard?'again':'play';$('play').querySelector('path').setAttribute('d',ICON[k]);$('play').querySelector('span').textContent={play:'Play with music',stop:'Stop music',again:'Play again'}[k];$('play').classList.toggle('on',playing)}
+const stop=()=>{playing=false;tune.pause();musicButton();start=performance.now()};
+$('play').addEventListener('click',async()=>{
+  if(busy)return; if(playing)return stop();
+  tap=-9;tune.currentTime=0;try{await tune.play();playing=heard=true;musicButton()}catch{say('Music could not start on this device.')}
+});
 tune.addEventListener('ended',stop);
+// Do not keep playing when the phone goes to another app
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
 function show(k){tab=k;$('under').dataset.tab=k;stale=true;stop();$('view').hidden=k!=='v';$('photo').hidden=k!=='f';$('time').hidden=k!=='v';$('tabv').setAttribute('aria-pressed',k==='v');$('tabf').setAttribute('aria-pressed',k==='f')}
 // The preview tabs and the choice below always match: only one of the two is sent.
 const choose=i=>{if(!$(i).checked)$(i).click();else show(i==='wantv'?'v':'f')};

@@ -181,7 +181,10 @@ function twinkle(c,x,y,s,a){c.save();c.globalAlpha*=a;c.translate(x,y);c.scale(s
 const DESIGNS=[{id:'lotus',label:'Lotus sunrise',water:true,sky,land:[[land,.35,.5],[water,.35,.5]],near:[[pads,.6,.8]],
   rays:.13,ember:'#ffd06a',
   shine(c,t){c.save();c.globalCompositeOperation='lighter';for(let i=0;i<26;i++){const a=.5+.5*Math.sin(t*(1.6+rnd(i))+i*2);c.globalAlpha=a*.7;O(c,540+(rnd(i+40)-.5)*620,SHORE+20+rnd(i+70)*230,14+30*rnd(i),1.8,'#ffd98a')}c.restore()}}];
-const pick=who=>{const n=DESIGNS.length,g=DESIGNS[((who.design|0)%n+n)%n];DR={...DRESS,...g.dress};DK=!!g.dark;return g};
+let shown=null;
+const pick=who=>{const n=DESIGNS.length,g=DESIGNS[((who.design|0)%n+n)%n];
+  if(shown!==g){shown=g;for(const q in cache)if(cache[q].width===W){cache[q].width=0;delete cache[q]}} // only one design's big pictures are kept in memory
+  DR={...DRESS,...g.dress};DK=!!g.dark;return g};
 const seatBack=(g,c,t)=>g.seatBack?g.seatBack(c,t):lotusBack(c,1), seatFront=(g,c,t)=>g.seatFront?g.seatFront(c,t):lotusFront(c,1);
 
 /* ---------- film ---------- */
@@ -237,12 +240,12 @@ function drawFlyer(c,who,art){
   const D=-150; // lift the world so the navy ground sits lower on the page
   c.save();c.translate(0,D+60);c.drawImage(g.sky(),0,0);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=g.rays?.10:0;c.translate(...SUN);for(let i=0;i<18;i++){c.rotate(TAU/18);c.fillStyle=lin(c,0,0,0,-900,'#ffe9a0','#ffd06a00');c.beginPath();c.moveTo(0,0);c.lineTo(-50,-950);c.lineTo(50,-950);c.fill()}c.restore();c.restore();
   c.fillStyle='#b5def5';
-  c.save();c.translate(0,D+90);g.air?.(c,.35);for(const[f]of g.land)c.drawImage(f(),0,0);for(const[f]of g.near||[])c.drawImage(f(),0,-10);c.restore();
+  c.save();c.translate(0,D+90);g.air?.(c,.35);for(const[f]of g.land)c.drawImage(f(),0,0);if(g.still2)g.shine(c,.35);for(const[f]of g.near||[])c.drawImage(f(),0,-10);c.restore();
   c.fillStyle=lin(c,0,1290,0,1400,'#14124a00',NAVY);c.fillRect(0,1290,W,400);
   at(c,540,1300,0,.72,()=>{c.translate(-540,-1496);g.world?.(c,.35)});
   if(!g.air2)O(c,540,1306,300,40,rad(c,540,1306,300,'#050424aa','#05042400'));
   at(c,540,1300,0,.605,()=>{c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.22;c.drawImage(glow('#ffc070'),-520,-1020,1040,1040);c.restore();seatBack(g,c,.35);c.save();c.translate(0,-22-452);krishna(c,.35,mood(0,{wave:1,talk:.6}));c.restore();seatFront(g,c,.35)});
-  at(c,540,1300,0,.72,()=>{c.translate(-540,-1496);g.front?.(c,.35)});
+  at(c,540,1300,0,.72,()=>{c.translate(-540,-1496);g.front?.(c,.35,true)});
   c.save();c.globalCompositeOperation='lighter';for(let i=0;i<40;i++){const r=6+20*rnd(i);c.globalAlpha=.2+.5*rnd(i+5);c.drawImage(glow(g.ember),rnd(i+60)*W-r,560+rnd(i+9)*800-r,r*2,r*2)}c.restore();
   for(let i=0;i<22;i++){const x=i%2?60+rnd(i)*220:800+rnd(i)*230,y=430+rnd(i+31)*760;at(c,x,y,rnd(i+7)*6,1,()=>{c.scale(1,.5+.5*rnd(i+2));c.drawImage(petal(i%3?0:1),-9,-24,18,46)})}
   if(g.haze){c.fillStyle=lin(c,0,0,0,420,g.haze+'f2',g.haze+'d0',g.haze+'00');c.fillRect(0,0,W,420)}
@@ -255,5 +258,5 @@ function drawFlyer(c,who,art){
   line(c,'May Lord Krishna bless you with wisdom,',1462,"600 33px 'Baloo 2'",'#fff');line(c,g.wish||'joy and a heart full of devotion.',1506,"600 33px 'Baloo 2'",'#fff');
   c.drawImage(art.harmonix,50,1546,126,100);line(c,'With love from the Gaurangadham Roots & Wings family',1588,"700 31px 'Baloo 2'",'#ffd166',615);line(c,'HARE KRISHNA',1638,"800 36px 'Baloo 2'",'#fff',615);
 }
-window.Greeting={drawScene,drawFlyer,LENGTH,W,H,FH,MONTHS,DESIGNS,kit:{TAU,W,H,SUN,SHORE,NAVY,ROSE,mix,rnd,blend,lin,rad,P,O,at,inside,soft,sprite,metal,glow,marigold,petal,drawPetal,plume,gem,toran}};
+window.Greeting={drawScene,drawFlyer,LENGTH,W,H,FH,MONTHS,DESIGNS,kit:{TAU,W,H,SUN,SHORE,NAVY,ROSE,mix,rnd,blend,lin,rad,P,O,at,inside,soft,sprite,metal,glow,marigold,petal,drawPetal,plume,gem,toran,pot,lotusBack,lotusFront}};
 }
