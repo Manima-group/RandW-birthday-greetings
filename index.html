@@ -72,6 +72,7 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 .wings i:nth-child(2){width:21px;background-position:-13px 0}
 .wings i:nth-child(3){width:13px;background-position:-34px 0;transform-origin:0 50%;animation:flapr 1.8s ease-in-out infinite}
 .bar .by{font-size:13px;line-height:1.1;padding:4px 24px 4px 14px}.bar .by b{display:block;font-size:17px;white-space:nowrap}
+@media(max-width:350px){.bar .by{padding-right:16px}.bar .by b{font-size:15px}}
 @keyframes orbit{to{transform:rotate(1turn)}}
 @keyframes flow{from{background-position:125% 0}to{background-position:-41.7% 0}}
 @keyframes halo{50%{box-shadow:0 0 20px 2px #ffd16688}}
@@ -82,7 +83,10 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 #make{position:relative;overflow:hidden;width:100%;min-height:58px;border:0;border-radius:18px;background:linear-gradient(#cf1c66,#8d0a45);box-shadow:0 0 0 2px var(--gold);color:#fff;font-size:20px}
 #make span{position:relative}#make:disabled{background:#5b4a70;cursor:default}
 #fill{position:absolute;inset:0;background:#0f7563;transform:scaleX(0);transform-origin:0 0}
-#share{display:block;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:18px;background:#0f7a3d;color:#fff;font-size:19px}#share[hidden]{display:none}
+#share{position:relative;overflow:hidden;min-height:58px;padding:0 8px;border:0;border-radius:18px;background:#0f7a3d;box-shadow:0 0 0 2px var(--gold);color:#fff;font-size:18px}#share[hidden]{display:none}#share span{position:relative}#share:disabled{background:#4d5f58;cursor:default}
+#sfill{position:absolute;inset:0;background:#0b5c2d;transform:scaleX(0);transform-origin:0 0}
+#share.go{background:#12873f;animation:halo 1.6s ease-in-out infinite}
+.acts{display:grid;gap:12px}.acts.two-up{grid-template-columns:1.7fr 1fr}.two-up #make{font-size:17px;padding:0 6px}
 #make.ready{background:#0f7563}
 @media(min-width:800px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:48px;padding:36px 24px;align-items:start}body{background-position:-22vw 0}header{grid-column:2;text-align:left;align-self:end}.brand{justify-content:flex-start}.brand .mark{width:92px}.brand .word{width:230px}h1{font-size:44px}.show{grid-column:1;grid-row:1/3;position:sticky;top:20px}.stage{width:min(100%,calc(78vh*9/16))}form{grid-column:2;align-self:start;padding:28px}.bar{position:static;padding:20px 0 0;box-shadow:none;background:none;color:var(--ink)}.bar .by{display:none}}
 </style>
@@ -98,7 +102,7 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 <p class="lab">WhatsApp message <span id="count" aria-live="polite"></span></p>
 <div id="text"></div>
 <div class="two"><button type="button" id="copy">Copy message</button><button type="button" id="next">Next message</button></div>
-<div class="bar"><p id="msg" role="status"></p><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download both</span></button><button id="share" type="button" hidden>Share to WhatsApp</button><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></div>
+<div class="bar"><p id="msg" role="status"></p><div class="acts"><button id="share" type="button" disabled hidden><i id="sfill"></i><span id="slabel">Share to WhatsApp</span></button><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download both</span></button></div><a class="by" href="https://www.manima.co.in" target="_blank" rel="noopener"><span class="wings" aria-hidden="true"><i></i><i></i><i></i></span><span>Developed by <b>Manima AI-Tech Solutions</b></span></a></div>
 </form>
 </main>
 <style>
@@ -164,6 +168,10 @@ async function makeVideo(p,id,progress){
   mux.finalize(); return new Blob([target.buffer],{type:'video/mp4'});
 }
 // WhatsApp shows words between *stars* in bold.
+// These blessing lines are the same in every message.
+const common=n=>`May Krishna always hold your hand, may Srila Prabhupada's blessings guide you, and may you grow with deep roots and strong wings. 🪷
+
+Let us all wish *${n}* together! 🙏`;
 const MESSAGES=[
 (n,d)=>`🪷 *HARE KRISHNA!* 🪷
 
@@ -172,7 +180,7 @@ const MESSAGES=[
 
 Dear *${n}*, the whole Roots & Wings family is celebrating with you. May Lord Krishna bless you with good health, wisdom and a heart full of devotion. Keep chanting, keep learning and keep smiling! 🦚
 
-🙏 Dear parents and children, please send your blessings to *${n}*.
+${common(n)}
 
 With love,
 *Gaurangadham Roots & Wings family*
@@ -184,9 +192,7 @@ With love,
 
 🎂 *Happy Krishna Conscious Birthday to you, ${n}!* 🎂
 
-May Krishna always hold your hand, may Srila Prabhupada's blessings guide you, and may you grow with deep roots and strong wings. 🪷
-
-Let us all wish *${n}* together! 🙏
+${common(n)}
 
 With love,
 *Gaurangadham Roots & Wings family*
@@ -194,7 +200,9 @@ With love,
 (n,d)=>`🎂 *Happy Krishna Conscious Birthday, ${n}!* 🎂
 🎈 *${d}*
 
-May Lord Krishna fill your life with joy, wisdom and devotion. 🪷🦚
+May Lord Krishna fill your life with joy, wisdom and devotion. 🦚
+
+${common(n)}
 
 With love,
 *Gaurangadham Roots & Wings family*
@@ -209,47 +217,73 @@ $('copy').addEventListener('click',async()=>{
   catch{getSelection().selectAllChildren($('text'));say('Press and hold the message to copy it.')}
 });
 const wants=()=>({v:$('wantv').checked,f:$('wantf').checked});
-const idle=()=>{const w=wants();$('label').textContent=w.v&&w.f?'Download both':w.v?'Download video':w.f?'Download photo flyer':'Choose video or photo';$('make').disabled=!art||!$('child').value.trim()||!(w.v||w.f)};
-function reset(){describe();if(!busy){ready=[];$('share').hidden=true}run++;video=null;stale=true;$('fill').style.transform='scaleX(0)';say('');if(!busy)idle()}
-// Inside Claude the app saves files. On its own website the browser saves them, and Share opens WhatsApp directly.
+// Inside Claude the app saves files. On its own website the browser saves them, and Share sends them without saving.
 const site=!window.claude?.use;
 const browserSave={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);await new Promise(r=>setTimeout(r,900))}};
 const dl=site?Promise.resolve(browserSave):window.claude.use('downloads');
-const canShare=()=>site&&ready.length&&navigator.canShare?.({files:ready});
-$('share').addEventListener('click',async()=>{
-  try{await navigator.share({files:ready,text:message()})}
-  catch(e){if(e?.name!=='AbortError')say('Sharing did not open. The files are saved, so attach them in WhatsApp.')}
-});
+const sharing=(()=>{try{return site&&!!navigator.canShare?.({files:[new File(['x'],'a.jpg',{type:'image/jpeg'}),new File(['x'],'a.mp4',{type:'video/mp4'})]})}catch{return false}})();
+$('share').hidden=!sharing; $('make').parentNode.classList.toggle('two-up',sharing);
+const idle=()=>{
+  const w=wants(), off=!art||!$('child').value.trim()||!(w.v||w.f);
+  $('label').textContent=sharing?'Download':w.v&&w.f?'Download both':w.v?'Download video':w.f?'Download photo flyer':'Choose video or photo';
+  $('slabel').textContent=ready.length?'Tap to send now':'Share to WhatsApp';
+  $('share').classList.toggle('go',ready.length>0);
+  $('fill').style.transform=$('sfill').style.transform='scaleX(0)';
+  $('make').disabled=$('share').disabled=off;
+};
+function reset(){run++;ready=[];video=null;stale=true;describe();say('');if(!busy)idle()}
 const fileName=(p,ext)=>`Birthday-${p.name.replace(/[^\p{L}\p{M}\p{N}]+/gu,'-')}-${p.day}-${MONTHS[p.month-1]}.${ext}`;
+// Makes the chosen files. The video is kept until the name or date changes, so using it again is instant.
+async function build(p,w,id,bar,label){
+  const files=[];
+  if(w.f){const cv=document.createElement('canvas');flyer(cv,2,p);files.push(new File([await new Promise(r=>cv.toBlob(r,'image/jpeg',.94))],fileName(p,'jpg'),{type:'image/jpeg'}))}
+  if(w.v){
+    if(!video){
+      say('Making the video. Please keep this page open.');
+      const blob=await makeVideo(p,id,x=>{$(bar).style.transform=`scaleX(${x})`;$(label).textContent=`Making ${Math.round(x*100)}%`});
+      video={blob};
+    }
+    files.push(new File([video.blob],fileName(p,'mp4'),{type:'video/mp4'}));
+  }
+  if(id!==run)throw{stopped:true};
+  return files;
+}
+const begin=()=>{stop();busy=true;$('make').disabled=$('share').disabled=true};
+const send=async()=>{
+  navigator.clipboard?.writeText(message()).catch(()=>{}); // some WhatsApp versions drop the caption, so it is ready to paste
+  await navigator.share({files:ready,text:message()});
+  say('If the message is missing in WhatsApp, paste it. It is already copied.');
+};
+$('share').addEventListener('click',async()=>{
+  if(busy||$('share').disabled)return;
+  const p=who(), id=run;
+  try{
+    if(!ready.length){begin(); ready=await build(p,wants(),id,'sfill','slabel'); busy=false; idle(); say(`Ready for ${p.name}. Tap the green button to send.`)}
+    await send();
+  }catch(x){
+    // Phones open the share menu only right after a tap, so a long video needs a second tap.
+    if(busy){busy=false;idle();if(!x?.stopped)say(x?.plain||'The files could not be made. Please try again.')}
+    else if(x?.name!=='AbortError'&&x?.name!=='NotAllowedError')say('Sharing did not open. Use Download, then attach the files in WhatsApp.');
+  }
+});
 $('form').addEventListener('submit',async e=>{
   e.preventDefault(); if(busy||$('make').disabled)return;
-  const w=wants(), p=who(), id=run, both=w.v&&w.f; let saved=0;
-  ready=[]; $('share').hidden=true; stop(); busy=true; $('make').disabled=true;
+  const w=wants(), p=who(), id=run; let saved=0;
+  begin();
   try{
     const d=await dl; if(!d)throw{plain:'Saving is not available here. Please open this page in Chrome.'};
-    if(w.v&&!video){ // kept until the name or date changes, so a second try is instant
-      say('Please keep this page open.'); $('label').textContent='Making the video';
-      const blob=await makeVideo(p,id,x=>{$('fill').style.transform=`scaleX(${x})`;$('label').textContent=`Making the video ${Math.round(x*100)}%`});
-      video={blob,who:p};
+    const files=ready.length?ready:await build(p,w,id,'fill','label');
+    for(const f of files){ // one after the other, as separate files
+      $('label').textContent=files.length>1?`Saving ${saved+1} of ${files.length}`:'Saving'; say('Allow the download if asked.');
+      await d.save({filename:f.name,data:f}); saved++;
     }
-    if(w.f){ // the picture and the video are saved one after the other, as two files
-      $('label').textContent=both?'Saving file 1 of 2':'Saving the photo flyer'; say('Allow the download if asked.');
-      const cv=document.createElement('canvas'); flyer(cv,2,p);
-      const pic=await new Promise(r=>cv.toBlob(r,'image/jpeg',.94));
-      ready.push(new File([pic],fileName(p,'jpg'),{type:'image/jpeg'})); await d.save({filename:fileName(p,'jpg'),data:pic}); saved++;
-    }
-    if(w.v){
-      $('label').textContent=both?'Saving file 2 of 2':'Saving the video'; say('Allow the download if asked.');
-      ready.push(new File([video.blob],fileName(p,'mp4'),{type:'video/mp4'})); await d.save({filename:fileName(p,'mp4'),data:video.blob}); saved++;
-    }
-    say(both?`Both files for ${p.name} are saved. Attach them in WhatsApp.`:`Saved for ${p.name}. Attach it in WhatsApp.`);
+    say(saved>1?`Both files for ${p.name} are saved.`:`Saved for ${p.name}.`);
   }catch(x){
-    if(!x?.stopped)say(x?.plain||(x?.code==='host_unavailable'?'This app cannot save files. Open the page in Chrome and try there.':saved?'The photo flyer is saved, but the video is not. Untick Photo flyer and tap Download again.':x?.code?'The download was not finished. Tap the button to try again.':'The video could not be made. Please try again.'));
+    if(!x?.stopped)say(x?.plain||(x?.code==='host_unavailable'?'This app cannot save files. Open the page in Chrome and try there.':saved?'The photo flyer is saved, but the video is not. Untick Photo flyer and tap Download again.':x?.code?'The download was not finished. Tap the button to try again.':'The files could not be made. Please try again.'));
   }
-  if(id!==run)ready=[];
-  busy=false; $('fill').style.transform='scaleX(0)'; idle(); $('share').hidden=!canShare();
+  busy=false; idle();
 });
-for(const i of['wantv','wantf'])$(i).addEventListener('change',()=>{if(busy)return;say('');ready=[];$('share').hidden=true;idle();if($(i).checked)show(i==='wantv'?'v':'f')});
+for(const i of['wantv','wantf'])$(i).addEventListener('change',()=>{ready=[];if(busy){run++;return}say('');idle();if($(i).checked)show(i==='wantv'?'v':'f')});
 function days(){const n=new Date(2024,+$('month').value,0).getDate(),k=Math.min(+$('day').value||1,n);$('day').innerHTML=Array.from({length:n},(_,i)=>`<option>${i+1}</option>`).join('');$('day').value=k}
 const now=new Date();
 $('month').innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');$('month').value=now.getMonth()+1;days();$('day').value=now.getDate();
