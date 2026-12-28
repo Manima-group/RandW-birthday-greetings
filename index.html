@@ -83,6 +83,11 @@ fieldset{border:0;margin:20px 0 0;padding:0}legend{font-weight:700;padding:0;mar
 .pick label:has(:focus-visible){outline:3px solid #1f6fc4;outline-offset:3px}
 .pick input{position:absolute;right:12px;top:12px;width:26px;height:26px;padding:0;margin:0;accent-color:var(--rose)}
 .pick svg{display:block;margin-bottom:6px}.pick b{display:block;font-size:18px;line-height:1.2}.pick span{font-weight:500;font-size:15px;color:#55537a}
+#write{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:50px;margin-top:10px;padding:0 12px;border:2px dashed var(--rose);border-radius:16px;background:#fff;color:var(--rose);font-size:17px}
+#editor{display:flex;flex-direction:column;flex:1}#editor[hidden],.editing #text,.editing #cp,.editing #write{display:none!important}
+#mine{width:100%;min-height:270px;flex:1;padding:12px 14px;border:2px solid #0f7563;border-radius:16px;background:#fff;color:#10261b;font:500 17px/1.45 'Baloo 2',system-ui,sans-serif;resize:vertical}#mine:focus{outline:3px solid #0f756333}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tools button{min-width:44px;min-height:44px;padding:0 6px;border:1.5px solid #ecd49a;border-radius:12px;background:#fff;font-size:20px}#wipe{padding:0 14px;font-size:15px;color:var(--rose)}#mnote{margin:6px 0 0;font-size:14px;line-height:1.35;color:#55537a}
+#useit{background:#0f7a3d;border-color:#0f7a3d;color:#fff}#undo{background:none;color:#0b5a4c}
 .lab{display:flex;justify-content:space-between;align-items:center;margin:22px 0 8px;font-weight:700}#count{padding:2px 14px;border-radius:16px;background:#0f7563;color:#fff;font-size:15px}
 #text{background:#d9fdd3;color:#10261b;border-radius:4px 18px 18px 18px;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.45;box-shadow:0 1px 3px #0b3a2433}#text b{font-weight:800}
 .two{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:10px}
@@ -139,7 +144,8 @@ h1{margin:0;font-size:clamp(26px,min(3.1vw,5.4vh),48px);line-height:1.05}header 
 .set,.wa{padding:clamp(12px,2.2vh,24px) clamp(16px,1.6vw,26px)}.wa{align-self:stretch;display:flex;flex-direction:column}
 input,select{height:clamp(42px,6.2vh,54px);font-size:18px;padding:0 14px}input{font-size:20px}.date{margin-top:clamp(6px,1.5vh,16px)}
 fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;gap:12px}.pick label{min-height:clamp(46px,8vh,68px)}.pick b{font-size:17px}
-#text{flex:1 1 auto;font-size:clamp(12.5px,1.95vh,17px);line-height:1.42;padding:clamp(10px,1.8vh,18px) clamp(14px,1.4vw,22px)}.two button{min-height:clamp(42px,5.6vh,50px)}
+#text,#mine{flex:1 1 0!important;min-height:150px!important;overflow-y:auto}#mine{font-size:16px;resize:none}#write{min-height:44px;margin-top:8px;font-size:16px}.tools{margin-top:6px}.tools button{min-width:40px;min-height:38px;font-size:18px}#wipe{font-size:15px}#mnote{margin-top:4px;font-size:13.5px}
+#text{font-size:clamp(12.5px,1.95vh,17px);line-height:1.42;padding:clamp(10px,1.8vh,18px) clamp(14px,1.4vw,22px)}.two button{min-height:clamp(42px,5.6vh,50px)}
 .bar{grid-area:bar;position:static;padding:4px 2px 0;background:none;box-shadow:none;color:var(--ink)}#share,#make{min-height:clamp(48px,7vh,60px)}.two-up #make{min-height:40px}
 }
 </style>
@@ -164,7 +170,15 @@ fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;ga
 <div class="wa">
 <p class="lab">WhatsApp message <span id="count" aria-live="polite"></span></p>
 <div id="text"></div>
-<div class="two"><button type="button" id="copy">Copy message</button><button type="button" id="next">Next message</button></div>
+<div class="two" id="cp"><button type="button" id="copy">Copy message</button><button type="button" id="next">Next message</button></div>
+<button type="button" id="write"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z M14 6l4 4"/></svg><span>Write your own message</span></button>
+<div id="editor" hidden>
+<label for="mine">Your message for <span id="mfor"></span></label>
+<textarea id="mine" maxlength="1000" rows="9"></textarea>
+<div class="tools" role="group" aria-label="Add to the message"><button type="button" data-add="🪷">🪷</button><button type="button" data-add="🎂">🎂</button><button type="button" data-add="🦚">🦚</button><button type="button" data-add="🎉">🎉</button><button type="button" data-add="💛">💛</button><button type="button" data-add="🙏">🙏</button><button type="button" id="bold" aria-label="Make bold"><b>B</b></button><button type="button" id="wipe">Clear</button></div>
+<p id="mnote" role="status"></p>
+<div class="two"><button type="button" id="useit">Use this message</button><button type="button" id="undo">Cancel</button></div>
+</div>
 </div>
 <div class="bar"><p id="msg" role="status"></p><div class="acts"><button id="share" type="button" disabled hidden><i id="sfill"></i><span id="slabel">Share to WhatsApp</span></button><a id="live" href="https://manima-group.github.io/RandW-birthday-greetings/" target="_blank" rel="noopener" hidden>Open the website to share on WhatsApp</a><div class="save" id="save"><span id="only" hidden>Use only if sharing fails:</span><button id="make" type="submit" disabled><i id="fill"></i><span id="label">Download video</span></button></div></div></div>
 <div class="fallback" id="fallback"></div>
@@ -320,9 +334,33 @@ With love,
 *HARE KRISHNA* 🙏`];
 let mode='own', current=null; // 'list': a child from the birthday list. 'own': a name typed by hand
 let pickMsg=0, ready=[];
-const message=()=>{const p=who();return MESSAGES[pickMsg](p.name.replace(/\*/g,''),`${p.day} ${MONTHS[p.month-1]}`)};
-const describe=()=>{$('count').textContent=`${pickMsg+1} of ${MESSAGES.length}`;$('text').replaceChildren(...message().split(/\*([^*\n]+)\*/).map((x,i)=>{if(i%2){const b=document.createElement('b');b.textContent=x;return b}return x}))};
-$('next').addEventListener('click',()=>{pickMsg=(pickMsg+1)%MESSAGES.length;describe()});
+// The admin's own words, for this greeting only. The name and date are kept as {n} and {d}, so a corrected name changes here too.
+let mineText=null;
+const dateText=p=>`${p.day} ${MONTHS[p.month-1]}`, plainName=p=>p.name.replace(/\*/g,'');
+const total=()=>MESSAGES.length+(mineText===null?0:1), isMine=()=>mineText!==null&&pickMsg===MESSAGES.length;
+const message=()=>{const p=who();return isMine()?mineText.replaceAll('{n}',plainName(p)).replaceAll('{d}',dateText(p)):MESSAGES[pickMsg](plainName(p),dateText(p))};
+const describe=()=>{$('count').textContent=isMine()?'Your own':`${pickMsg+1} of ${total()}`;$('write').querySelector('span').textContent=isMine()?'Edit your message':'Write your own message';$('text').replaceChildren(...message().split(/\*([^*\n]+)\*/).map((x,i)=>{if(i%2){const b=document.createElement('b');b.textContent=x;return b}return x}))};
+const card=document.querySelector('.wa'), editing=()=>card.classList.contains('editing');
+const closeEditor=()=>{card.classList.remove('editing');$('editor').hidden=true};
+const dropMine=()=>{mineText=null;if(pickMsg>=MESSAGES.length)pickMsg=0;closeEditor()};
+const note=()=>{const n=$('mine').value.length;$('mnote').textContent=n>850?`${1000-n} letters left`:'Used only for this greeting. Put *stars* around words to make them bold.'};
+$('write').addEventListener('click',()=>{
+  if(Team.on&&!Team.signedIn){$('openlist').click();$('lnote').textContent='Only team members can write their own message. Please sign in first.';return}
+  if(!$('child').value.trim())return say("Choose or type the child's name first.");
+  $('mfor').textContent=who().name; $('mine').value=message(); note(); card.classList.add('editing'); $('editor').hidden=false; $('mine').focus({preventScroll:true}); card.scrollIntoView({block:'start'});
+});
+function useMine(){
+  const t=$('mine').value.trim(); if(!t){$('mnote').textContent='Please write a message first.';$('mine').focus();return false}
+  const p=who(),esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),swap=(v,x,k)=>v.replace(new RegExp(`(?<![\\p{L}\\p{N}])${esc(x)}(?![\\p{L}\\p{M}\\p{N}])`,'gu'),k);
+  if(MESSAGES.some(m=>m(plainName(p),dateText(p))===t)){closeEditor();return true} // nothing was changed
+  mineText=swap(swap(t,dateText(p),'{d}'),plainName(p),'{n}'); pickMsg=MESSAGES.length; closeEditor(); describe(); return true;
+}
+$('useit').addEventListener('click',()=>{if(useMine()&&!busy)say(isMine()?'Your message is ready. Tap Share, or Copy message.':'')});
+$('undo').addEventListener('click',closeEditor); $('mine').addEventListener('input',note);
+const put=(a,b='')=>{const m=$('mine'),i=m.selectionStart,j=m.selectionEnd,x=m.value.slice(i,j);if(m.value.length+a.length+b.length>1000)return;m.setRangeText(a+x+b,i,j,'end');if(b&&!x)m.selectionStart=m.selectionEnd=i+a.length;m.focus({preventScroll:true});note()};
+for(const b of document.querySelectorAll('[data-add]'))b.addEventListener('click',()=>put(b.dataset.add));
+$('bold').addEventListener('click',()=>put('*','*')); $('wipe').addEventListener('click',()=>{$('mine').value='';note();$('mine').focus({preventScroll:true})});
+$('next').addEventListener('click',()=>{pickMsg=(pickMsg+1)%total();describe()});
 $('copy').addEventListener('click',async()=>{
   if(!$('child').value.trim())return say("Type the child's name first.");
   try{await navigator.clipboard.writeText(message());$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy message',2000);if(!busy)say('Message copied. Paste it in WhatsApp.')}
@@ -372,6 +410,7 @@ const send=async()=>{
 };
 $('share').addEventListener('click',async()=>{
   if(busy||$('share').disabled)return;
+  if(editing()&&!useMine())return card.scrollIntoView({block:'start'});
   const p=who(), id=run;
   try{
     if(!ready.length){begin(); ready=await build(p,wants(),id,'sfill','slabel'); busy=false; idle(); say(`Ready for ${p.name}. Tap to send, then choose your group.`)}
@@ -430,15 +469,16 @@ function openToday(){
 }
 $('fromlist').addEventListener('click',()=>{if(!busy&&mode!=='list')openToday()});
 function useChild(c){
+  if(!current||idOf(current)!==idOf(c))dropMine(); const own3=isMine();
   setMode('list'); current=c; $('child').value=c.name; $('month').value=c.m; days(); $('day').value=c.d; $('hint').hidden=true;
-  const place=Math.max(0,todays().findIndex(x=>idOf(x)===idOf(c))); pickMsg=place%MESSAGES.length; setDesign(dayNo()+place); // a different message for each child
+  const place=Math.max(0,todays().findIndex(x=>idOf(x)===idOf(c))); if(!own3)pickMsg=place%MESSAGES.length; setDesign(dayNo()+place); // a different message for each child
   reset(); chips(); if(!playing)start=performance.now(); if($('list').open)$('list').close();
   if(c.group)say(`${c.name}: send to ${c.group}`);
 }
 const el=(t,x,p={})=>Object.assign(document.createElement(t),{textContent:x},p);
 // For a child who is not in the list: a blank form with today's date
 $('own').addEventListener('click',()=>{
-  if(busy||mode==='own')return; const t=new Date(); setMode('own'); current=null; pickMsg=0; setDesign(design+1+Math.floor(Math.random()*(many-1)));
+  if(busy||mode==='own')return; const t=new Date(); setMode('own'); current=null; dropMine(); pickMsg=0; setDesign(design+1+Math.floor(Math.random()*(many-1)));
   $('child').value=''; $('month').value=t.getMonth()+1; days(); $('day').value=t.getDate(); $('hint').hidden=true;
   reset(); chips(); $('child').focus();
 });
@@ -482,7 +522,7 @@ async function refresh(tell){
   if(!Team.on||!Team.signedIn)return;
   if(tell)$('lnote').textContent='Checking the Google Sheet';
   try{teamData(await Team.list());Team.repair()?.then(teamView);if(tell)$('lnote').textContent='The list is up to date.'}
-  catch(x){if(x.code==='signin'){setKids([],[],x.plain);if(!$('list').open)say('Please sign in again with the team password.')}else if(tell)$('lnote').textContent=x.plain}
+  catch(x){if(x.code==='signin'){dropMine();describe();setKids([],[],x.plain);if(!$('list').open)say('Please sign in again with the team password.')}else if(tell)$('lnote').textContent=x.plain}
 }
 const hold=async(b,f)=>{if(b.disabled)return;b.disabled=true;try{await f()}catch(x){$('lnote').textContent=x?.plain||'Something went wrong. Please try again.'}b.disabled=false;teamView()};
 $('signin').addEventListener('submit',e=>{e.preventDefault();hold($('enter'),async()=>{$('lnote').textContent='Signing in';const r=await Team.login($('pw').value);$('pw').value='';if(!busy){setMode('list');current=null}teamData(r);if(!todays().length&&!busy)openToday();$('lnote').textContent=`Signed in. ${kids.length} children in the list.`;
@@ -511,7 +551,7 @@ $('getb').addEventListener('click',()=>Team.install()); Team.onInstall(offer); o
 // Coming back after allowing notifications in the settings: finish the setup without another tap
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Team.on&&Team.signedIn&&!Team.alertsOn)Team.repair()?.then(()=>{if(Team.alertsOn){$('lnote').textContent='Alerts are on.';teamView()}})});
 $('refresh').addEventListener('click',()=>hold($('refresh'),()=>refresh(true)));
-$('signout').addEventListener('click',()=>hold($('signout'),async()=>{await Team.logout();keep(SENT,null);setKids([],[],'Signed out. The list is removed from this device.')}));
+$('signout').addEventListener('click',()=>hold($('signout'),async()=>{await Team.logout();dropMine();describe();keep(SENT,null);setKids([],[],'Signed out. The list is removed from this device.')}));
 for(const i of['openlist','bell'])$(i).addEventListener('click',()=>{$('lnote').textContent='';drawList();$('list').showModal()});
 $('shut').addEventListener('click',()=>$('list').close());
 $('list').addEventListener('click',e=>{if(e.target===$('list'))$('list').close()});
