@@ -51,6 +51,7 @@ input{font-size:22px;font-weight:700}input:focus,select:focus{outline:0;border-c
 /* birthday list */
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.top label{margin:0}
 #openlist{min-height:36px;padding:0 12px;border:0;border-radius:18px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap}
+#own{min-height:36px;padding:0 12px;border:2px solid var(--rose);border-radius:18px;background:#fff;color:var(--rose);font-size:14px}#own[aria-pressed=true]{background:var(--rose);color:#fff}.ways{display:flex;gap:8px;justify-content:flex-end}.top label{white-space:nowrap}
 #today{margin:0 0 10px;font-size:15px}#today[hidden]{display:none!important}#chips{display:flex;gap:8px;overflow-x:auto;padding:6px 3px 4px;margin:0 -3px}
 #chips button{flex:none;min-height:40px;padding:0 14px;border:2px solid var(--rose);border-radius:20px;background:#fff;color:var(--rose);font-size:15px}#chips button[aria-pressed=true]{background:var(--rose);color:#fff}#chips button.done{border-color:#0f7563;color:#0b5a4c;background:#e3f6ec}
 dialog{width:min(620px,calc(100vw - 20px));max-height:min(92dvh,760px);padding:0;border:0;border-radius:24px;background:#fffdf7;color:var(--ink);box-shadow:0 0 0 3px var(--gold),0 30px 80px #14124a88}dialog::backdrop{background:#14124acc}
@@ -111,7 +112,8 @@ main>header{grid-area:head}.show{grid-area:show;gap:12px}.set{grid-area:set}.wa{
 input,select{height:48px;padding:0 10px;font-size:17px}input{font-size:19px}#hint{font-size:13px;line-height:1.3}.date{margin-top:10px;gap:8px;grid-template-columns:1fr 1.5fr}
 fieldset{margin-top:12px}legend{margin-bottom:5px}.pick{grid-template-columns:1fr;gap:8px}.pick label{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 42px 6px 10px;border-radius:14px}.pick svg{width:24px;height:24px;margin:0;flex:none}.pick b{font-size:16px}.pick span{display:none}.pick input{width:24px;height:24px;right:10px;top:calc(50% - 12px)}
 .lab{margin:0 0 8px}
-@media(max-width:599px){.top{flex-direction:column-reverse;align-items:stretch;gap:8px}#openlist{min-height:42px;font-size:15px}select{padding:0 2px 0 8px}.tabs button{white-space:nowrap;padding:0 9px;font-size:13px}.pick b{font-size:15px;line-height:1.1}}
+@media(max-width:599px){.top{flex-direction:column-reverse;align-items:stretch;gap:8px}.ways{flex-direction:column}#openlist,#own{min-height:42px;font-size:15px;line-height:1.1}select{padding:0 2px 0 8px}.tabs button{white-space:nowrap;padding:0 9px;font-size:13px}.pick b{font-size:15px;line-height:1.1}}
+@media(min-width:900px) and (max-width:1320px){.top{flex-wrap:wrap}.ways{flex:1 0 auto}#openlist,#own{padding:0 9px;font-size:13px}}
 @media(min-width:900px) and (max-width:1150px){.pick svg{display:none!important}#text{font-size:13px!important;line-height:1.36!important}}
 @media(min-width:600px) and (max-width:899px){.stage{width:min(100%,300px)}.set{padding:20px}}
 /* Computer: three columns that fit the window, with nothing to scroll */
@@ -131,7 +133,7 @@ fieldset{margin-top:clamp(8px,1.8vh,20px)}.pick{grid-template-columns:1fr 1fr;ga
 <form id="form">
 <div class="set">
 <div id="today" hidden><b id="tcount"></b><div id="chips"></div></div>
-<div class="top"><label for="child">Child's name</label><button type="button" id="openlist">Birthday list</button></div>
+<div class="top"><label for="child">Child's name</label><div class="ways"><button type="button" id="openlist">Birthday list</button><button type="button" id="own" aria-pressed="false">Create your own wishes</button></div></div>
 <input id="child" type="text" maxlength="40" autocomplete="off" placeholder="Type the name" value="Radhika">
 <p id="hint">Radhika is a sample. Type the child's name here.</p>
 <div class="date"><div><label for="day">Day</label><select id="day"></select></div><div><label for="month">Month</label><select id="month"></select></div></div>
@@ -370,9 +372,16 @@ function useChild(c){
   if(c.group)say(`${c.name}: send to ${c.group}`);
 }
 const el=(t,x,p={})=>Object.assign(document.createElement(t),{textContent:x},p);
+// For a child who is not in the list: a blank form with today's date
+$('own').addEventListener('click',()=>{
+  if(busy)return; const t=new Date(); current=null; touched=true; pickMsg=0;
+  $('child').value=''; $('month').value=t.getMonth()+1; days(); $('day').value=t.getDate(); $('hint').hidden=true;
+  reset(); chips(); say("Type the name, then the birthday."); $('child').focus();
+});
 function chips(){
   const l=todays(),done=sentToday(); $('today').hidden=!l.length;
   $('tcount').textContent=l.length===1?"Today's birthday":`Today's birthdays: ${l.length}`;
+  $('own').setAttribute('aria-pressed',touched&&!current);
   $('chips').replaceChildren(...l.map(c=>{const ok=done.includes(idOf(c)),b=el('button',c.name+(ok?' ✓':''),{type:'button',className:ok?'done':''});b.setAttribute('aria-pressed',current&&idOf(current)===idOf(c)&&who().name===c.name);b.addEventListener('click',()=>{if(!busy)useChild(c)});return b}));
 }
 function item(c,when,btn){const li=el('li',''),d=el('div',c.name);d.append(el('small',[when,c.group||c.batch].filter(Boolean).join(', ')));li.append(d);if(btn){const b=el('button',btn,{type:'button',className:'line'});b.addEventListener('click',()=>{if(!busy)useChild(c)});li.append(b)}return li}
@@ -425,7 +434,7 @@ $('sample').addEventListener('click',()=>{const d=n=>{const t=new Date();t.setDa
   setKids([['Radhika',0,'A'],['Gopal',0,'A'],['Tulasi',0,'B'],['Govinda',1,'A'],['Vrinda',1,'B'],['Yamuna',9,'A']].map(([n,k,b])=>({name:n,...d(k),batch:'Batch '+b,group:'Sample group '+b})),[],'Sample children added. Remove this list when you are ready to use your own.')});
 $('forget').addEventListener('click',()=>{keep(SENT,null);setKids([],[],'The list is removed from this device.')});
 let seen=dayKey(new Date());document.addEventListener('visibilitychange',()=>{if(!document.hidden&&seen!==dayKey(new Date())){seen=dayKey(new Date());current=null;touched=false;chips()}if(!document.hidden&&Date.now()-fetched>6e4)refresh()});
-$('child').addEventListener('input',()=>{touched=true;chips()}); chips(); teamView();
+$('child').addEventListener('input',()=>{if(!touched||current&&who().name!==current.name)current=null;touched=true;chips()}); chips(); teamView();
 loadArt().then(a=>{art=a;reset();const first=todays().find(c=>!sentToday().includes(idOf(c)));if(first)useChild(first);refresh();requestAnimationFrame(frame)}).catch(()=>say('The greeting could not load. Please reload the page.'));
 }
 </script>
