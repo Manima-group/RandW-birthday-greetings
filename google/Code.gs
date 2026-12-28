@@ -4,13 +4,13 @@
  * No passwords or keys are written in this file. They are created in the Sheet and kept by Google.
  * @OnlyCurrentDoc
  */
-var ZONE = 'Asia/Kolkata', ALERT_HOUR = 7; // alert between about 6:45 and 7:15 in the morning
+var ZONE = 'Asia/Kolkata', ALERT_HOUR = 7; // used until a time is chosen in the menu: Birthday app, Set alert time
 var SITE = 'https://manima-group.github.io/RandW-birthday-greetings/';
 
 /* ---------- Menu in the Sheet ---------- */
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Birthday app')
-    .addItem('Start (set team password)', 'start').addItem('Check the list', 'checkList')
+    .addItem('Start (set team password)', 'start').addItem('Set alert time', 'setTime').addItem('Check the list', 'checkList')
     .addItem('Send today\'s alert now', 'alertNow').addSeparator()
     .addItem('Sign out all phones', 'signOutAll').addToUi();
 }
@@ -22,9 +22,22 @@ function start() {
   var p = props(), salt = newId();
   dropDevices(); p.setProperties({ salt: salt, pass: slow(pw, salt) });
   if (!p.getProperty('priv')) { var d = randomKey(); p.setProperties({ priv: d.toString(16), pub: b64(point(mul(d, G))) }); }
-  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'morning') ScriptApp.deleteTrigger(t); });
-  ScriptApp.newTrigger('morning').timeBased().everyDays(1).atHour(ALERT_HOUR).nearMinute(0).inTimezone(ZONE).create();
+  schedule();
   ui.alert('Ready. The password is set and the morning alert is on.');
+}
+function schedule() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'morning') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('morning').timeBased().everyDays(1).atHour(+(props().getProperty('hour') || ALERT_HOUR)).nearMinute(0).inTimezone(ZONE).create();
+}
+function setTime() {
+  var ui = SpreadsheetApp.getUi(), now = +(props().getProperty('hour') || ALERT_HOUR);
+  var r = ui.prompt('Alert time', 'At which hour should the birthday alert come? Type a number from 5 to 21, for example 8 for 8 am or 17 for 5 pm. It is ' + now + ' now.', ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  var m = r.getResponseText().trim().match(/^(\d{1,2})(?::00)?\s*(am|pm)?$/i), h = m ? +m[1] : -1;
+  if (m && m[2]) h = h < 1 || h > 12 ? -1 : h % 12 + (/pm/i.test(m[2]) ? 12 : 0);
+  if (h < 5 || h > 21) return ui.alert('Please type a whole hour from 5 to 21. The time was not changed.');
+  props().setProperty('hour', String(h)); schedule();
+  ui.alert('Done. The alert will come at about ' + (h % 12 || 12) + (h < 12 ? ' am' : ' pm') + ' every day that has a birthday.');
 }
 function checkList() {
   var x = readList(), t = todays(x.list);

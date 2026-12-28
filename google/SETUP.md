@@ -16,6 +16,7 @@ Open the website, tap **Team sign in**, enter the password, tap **Turn on alerts
 
 ## Later
 - **Change children:** edit the Sheet. Nothing else is needed.
+- **Change the alert time:** in the Sheet, choose Birthday app, then Set alert time.
 - **An admin leaves:** choose **Start** again and set a new password. Every phone must sign in again.
 - **Move to another Google account:** make the Sheet in the new account, repeat steps 1 to 6 there, then in the old Apps Script project remove the deployment and the trigger.
 - **Code.gs changes:** paste it again, then Deploy, Manage deployments, Edit, Version: New version. The URL stays the same.
