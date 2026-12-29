@@ -1,4 +1,4 @@
-/* Two simple greetings: a plain light page, the logo, the name and one short wish. */
+/* Three simple greetings: a plain page, the logo, the name and one short wish. */
 (()=>{
 const {TAU,W,NAVY,ROSE,rnd,lin,rad,P,O,at,inside,sprite,petal,plume,marigold,lotusBack,lotusFront,krishna,mood,fit,line,ease,pop,clamp,NAME}=Greeting.kit;
 const SCRIPT="'Kaushan Script'";
@@ -49,5 +49,36 @@ const feather={id:'feather',tune:'mantra',label:'Simple: little Krishna',scene(c
   at(c,540,by+Math.sin(t*1.5)*4,0,s,()=>{lotusBack(c,1);c.save();c.translate(0,-474);krishna(c,t,{silk:1,play,wave:1-play,open:b>2.9?Math.abs((b-3)/.1):1,joy,talk:.5,lift:.2,look:.5*Math.sin(t*.9)});c.restore();lotusFront(c,1)});
   for(let i=0;i<22;i++){const y=(t*(90+rnd(i)*110)+rnd(i+3)*2100)%(H+180)-90,side=i%2?W-150+rnd(i+20)*150:rnd(i+20)*150;at(c,side+Math.sin(t*1.2+i)*26,y,t*(.6+rnd(i))+i,1.2,()=>{c.scale(1,.35+.6*Math.abs(Math.sin(t*1.8+i)));c.drawImage(petal(i%3?0:1),-9,-24,18,46)})}
   foot(c,H,ROSE)}};
-Greeting.DESIGNS.unshift(balloons,feather);
+
+/* ---------- a golden rangoli that draws itself around the name ---------- */
+const GOLD='#f3c969';
+// one path drawn from 0 to all of its length
+const trace=(c,d,L,u,k,w)=>{if(u<=0)return;c.save();if(u<1)c.setLineDash([L*u,L]);P(c,d,null,k,w);c.restore()};
+const rangoli={id:'rangoli',tune:'sitar',label:'Simple: golden rangoli',scene(c,t,who,art,H){
+  page(c,H,'#0d4f4c','#083634');const y=H*.545,k=H>1800?1:.86;
+  c.fillStyle=rad(c,540,y,640*k,'#1d8a8066','#1d8a8000');c.fillRect(0,0,W,H);
+  at(c,540,y,0,k,()=>{
+    const u=(a,b)=>ease(t,a,b);
+    at(c,0,0,t*.055,1,()=>{for(let i=0;i<16;i++)at(c,0,0,i/16*TAU,1,()=>{const lit=u(2.6,3.4)*Math.pow(Math.max(0,Math.cos(t*1.9-i/16*TAU)),4),z=1+.09*lit;c.translate(0,-352);c.scale(z,z);c.translate(0,352);if(lit>.02){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.75*lit;O(c,0,-436,120,120,rad(c,0,-436,120,'#ffcf6acc','#ffb03a44','#ffb03a00'));c.restore()}c.globalAlpha=.9*u(1.4+i*.05,2.2+i*.05);P(c,'M0-352C-74-400-70-466 0-520 70-466 74-400 0-352',i%2?'#7a2348':'#16706a');c.globalAlpha=1;trace(c,'M0-352C-74-400-70-466 0-520 70-466 74-400 0-352',380,u(.2+i*.05,1.5+i*.05),GOLD,5);trace(c,'M0-376C-34-408-32-440 0-470 32-440 34-408 0-376',220,u(.9+i*.05,2+i*.05),'#f08a5d',4);const s=pop(t,1.4+i*.05,.4);if(s>0){O(c,0,-420,9*s,9*s,'#fff3d0')}});
+      for(let i=0;i<16;i++)at(c,0,0,(i+.5)/16*TAU,1,()=>{const s=pop(t,1.7+i*.05,.5);if(s>0){O(c,0,-486,11*s,11*s,'#f2799f');O(c,0,-512,6*s,6*s,GOLD)}})});
+    at(c,0,0,-t*.09,1,()=>{for(let i=0;i<48;i++){const s=pop(t,.2+i*.025,.3);if(s>0)at(c,0,0,i/48*TAU,1,()=>O(c,0,-340,5*s,5*s,i%3?GOLD:'#fff3d0'))}});
+    c.save();c.rotate(-Math.PI/2);const q=u(0,1.6);if(q>0){c.strokeStyle=GOLD;c.lineWidth=4;c.lineCap='round';c.beginPath();c.arc(0,0,322,0,TAU*q);c.stroke()}
+    // the point of light that draws the circle, then keeps going round it
+    const go=t<1.6?TAU*q:(t-1.6)*1.15;c.globalCompositeOperation='lighter';for(const o of t<1.6?[0]:[0,Math.PI])for(let i=0;i<16;i++){const a=go+o-i*.035,r=(t<1.6?34:26)*(1-i/17);c.globalAlpha=1-i/16;O(c,Math.cos(a)*322,Math.sin(a)*322,r,r,rad(c,Math.cos(a)*322,Math.sin(a)*322,r,'#fff6d0ff','#ffcf6a88','#ffb03a00'))}c.restore()});
+  // rings of golden sparks open from behind the rangoli
+  c.save();c.globalCompositeOperation='lighter';for(const b of[3,9.6,17,21.6]){const v=(t-b)/2.4;if(v<0||v>1)continue;for(let i=0;i<72;i++){const a=i/72*TAU+rnd(i)*.1,e=1-Math.pow(1-v,3),d=(330+(260+260*rnd(i+7))*e)*k,x=540+Math.cos(a)*d,yy=y+Math.sin(a)*d+90*v*v,q=(5+9*rnd(i+3))*(1-v)+1;c.globalAlpha=(1-v)*(.6+.4*Math.sin(t*22+i));O(c,x,yy,q*2.4,q*2.4,rad(c,x,yy,q*2.4,'#fff3c4ff',i%4?'#ffc24a88':'#f2799f99','#ffb03a00'))}}c.restore();
+  // marigold petals drift down, with a shower at the end
+  for(let i=0;i<70;i++){const late=i>=18;let yy;if(late){yy=(t-18-rnd(i+80)*4)*(300+rnd(i)*300)-60;if(t<18||yy<-50||yy>H+50)continue}else yy=((t*(80+rnd(i)*110)+rnd(i+3)*2200)%(H+200))-100;at(c,rnd(i+20)*W+Math.sin(t*1.3+i)*40,yy,t*(.8+rnd(i))+i,1,()=>{c.scale(1,.35+.6*Math.abs(Math.sin(t*2+i)));c.globalAlpha=.9;P(c,'M0-20C17-13 15 13 0 21-15 13-17-13 0-20z',i%3?'#f59a23':i%2?'#f2799f':'#ffd05a')})}
+  // small lamps in the four corners of the rangoli
+  for(const[x,yy]of[[96,y-470*k],[984,y-470*k],[96,y+470*k],[984,y+470*k]]){const s=pop(t,2.2,.5)*k;if(s>0)at(c,x,yy,0,s,()=>{c.save();c.globalCompositeOperation='lighter';const r=88+8*Math.sin(t*7+x);O(c,0,-30,r,r,rad(c,0,-30,r,'#ffb24a99','#ff8a2a33','#ff8a2a00'));c.restore();P(c,`M0-74C${20+4*Math.sin(t*9+x)}-44 18-20 0-14-18-20-20-44 0-74z`,lin(c,0,-74,0,-14,'#fff6c9','#ffc043','#ff7a1f'));P(c,'M-52-14C-44 28 44 28 52-14 20-4-20-4-52-14z',lin(c,0,-14,0,24,'#e0793a','#8d3b14'));O(c,0,-14,50,8,'#ffd98a')})}
+  c.save();c.globalCompositeOperation='lighter';if(t>2.6)for(let i=0;i<28;i++){const v=(t*(.22+.18*rnd(i))+rnd(i+5))%1,x=(i%2?984:96)+Math.sin(t*1.6+i)*26,yy=y+(i%4<2?-470:470)*k-60-v*230,q=9*(1-v)+2;c.globalAlpha=Math.sin(v*Math.PI)*.9;O(c,x,yy,q,q,rad(c,x,yy,q,'#fff0bcff','#ff9a3a00'))}c.restore();
+  c.save();c.shadowColor='#00000044';c.shadowBlur=24;c.fillStyle='#fffdf6';c.beginPath();const ls=H>1800?1:.84;c.roundRect(540-190*ls,(H>1800?60:36),380*ls,300*ls,36);c.fill();c.restore();logo(c,art,(H>1800?80:54),ls);
+  const f=fit(c,who.name,515*k,128*k,92*k,NAME),n=f.lines.length,lh=f.size*.98,beat=[9.6,17,21.6].reduce((m,b)=>m+(t>b&&t<b+.9?Math.sin((t-b)/.9*Math.PI)*.1:0),0),z=pop(t,1.6,.6)*(1+beat+.012*Math.sin(t*2.4)),top=y-(n>1?158:124)*k;
+  words(c,'Happy Krishna Conscious',top,47*k,SCRIPT,GOLD,t,.6);words(c,'Birthday',top+82*k,84*k,SCRIPT,GOLD,t,1);
+  if(z>0)at(c,540,top+(n>1?160:172)*k+(n-1)*lh/2,0,z,()=>f.lines.forEach((l,i)=>line(c,l,f.size*.3+(i-(n-1)/2)*lh,`800 ${f.size}px ${NAME}`,'#ffffff',0)));
+  if(t>2.2)for(let i=0;i<8;i++){const v=(t*.5+rnd(i+2))%1,a=Math.max(0,Math.sin(v*TAU)),x=540+(rnd(i+12)-.5)*520*k,yy=y+(rnd(i+33)-.5)*430*k;c.globalAlpha=a;at(c,x,yy,0,.35+.35*rnd(i+5),()=>P(c,'M0-34Q3-3 34 0 3 3 0 34-3 3-34 0-3-3 0-34z','#fff1b8'))}
+  c.globalAlpha=ease(t,2,2.5);line(c,`${who.day} ${Greeting.MONTHS[who.month-1]}`,top+(n>1?160:172)*k+(n-1)*lh+f.size*.5+50*k,`700 ${42*k}px 'Baloo 2'`,'#ffd9a0');c.globalAlpha=1;
+  WISH.forEach((w,i)=>{const a=i*7.4+2.4,b=i<2?a+7.4:99,o=ease(t,a,a+.6)*(1-ease(t,b-.5,b));if(o>0){c.globalAlpha=o;line(c,w.join(' '),H-196,"600 38px 'Baloo 2'",'#fff3d0');c.globalAlpha=1}});
+  line(c,'With love from the Gaurangadham Roots & Wings family',H-108,"600 34px 'Baloo 2'",GOLD);line(c,'HARE KRISHNA',H-54,"800 34px 'Baloo 2'",'#fff')}};
+Greeting.DESIGNS.unshift(balloons,feather,rangoli);
 })();

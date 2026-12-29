@@ -171,5 +171,5 @@ Greeting.DESIGNS.push(
   bless:'and may your light always shine',wish:'light and a heart full of devotion.',dress:{shawl:['#ff8a3a','#d8481c','#8a1f0c'],edge:'#ffd09a66',hem:['#8a1f0c','#e0601c'],sash:['#ff8a3a','#a83c0a']},
   air:skyLamps,still2:true,shine(c,t){lamps(c,t)},top(c,t){toran(c,t);kandil(c,140,430,'#ff7fae','#b0205c',t,0);kandil(c,940,430,'#5ad0c0','#127a6a',t,2)},front(c,t){for(const[x,y]of[[96,1530],[230,1570],[984,1530],[850,1570]])diya(c,x,y,.95,t,x)}});
 }
-// The five themes in use, in the order they are shown, each with its own tune (simple.js adds two more in front)
+// The five themes in use, in the order they are shown, each with its own tune (simple.js adds three more in front)
 Greeting.DESIGNS.splice(0,99,...Object.entries({swing:'flute',peacock:'santoor',moon:'sitar',cows:'mantra',lamps:'aarti'}).map(([i,tune])=>({...Greeting.DESIGNS.find(d=>d.id===i),tune})));
