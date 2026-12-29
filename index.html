@@ -82,7 +82,7 @@ let art, start=performance.now(), playing=false, tap=-9, busy=false, video=null,
 const many=Greeting.DESIGNS.length, dayNo=(d=new Date())=>d.getFullYear()+Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,1))/864e5);
 let design=dayNo()%many;
 // Five devotional tunes. Each theme has its own; "Change music" picks another one for this greeting.
-const TUNES=[['flute','Vrindavan flute'],['santoor','Raindrop santoor'],['sitar','Moonlight sitar'],['kirtan','Joyful kirtan'],['aarti','Temple aarti']], heardOf={};
+const TUNES=[['flute','Vrindavan flute'],['santoor','Raindrop santoor'],['sitar','Moonlight sitar'],['mantra','Hare Krishna kirtan'],['aarti','Temple aarti']], heardOf={};
 let music=0, ownMusic=false;
 const grab=f=>heardOf[f]||=fetch(`music/${f}`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete heardOf[f];throw{plain:'The music could not load. Please check the internet and try again.'}});
 function setMusic(n){if(tune.src&&n===music)return;if(playing)stop();music=n%TUNES.length;const f=TUNES[music][0];$('tname').textContent=TUNES[music][1];tune.src=`music/${f}.mp3`;tune.load();grab(f+'.aac').catch(()=>{})}
