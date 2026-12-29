@@ -72,7 +72,7 @@
 <div class="row has solo"><button type="button" class="text" id="again2">Use a new Excel file</button><button type="button" class="text" id="forget">Remove list</button></div>
 </div></dialog>
 
-<script src="assets.js"></script><script src="krishna.js"></script><script src="designs.js"></script><script src="load.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script><script src="config.js"></script><script src="team.js"></script>
+<script src="assets.js"></script><script src="krishna.js"></script><script src="designs.js"></script><script src="simple.js"></script><script src="load.js"></script><script src="mp4-muxer.js"></script><script src="birthdays.js"></script><script src="config.js"></script><script src="team.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), {drawScene,drawFlyer,LENGTH,FH,MONTHS}=Greeting, FPS=30, VW=720, VH=1280;
@@ -88,7 +88,7 @@ const grab=f=>heardOf[f]||=fetch(`music/${f}`).then(r=>{if(!r.ok)throw 0;return 
 function setMusic(n){if(tune.src&&n===music)return;if(playing)stop();music=n%TUNES.length;const f=TUNES[music][0];$('tname').textContent=TUNES[music][1];tune.src=`music/${f}.mp3`;tune.load();grab(f+'.aac').catch(()=>{})}
 // The tune as separate AAC frames, for the video file
 async function tuneFrames(){const d=new Uint8Array(await grab(TUNES[music][0]+'.aac')),l=[];for(let i=0;i+7<d.length;){const n=(d[i+3]&3)<<11|d[i+4]<<3|d[i+5]>>5;if(!n)break;l.push(d.slice(i+(d[i+1]&1?7:9),i+n));i+=n}return l}
-function setDesign(n){design=((n%many)+many)%many;$('dname').textContent=Greeting.DESIGNS[design].label;$('dnum').textContent=`${design+1} of ${many}`;if(!ownMusic)setMusic(design)}
+function setDesign(n){design=((n%many)+many)%many;$('dname').textContent=Greeting.DESIGNS[design].label;$('dnum').textContent=`${design+1} of ${many}`;if(!ownMusic)setMusic(Math.max(0,TUNES.findIndex(q=>q[0]===Greeting.DESIGNS[design].tune)))}
 const who=()=>({name:$('child').value.trim().replace(/\s+/g,' ')||'Dear child',day:+$('day').value,month:+$('month').value,design});
 const say=t=>$('msg').textContent=t;
 const paint=(c,w,t,p,x)=>{c.setTransform(w/1080,0,0,w/1080,0,0);drawScene(c,t,p,art,x)};

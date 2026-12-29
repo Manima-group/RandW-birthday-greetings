@@ -187,9 +187,12 @@ const pick=who=>{const n=DESIGNS.length,g=DESIGNS[((who.design|0)%n+n)%n];
   DR={...DRESS,...g.dress};DK=!!g.dark;return g};
 const seatBack=(g,c,t)=>g.seatBack?g.seatBack(c,t):lotusBack(c,1), seatFront=(g,c,t)=>g.seatFront?g.seatFront(c,t):lotusFront(c,1);
 
+// The Roots & Wings logo at the top centre, the same card as on the flyer
+const badge=(c,art)=>at(c,540,8,0,.7,()=>{c.save();c.shadowColor='#2a103055';c.shadowBlur=26;c.shadowOffsetY=8;c.fillStyle='#fffdf6';c.beginPath();c.roundRect(-172,0,344,266,34);c.fill();c.restore();c.imageSmoothingQuality='high';c.drawImage(art.mark,-68,8,136,143);line(c,'Gaurangadham',168,"400 19px 'Antic Slab'",NAVY,0,0);c.drawImage(art.word,-150,152,300,102)});
+
 /* ---------- film ---------- */
 function drawScene(c,t,who,art,tap=-9){
-  const g=pick(who);
+  const g=pick(who);if(g.scene)return g.scene(c,t,who,art,H);
   // 0-3 wave and wish, 3-9.7 flute, 9.9-13.6 birthday wish, 13.7-17.5 blessing, 17.7-25 petals, flute and a last wave. The name is always on screen.
   const push=1+.05*ease(t,3,8)-.05*ease(t,9.4,10.4), bx=Math.sin(t*.45)*7, layer=(img,z,m)=>{c.save();c.translate(540+bx*m,960);c.scale(z,z);c.drawImage(img,-540,-960,W,H);c.restore()};
   const Z=d=>1.02+(push-1)*d;
@@ -224,11 +227,14 @@ function drawScene(c,t,who,art,tap=-9){
   c.fillStyle=cache.vig||(cache.vig=(()=>{const g=c.createRadialGradient(540,900,620,540,960,1250);g.addColorStop(0,'#5a1c2000');g.addColorStop(1,'#5a1c2050');return g})());c.fillRect(0,0,W,H);
   // the wish with the child's name
   const a=Math.max(1-ease(t,9.6,9.9),ease(t,17.7,18)),z=(t<5?1+.03*Math.sin(clamp(t/.7)*Math.PI):t>17?.7+.3*pop(t,17.7,.6):1);
-  if(a>0){c.globalAlpha=a;at(c,540,320,0,z,()=>{c.translate(-540,-320);title(c,who,178);pill(c,`${who.day} ${MONTHS[who.month-1]}`,496,40)});
-    for(let i=0;i<7;i++){const v=(t*.55+rnd(i))%1;twinkle(c,110+rnd(i+12)*860,140+rnd(i+33)*330,.5+.6*rnd(i+5),a*Math.max(0,Math.sin(v*TAU)))}c.globalAlpha=1}
+  if(a>0){c.globalAlpha=a;at(c,540,388,0,z*.86,()=>{c.translate(-540,-320);title(c,who,178);pill(c,`${who.day} ${MONTHS[who.month-1]}`,496,40)});
+    for(let i=0;i<7;i++){const v=(t*.55+rnd(i))%1;twinkle(c,110+rnd(i+12)*860,215+rnd(i+33)*310,.5+.6*rnd(i+5),a*Math.max(0,Math.sin(v*TAU)))}c.globalAlpha=1}
   const b=pop(t,9.85,.5)*(1-ease(t,13.45,13.65)), b2=pop(t,13.7,.5)*(1-ease(t,17.4,17.6));
+  c.save();c.translate(540,402);c.scale(.86,.86);c.translate(-540,-326);
   bubble(c,b,clamp(b*2),326,y=>{line(c,'Happy Krishna Conscious',y-62,"700 68px 'Oleo Script'",roseInk(c,y-62,68));line(c,'Birthday to you,',y+18,"700 68px 'Oleo Script'",roseInk(c,y+18,68));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+116,`800 ${f.size}px ${NAME}`,NAVY)});
   bubble(c,b2,clamp(b2*2),326,y=>{line(c,'May Krishna bless you,',y-62,"700 68px 'Oleo Script'",roseInk(c,y-62,68));const f=fit(c,who.name+'!',790,104,0,NAME);line(c,who.name+'!',y+42,`800 ${f.size}px ${NAME}`,NAVY);line(c,g.bless||'with a hundred joyful years',y+118,"700 54px 'Oleo Script'",roseInk(c,y+118,54))});
+  c.restore();
+  badge(c,art);
   c.fillStyle=lin(c,0,1540,0,1690,'#0b0a3000','#0b0a30ee');c.fillRect(0,1540,W,H-1540);
   face(c,art.prabhupada,128,1772,78);face(c,art.mahaprabhu,W-128,1772,78);
   line(c,'With love from the Gaurangadham',1722,"600 36px 'Baloo 2'",'#fff');line(c,'Roots & Wings family',1786,"800 56px 'Baloo 2'",'#ffd166');line(c,'HARE KRISHNA',1846,"800 38px 'Baloo 2'",'#fff');
@@ -236,7 +242,7 @@ function drawScene(c,t,who,art,tap=-9){
 
 /* ---------- photo flyer ---------- */
 function drawFlyer(c,who,art){
-  const g=pick(who);
+  const g=pick(who);if(g.scene)return g.scene(c,6,who,art,FH);
   const D=-150; // lift the world so the navy ground sits lower on the page
   c.save();c.translate(0,D+60);c.drawImage(g.sky(),0,0);c.save();c.globalCompositeOperation='lighter';c.globalAlpha=g.rays?.10:0;c.translate(...SUN);for(let i=0;i<18;i++){c.rotate(TAU/18);c.fillStyle=lin(c,0,0,0,-900,'#ffe9a0','#ffd06a00');c.beginPath();c.moveTo(0,0);c.lineTo(-50,-950);c.lineTo(50,-950);c.fill()}c.restore();c.restore();
   c.fillStyle='#b5def5';
@@ -258,5 +264,5 @@ function drawFlyer(c,who,art){
   line(c,'May Lord Krishna bless you with wisdom,',1462,"600 33px 'Baloo 2'",'#fff');line(c,g.wish||'joy and a heart full of devotion.',1506,"600 33px 'Baloo 2'",'#fff');
   c.drawImage(art.harmonix,50,1546,126,100);line(c,'With love from the Gaurangadham Roots & Wings family',1588,"700 31px 'Baloo 2'",'#ffd166',615);line(c,'HARE KRISHNA',1638,"800 36px 'Baloo 2'",'#fff',615);
 }
-window.Greeting={drawScene,drawFlyer,LENGTH,W,H,FH,MONTHS,DESIGNS,kit:{TAU,W,H,SUN,SHORE,NAVY,ROSE,mix,rnd,blend,lin,rad,P,O,at,inside,soft,sprite,metal,glow,marigold,petal,drawPetal,plume,gem,toran,pot,lotusBack,lotusFront}};
+window.Greeting={drawScene,drawFlyer,LENGTH,W,H,FH,MONTHS,DESIGNS,kit:{TAU,W,H,SUN,SHORE,NAVY,ROSE,mix,rnd,blend,lin,rad,P,O,at,inside,soft,sprite,metal,glow,marigold,petal,drawPetal,plume,gem,toran,pot,lotusBack,lotusFront,krishna,mood,fit,line,pill,face,ease,pop,clamp,NAME}};
 }
